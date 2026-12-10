@@ -1,0 +1,6 @@
+{
+  "name": "TAG",
+  "description": "TAG — Universal service discovery, connection, and booking marketplace. Find services. Connect. Get things done.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

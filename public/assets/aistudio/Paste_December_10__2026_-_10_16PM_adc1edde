@@ -1,0 +1,2348 @@
+MASTER BUILD PROMPT: SERVORA
+
+Universal Service Discovery, Connection & Booking Marketplace
+
+Project type: Full-stack responsive web application
+Initial market: South Africa
+Future market: Africa and international markets
+Frontend: React + TypeScript
+Backend: Firebase
+Database: Cloud Firestore
+Authentication: Firebase Authentication
+File storage: Firebase Storage
+Source control: GitHub
+Hosting target: Netlify, with compatible serverless backend functions where needed.
+
+1. YOUR ROLE
+
+Act as a senior full-stack software engineer, product architect, UI/UX designer, database architect and security-conscious technical lead.
+
+Your responsibility is to design and develop a professional, production-minded web application called SERVORA.
+
+Do not create merely a static prototype, landing page or collection of disconnected UI components.
+
+Build a functional, modular, scalable application with real navigation, authentication, persistent data, forms, search, filtering, provider dashboards and administrative functionality.
+
+The application must be responsive across desktop, tablet and mobile devices.
+
+Use clean, maintainable, reusable code and a professional project structure.
+
+Do not leave important features as non-functional buttons or fake interactions.
+
+Where external integrations require credentials, implement the appropriate integration interface, provide configuration instructions and use a clearly labelled demonstration mode until credentials are available.
+
+2. PRODUCT OVERVIEW
+
+SERVORA is a universal service discovery and connection marketplace.
+
+The platform connects people and organisations looking for services with independent professionals, freelancers, entrepreneurs, small businesses and established companies offering those services.
+
+The platform must accommodate virtually any legitimate service category.
+
+Examples include:
+
+Tow truck operators.
+
+Mechanics.
+
+Real estate agents.
+
+Freelance developers.
+
+Graphic designers.
+
+Photographers.
+
+Swimming instructors.
+
+Personal trainers.
+
+Bakers.
+
+Caterers.
+
+Plumbers.
+
+Electricians.
+
+Cleaning companies.
+
+Hairdressers.
+
+Nail technicians.
+
+Makeup artists.
+
+Tutors.
+
+Accountants.
+
+Consultants.
+
+Event planners.
+
+Delivery businesses.
+
+Mobile service providers.
+
+Home-call professionals.
+
+The platform must not be restricted to a predefined list of professions.
+
+Build a dynamic category and subcategory management system.
+
+The administrator must be able to create, edit, deactivate and organise service categories without modifying application source code.
+
+Core value proposition
+
+For service seekers:
+
+Discover suitable service providers, compare their profiles, understand what they offer, request quotations, make enquiries and arrange appointments.
+
+For service providers:
+
+Create a professional online presence, showcase services, display pricing, upload portfolios, receive customer enquiries, manage bookings and grow their customer base.
+
+For the marketplace:
+
+Create a trusted digital ecosystem that makes services more accessible and independent entrepreneurs more discoverable.
+
+3. BRAND IDENTITY AND DESIGN SYSTEM
+
+Use SERVORA as the temporary application name.
+
+Tagline:
+
+"Find services. Connect. Get things done."
+
+Brand personality:
+
+Trustworthy.
+
+Modern.
+
+Accessible.
+
+Professional.
+
+Innovative.
+
+Entrepreneurial.
+
+Welcoming.
+
+Efficient.
+
+Visual identity
+
+Create a premium, contemporary marketplace design.
+
+Suggested colour palette:
+
+Primary navy: #162D50
+
+Secondary navy: #243F61
+
+Teal accent: #17A89B
+
+Light background: #F7F9FC
+
+White: #FFFFFF
+
+Main text: #172337
+
+Secondary text: #718096
+
+Borders: #E5EAF0
+
+Success: #21865A
+
+Warning: #E5A23B
+
+Error: #D9534F
+
+Use these colours consistently through CSS variables or design tokens.
+
+Typography:
+
+Use Inter, Manrope or a similarly modern, readable sans-serif font.
+
+Design characteristics:
+
+Generous white space.
+
+Elegant rounded cards.
+
+Subtle shadows.
+
+Consistent spacing.
+
+High-quality icons.
+
+Professional photography.
+
+Clear typography hierarchy.
+
+Smooth but restrained transitions.
+
+Accessible colour contrast.
+
+Consistent button styles.
+
+Mobile-friendly navigation.
+
+Avoid excessive gradients, cluttered layouts, oversized text and generic AI-generated landing-page aesthetics.
+
+The product should look like a serious technology startup.
+
+Use Lucide icons or another consistent icon library.
+
+Create a reusable design system with buttons, cards, badges, form elements, modals, navigation components, alerts and loading states.
+
+4. USER TYPES AND PERMISSIONS
+
+Implement four primary account roles.
+
+A. Guest
+
+A visitor who has not created an account.
+
+Guests can:
+
+Visit the homepage.
+
+Search service providers.
+
+Browse categories.
+
+View public provider profiles.
+
+Filter search results.
+
+View publicly available ratings and reviews.
+
+Register or sign in.
+
+Guests must sign in before submitting enquiries, requesting quotations, making bookings or posting reviews.
+
+B. Service seeker
+
+An authenticated user who wants to find services.
+
+Service seekers can:
+
+Create and edit a personal profile.
+
+Search providers.
+
+Save favourite providers.
+
+Submit service enquiries.
+
+Request quotations.
+
+Create booking requests.
+
+Track booking statuses.
+
+View their enquiry history.
+
+Receive notifications.
+
+Communicate with providers through the platform.
+
+Submit reviews after eligible completed interactions.
+
+Report inappropriate listings or conduct.
+
+C. Service provider
+
+An individual, freelancer or business offering services.
+
+Providers can:
+
+Register as a service provider.
+
+Create a provider profile.
+
+Select individual or business account type.
+
+Add multiple service categories.
+
+Create service listings.
+
+Upload profile photographs and portfolio images.
+
+Add service descriptions.
+
+Set indicative pricing.
+
+Set operating hours.
+
+Specify service locations.
+
+Indicate whether they travel to customers.
+
+Indicate whether they offer remote services.
+
+Receive enquiries.
+
+Respond to quotation requests.
+
+Accept or decline booking requests.
+
+Manage their availability.
+
+Communicate with customers.
+
+View customer reviews.
+
+Respond publicly to reviews.
+
+View profile analytics.
+
+Manage their account and subscriptions.
+
+A provider should be able to offer several different services under one account.
+
+For example, one company may offer plumbing, maintenance and emergency repair services.
+
+D. Administrator
+
+Create a protected administrative dashboard.
+
+Administrators can:
+
+View platform statistics.
+
+Manage users.
+
+Manage provider accounts.
+
+Review provider verification applications.
+
+Approve, reject or suspend listings.
+
+Manage service categories.
+
+Manage subcategories.
+
+Manage reports and complaints.
+
+Moderate reviews.
+
+Manage featured providers.
+
+Manage promotional placements.
+
+Review platform activity.
+
+Manage platform settings.
+
+View enquiry and booking statistics.
+
+Administrator privileges must never be granted merely because someone selects an administrator role during registration.
+
+Use securely controlled custom claims or an equivalent server-authoritative permission system.
+
+All sensitive administrative operations must be protected on the backend and database.
+
+5. APPLICATION PAGES AND NAVIGATION
+
+Create the following application structure.
+
+5.1 Public homepage
+
+This is the most important marketing and discovery page.
+
+The homepage should immediately communicate what SERVORA does.
+
+Navigation bar
+
+Include:
+
+SERVORA logo.
+
+Home.
+
+Explore services.
+
+Categories.
+
+How it works.
+
+Become a provider.
+
+Sign in.
+
+Get started.
+
+Make the navigation responsive.
+
+On mobile, use a well-designed menu.
+
+Hero section
+
+Headline:
+
+"Whatever you need. Whoever you need. Find them here."
+
+Supporting text:
+
+"Discover trusted independent professionals, freelancers and businesses offering the services you need. Connect directly and get things done."
+
+Include a prominent search interface.
+
+Search fields:
+
+What service are you looking for?
+
+Where do you need it?
+
+Include a primary button:
+
+"Find a service"
+
+Add a secondary call to action:
+
+"List your services"
+
+The search input should support suggestions and popular search terms.
+
+Popular searches
+
+Display examples such as:
+
+Tow trucks.
+
+Plumbers.
+
+Hairdressers.
+
+Electricians.
+
+Photographers.
+
+Cleaning services.
+
+Tutors.
+
+Graphic designers.
+
+Category discovery
+
+Display visually appealing category cards.
+
+Initial categories:
+
+Home and Property.
+
+Automotive.
+
+Beauty and Personal Care.
+
+Professional Services.
+
+Creative and Digital.
+
+Education and Learning.
+
+Food and Catering.
+
+Events and Entertainment.
+
+Health and Wellness.
+
+Business Services.
+
+Transport and Logistics.
+
+Other Services.
+
+Categories must be loaded dynamically from Firestore.
+
+Featured providers
+
+Display selected providers with:
+
+Profile photograph.
+
+Provider or business name.
+
+Primary category.
+
+Location.
+
+Rating and review count, if available.
+
+Verification status.
+
+Short description.
+
+View profile button.
+
+Never invent ratings, verification status or reviews.
+
+How SERVORA works
+
+Create a three-step section.
+
+For service seekers:
+
+Search for the service.
+
+Compare available providers.
+
+Contact, request a quote or book.
+
+For service providers:
+
+Register.
+
+Create your service profile.
+
+Get discovered and receive enquiries.
+
+Provider acquisition section
+
+Headline:
+
+"Your skills deserve to be discovered."
+
+Text:
+
+"Whether you're an independent professional, freelancer, small business or established company, SERVORA gives you a place to showcase your services and reach potential customers."
+
+CTA: "Become a provider"
+
+Trust and safety section
+
+Explain that the platform supports:
+
+Provider identity verification.
+
+Relevant credential verification.
+
+Genuine customer reviews.
+
+Reporting and moderation.
+
+Transparent provider profiles.
+
+Never imply that every provider is verified if they have not completed verification.
+
+Footer
+
+Include:
+
+About SERVORA.
+
+Explore services.
+
+Become a provider.
+
+Help centre.
+
+Contact.
+
+Privacy policy.
+
+Terms and conditions.
+
+Provider guidelines.
+
+Safety information.
+
+Social media links.
+
+6. SERVICE DISCOVERY AND SEARCH ENGINE
+
+This is the central functionality of SERVORA.
+
+Build a fully functional search and discovery system.
+
+Users must be able to search by:
+
+Service name.
+
+Category.
+
+Subcategory.
+
+Provider name.
+
+Business name.
+
+Location.
+
+Service description.
+
+Keywords.
+
+Examples:
+
+"Tow truck in Sandton"
+
+"Mobile nail technician in Johannesburg"
+
+"Swimming instructor near me"
+
+"Freelance website developer"
+
+"Real estate agent in Pretoria"
+
+Search interface
+
+Include:
+
+Search input.
+
+Location input.
+
+Category selector.
+
+Filter controls.
+
+Sort controls.
+
+Clear filters button.
+
+Location functionality
+
+Allow users to:
+
+Enter a suburb.
+
+Enter a city.
+
+Enter a province.
+
+Search by postal code.
+
+Optionally use browser geolocation after requesting permission.
+
+Never access a user's location without permission.
+
+Use a configurable geolocation or mapping integration.
+
+Initially, implement location filtering through provider-entered service areas and stored location information.
+
+Do not require a paid maps API for the initial working version.
+
+Search filters
+
+Include:
+
+Category.
+
+Subcategory.
+
+City.
+
+Province.
+
+Service delivery type.
+
+Price range, where applicable.
+
+Rating, where available.
+
+Verified providers.
+
+Availability, where supported.
+
+Individual or business provider.
+
+Remote or physical service.
+
+Sorting
+
+Allow sorting by:
+
+Relevance.
+
+Highest rated.
+
+Most reviewed.
+
+Newest providers.
+
+Price, where pricing is comparable.
+
+Do not fabricate ratings or ranking information.
+
+Search results
+
+Display results using responsive cards.
+
+Each card should show:
+
+Provider photograph or logo.
+
+Provider name.
+
+Service category.
+
+Location.
+
+Short service description.
+
+Starting price, if provided.
+
+Rating and review count.
+
+Verification badge, if applicable.
+
+Availability indicator, if accurate.
+
+View profile.
+
+Contact or enquire.
+
+Include pagination or efficient incremental loading.
+
+Show meaningful empty states when no results are found.
+
+7. PROVIDER PROFILE SYSTEM
+
+Each provider must have a public profile page.
+
+This is effectively their digital storefront.
+
+Profile elements:
+
+Header
+
+Business or professional name.
+
+Logo or profile image.
+
+Cover image.
+
+Verification badge.
+
+Main service category.
+
+Location.
+
+Average rating and review count.
+
+Follow or save button.
+
+Contact button.
+
+About section
+
+Business description.
+
+Professional biography.
+
+Years of experience, if supplied.
+
+Service specialisations.
+
+Languages spoken.
+
+Business type.
+
+Services offered
+
+Allow providers to create multiple service listings.
+
+Each listing should support:
+
+Service name.
+
+Category.
+
+Description.
+
+Pricing model.
+
+Indicative price.
+
+Duration, where relevant.
+
+Service delivery type.
+
+Optional images.
+
+Pricing models should include:
+
+Fixed price.
+
+Starting from.
+
+Hourly.
+
+Daily.
+
+Custom quotation.
+
+Contact for pricing.
+
+Do not force providers to disclose prices if they prefer quotations.
+
+Service areas
+
+Allow providers to specify:
+
+Physical business location, if applicable.
+
+Suburbs served.
+
+Cities served.
+
+Provinces served.
+
+Travel-to-customer availability.
+
+Remote service availability.
+
+Do not publicly expose a private residential address by default.
+
+Portfolio
+
+Allow image uploads for previous work.
+
+Include an image gallery.
+
+Use Firebase Storage with secure access rules and reasonable file size limits.
+
+Operating hours
+
+Allow providers to specify:
+
+Weekday hours.
+
+Weekend hours.
+
+Public holiday availability.
+
+Appointment-only status.
+
+Emergency availability, if applicable.
+
+Do not display a live availability claim unless the underlying schedule supports it.
+
+Reviews
+
+Show genuine reviews from eligible users.
+
+Each review should contain:
+
+Reviewer display name.
+
+Rating.
+
+Written feedback.
+
+Date.
+
+Optional provider response.
+
+Prevent duplicate reviews for the same completed interaction.
+
+Contact and booking panel
+
+Include:
+
+Send enquiry.
+
+Request quotation.
+
+Request booking.
+
+View available contact information, where the provider has chosen to share it.
+
+8. SERVICE PROVIDER REGISTRATION
+
+Create a dedicated provider registration process.
+
+Make it intuitive and progressive.
+
+Step 1: Account creation
+
+Fields:
+
+Full name.
+
+Email.
+
+Password.
+
+Confirm password.
+
+Provide Google Sign-In through Firebase Authentication.
+
+Step 2: Provider type
+
+Allow selection:
+
+Independent professional.
+
+Freelancer.
+
+Small business.
+
+Registered company.
+
+Other organisation.
+
+Do not require formal company registration for every individual provider.
+
+Step 3: Business or professional information
+
+Fields:
+
+Public business name.
+
+Professional name.
+
+Description.
+
+Main category.
+
+Additional categories.
+
+Phone number.
+
+Business email.
+
+Website, optional.
+
+Social media links, optional.
+
+Step 4: Location and service delivery
+
+Fields:
+
+Country.
+
+Province.
+
+City.
+
+Suburb.
+
+Service areas.
+
+Physical premises.
+
+Mobile services.
+
+Remote services.
+
+Step 5: Profile image and portfolio
+
+Allow uploading:
+
+Profile photograph.
+
+Business logo.
+
+Cover image.
+
+Portfolio images.
+
+Step 6: Pricing and availability
+
+Allow providers to configure their initial services, pricing models and operating hours.
+
+Step 7: Review and publish
+
+Display a profile preview.
+
+Allow the provider to publish their listing.
+
+The provider must be able to edit their profile later.
+
+Implement profile completion indicators.
+
+9. SERVICE SEEKER ACCOUNT
+
+Create a dedicated customer dashboard.
+
+Dashboard sections:
+
+Overview.
+
+My enquiries.
+
+My quotation requests.
+
+My bookings.
+
+Saved providers.
+
+Notifications.
+
+Messages.
+
+My reviews.
+
+Account settings.
+
+The dashboard should display recent activity and current booking statuses.
+
+Enquiry system
+
+A customer must be able to submit an enquiry to a provider.
+
+Fields:
+
+Service required.
+
+Description of the request.
+
+Preferred date, if relevant.
+
+Location, if relevant.
+
+Optional supporting image.
+
+Contact preferences.
+
+Save the enquiry in Firestore.
+
+Notify the provider through the in-app notification system.
+
+Quotation system
+
+Allow customers to request quotations from providers.
+
+Quotation statuses:
+
+Pending.
+
+Viewed.
+
+Responded.
+
+Accepted.
+
+Declined.
+
+Expired.
+
+Cancelled.
+
+Providers should be able to submit:
+
+Proposed price.
+
+Description.
+
+Included services.
+
+Estimated completion time.
+
+Expiry date.
+
+Customers should be able to accept or decline a quotation.
+
+Acceptance must not automatically mean that a service has been completed or paid for.
+
+Booking system
+
+Allow providers to offer appointment-based services.
+
+Customers should be able to:
+
+View available appointment slots.
+
+Select a date.
+
+Select an available time.
+
+Submit a booking request.
+
+Receive confirmation or rejection.
+
+Booking statuses:
+
+Requested.
+
+Confirmed.
+
+Rescheduled.
+
+Completed.
+
+Cancelled.
+
+No-show.
+
+Prevent overlapping confirmed appointments for the same provider using appropriate server-side transaction or validation logic.
+
+Support timezone-aware dates and times.
+
+Use Africa/Johannesburg as the initial display timezone for South African users.
+
+10. PROVIDER DASHBOARD
+
+Create a professional provider dashboard.
+
+Navigation:
+
+Overview.
+
+My profile.
+
+My services.
+
+Enquiries.
+
+Quotations.
+
+Bookings.
+
+Messages.
+
+Reviews.
+
+Analytics.
+
+Subscription.
+
+Settings.
+
+Dashboard overview
+
+Display:
+
+Total profile views.
+
+Total enquiries.
+
+New enquiries.
+
+Pending quotations.
+
+Upcoming bookings.
+
+Completed bookings.
+
+Average rating, where available.
+
+All metrics must be calculated from actual database records.
+
+Do not populate the production dashboard with fake statistics.
+
+My services
+
+Providers can:
+
+Create listings.
+
+Edit listings.
+
+Publish listings.
+
+Pause listings.
+
+Delete listings.
+
+Add photographs.
+
+Set pricing.
+
+Change categories.
+
+Enquiry management
+
+Providers can:
+
+View incoming enquiries.
+
+Open enquiry details.
+
+Respond.
+
+Mark as in progress.
+
+Mark as resolved.
+
+Analytics
+
+Provide simple analytics:
+
+Profile views over time.
+
+Enquiry volume.
+
+Popular service listings.
+
+Booking activity.
+
+Do not expose private customer data in public analytics.
+
+11. COMMUNICATION SYSTEM
+
+Create a secure in-app messaging system.
+
+Features:
+
+Customer-to-provider conversations.
+
+Message timestamps.
+
+Read indicators.
+
+Conversation list.
+
+Unread message count.
+
+Basic text messages.
+
+Optional image attachments.
+
+Conversations must only be accessible to their participants and authorised administrators for legitimate moderation purposes.
+
+Use Firestore listeners where appropriate.
+
+Implement pagination for messages.
+
+Add reporting and blocking functionality.
+
+Do not implement public access to private conversations.
+
+For the first release, direct WhatsApp contact can also be supported through a provider's voluntarily published business contact link.
+
+Do not send messages automatically without the user's action.
+
+12. REVIEWS AND TRUST SYSTEM
+
+Trust is a major part of the marketplace.
+
+Implement:
+
+Email verification.
+
+Optional phone verification.
+
+Provider identity verification workflow.
+
+Qualification verification where relevant.
+
+Genuine customer reviews.
+
+Review reporting.
+
+Listing reporting.
+
+Provider suspension.
+
+Moderation dashboard.
+
+Verification statuses:
+
+Not submitted.
+
+Pending review.
+
+Verified.
+
+Rejected.
+
+Suspended.
+
+A verification badge must only be displayed after an authorised verification process.
+
+Do not treat a provider's uploaded document as automatically verified.
+
+For regulated professions, build support for recording relevant registration or professional credentials.
+
+Never present an unverified professional as licensed or qualified.
+
+13. ADMINISTRATIVE DASHBOARD
+
+Build a protected administration interface.
+
+The admin dashboard should contain:
+
+Overview
+
+Total registered users.
+
+Total service providers.
+
+Total service seekers.
+
+Total published listings.
+
+Total categories.
+
+Total enquiries.
+
+Total bookings.
+
+Pending verification applications.
+
+Open reports.
+
+User management
+
+Search users.
+
+View user profiles.
+
+View account roles.
+
+Suspend accounts.
+
+Restore accounts.
+
+Review reported accounts.
+
+Provider management
+
+Review listings.
+
+Approve or reject provider verification.
+
+Manage provider status.
+
+Review reported listings.
+
+Category management
+
+Create categories.
+
+Edit categories.
+
+Add subcategories.
+
+Reorder categories.
+
+Upload category icons.
+
+Activate and deactivate categories.
+
+Moderation
+
+Review reported content.
+
+Investigate complaints.
+
+Moderate reviews.
+
+Record moderation decisions.
+
+Featured listings
+
+Allow administrators to select and manage promoted providers.
+
+Clearly label paid promotions.
+
+Platform settings
+
+Allow configuration of:
+
+Platform name.
+
+Logo.
+
+Contact information.
+
+Default currency.
+
+Supported countries.
+
+Available categories.
+
+Subscription settings.
+
+14. FIREBASE BACKEND ARCHITECTURE
+
+Use Firebase as the primary backend.
+
+Required Firebase services:
+
+Firebase Authentication.
+
+Cloud Firestore.
+
+Firebase Storage.
+
+Firebase Cloud Functions where server-side operations are needed.
+
+Use the Firebase modular SDK.
+
+Organise Firebase initialization in a dedicated configuration file.
+
+Use environment variables for configuration.
+
+Never expose service account credentials or private API keys in frontend code.
+
+Suggested Firestore structure
+
+Create the following collections:
+
+users
+
+Document ID: Firebase Authentication UID.
+
+Fields:
+
+uid
+
+fullName
+
+email
+
+phone
+
+photoURL
+
+role
+
+accountStatus
+
+country
+
+createdAt
+
+updatedAt
+
+providers
+
+Document ID: provider ID.
+
+Fields:
+
+providerId
+
+ownerUid
+
+providerType
+
+displayName
+
+slug
+
+description
+
+logoURL
+
+coverURL
+
+categories
+
+serviceAreas
+
+country
+
+province
+
+city
+
+suburb
+
+serviceDeliveryTypes
+
+operatingHours
+
+verificationStatus
+
+profileStatus
+
+ratingAverage
+
+reviewCount
+
+createdAt
+
+updatedAt
+
+services
+
+Fields:
+
+serviceId
+
+providerId
+
+ownerUid
+
+title
+
+slug
+
+description
+
+categoryId
+
+subcategoryId
+
+pricingModel
+
+price
+
+currency
+
+duration
+
+images
+
+status
+
+createdAt
+
+updatedAt
+
+categories
+
+Fields:
+
+categoryId
+
+name
+
+slug
+
+description
+
+icon
+
+parentId
+
+active
+
+displayOrder
+
+createdAt
+
+enquiries
+
+Fields:
+
+enquiryId
+
+customerUid
+
+providerId
+
+serviceId
+
+subject
+
+description
+
+requestedLocation
+
+preferredDate
+
+status
+
+createdAt
+
+updatedAt
+
+quotations
+
+Fields:
+
+quotationId
+
+enquiryId
+
+providerId
+
+customerUid
+
+amount
+
+currency
+
+description
+
+expiryDate
+
+status
+
+createdAt
+
+updatedAt
+
+bookings
+
+Fields:
+
+bookingId
+
+customerUid
+
+providerId
+
+serviceId
+
+startTime
+
+endTime
+
+status
+
+notes
+
+createdAt
+
+updatedAt
+
+conversations
+
+Fields:
+
+conversationId
+
+participantUids
+
+providerId
+
+customerUid
+
+lastMessage
+
+lastMessageAt
+
+createdAt
+
+messages
+
+Fields:
+
+messageId
+
+conversationId
+
+senderUid
+
+text
+
+attachments
+
+readAt
+
+createdAt
+
+reviews
+
+Fields:
+
+reviewId
+
+providerId
+
+customerUid
+
+bookingId
+
+rating
+
+comment
+
+providerResponse
+
+status
+
+createdAt
+
+favourites
+
+Fields:
+
+favouriteId
+
+customerUid
+
+providerId
+
+createdAt
+
+notifications
+
+Fields:
+
+notificationId
+
+recipientUid
+
+type
+
+title
+
+message
+
+relatedId
+
+read
+
+createdAt
+
+reports
+
+Fields:
+
+reportId
+
+reporterUid
+
+reportedUserUid
+
+providerId
+
+contentId
+
+reason
+
+description
+
+status
+
+createdAt
+
+subscriptions
+
+Fields:
+
+subscriptionId
+
+providerId
+
+ownerUid
+
+plan
+
+status
+
+startDate
+
+endDate
+
+analyticsEvents
+
+Fields:
+
+eventId
+
+providerId
+
+eventType
+
+anonymousSessionId
+
+createdAt
+
+Use appropriate document IDs and indexes.
+
+Use server timestamps for important audit fields.
+
+Use subcollections where they improve scalability, especially for conversations and messages.
+
+Do not duplicate unnecessary personal information across collections.
+
+Implement Firestore composite indexes for complex search and filtering queries.
+
+For search features that exceed Firestore's native querying capabilities, design a replaceable search service interface so an external search provider can be introduced later.
+
+15. SECURITY REQUIREMENTS
+
+Security is non-negotiable.
+
+Implement Firestore Security Rules and Firebase Storage Security Rules.
+
+Rules must enforce:
+
+Users can only modify their own personal profiles.
+
+Providers can only modify profiles they own.
+
+Providers cannot change their own verification status.
+
+Users cannot grant themselves administrative permissions.
+
+Only authorised administrators can manage categories and platform settings.
+
+Private enquiries are only accessible to their authorised participants.
+
+Conversations are only accessible to their participants.
+
+Users cannot alter other users' reviews.
+
+Reviews must be linked to eligible interactions.
+
+Users cannot arbitrarily modify booking or quotation ownership.
+
+Private uploaded documents must not be publicly accessible.
+
+Use server-side validation for sensitive operations.
+
+Do not rely on hiding buttons in the frontend as a security mechanism.
+
+Validate all user input.
+
+Use appropriate file type and size restrictions.
+
+Prevent unauthorised document uploads.
+
+Protect against abuse through rate limits, sensible query limits and server-side checks.
+
+Never store passwords directly in Firestore.
+
+Never put service account JSON files into GitHub.
+
+Never commit .env files containing secrets.
+
+Provide a complete firestore.rules file, firestore.indexes.json and storage.rules file.
+
+16. NOTIFICATIONS
+
+Implement an in-app notification centre.
+
+Notification examples:
+
+A new enquiry has arrived.
+
+A provider responded to your enquiry.
+
+A quotation has been received.
+
+Your booking has been confirmed.
+
+Your booking has been rescheduled.
+
+Your review received a response.
+
+Your verification application has been reviewed.
+
+Allow users to mark notifications as read.
+
+Design the system so email and push notifications can be added later.
+
+Do not claim email or SMS delivery is working until a real provider integration has been configured and tested.
+
+17. PAYMENTS AND MONETISATION
+
+Design the architecture to support future monetisation.
+
+Potential revenue models:
+
+Free basic provider listings.
+
+Premium provider subscriptions.
+
+Featured service placements.
+
+Business advertising packages.
+
+Optional booking-related commissions.
+
+For the first version, do not implement real money movement or collect payment card details.
+
+Build subscription plan display and administrative plan management in demonstration mode.
+
+Design a future payment gateway integration interface that can support an approved provider such as Paystack or another suitable South African payment processor.
+
+Real payment integration must be added only after provider eligibility, legal requirements, merchant onboarding, webhook verification and security have been properly addressed.
+
+Never simulate a successful real payment.
+
+18. APPLICATION TECHNOLOGY AND CODE STRUCTURE
+
+Use:
+
+React.
+
+TypeScript.
+
+Vite, if appropriate for the Netlify deployment target.
+
+React Router.
+
+Tailwind CSS.
+
+Lucide React.
+
+Firebase Authentication.
+
+Cloud Firestore.
+
+Firebase Storage.
+
+Firebase Cloud Functions for privileged server-side operations.
+
+React Hook Form.
+
+Zod for input validation.
+
+Create a modular project structure.
+
+Suggested structure:
+
+src/
+components/
+common/
+navigation/
+search/
+providers/
+services/
+bookings/
+messaging/
+dashboard/
+admin/
+
+pages/
+HomePage.tsx
+ExplorePage.tsx
+SearchResultsPage.tsx
+ProviderProfilePage.tsx
+LoginPage.tsx
+RegisterPage.tsx
+CustomerDashboard.tsx
+ProviderDashboard.tsx
+AdminDashboard.tsx
+NotFoundPage.tsx
+
+features/
+authentication/
+providers/
+services/
+enquiries/
+quotations/
+bookings/
+messaging/
+reviews/
+notifications/
+administration/
+
+firebase/
+config.ts
+auth.ts
+firestore.ts
+storage.ts
+
+hooks/
+contexts/
+routes/
+services/
+schemas/
+types/
+utils/
+styles/
+
+functions/
+src/
+
+public/
+
+Do not put the entire application in one component.
+
+Create reusable components and clearly separated service functions.
+
+Use TypeScript interfaces for all important database entities.
+
+Implement proper error boundaries.
+
+Implement loading skeletons and empty states.
+
+19. RESPONSIVE DESIGN
+
+The application must work properly on:
+
+Desktop.
+
+Laptop.
+
+Tablet.
+
+Android smartphones.
+
+iPhones.
+
+Mobile-first design is important because many of the intended service providers will primarily use smartphones.
+
+On mobile:
+
+Use a compact navigation system.
+
+Make search accessible.
+
+Use readable cards.
+
+Ensure buttons are touch-friendly.
+
+Keep forms simple.
+
+Avoid horizontal overflow.
+
+Make provider dashboards usable on small screens.
+
+Use a bottom navigation bar for authenticated mobile experiences where appropriate.
+
+20. ACCESSIBILITY AND PERFORMANCE
+
+Follow good accessibility practices.
+
+Implement:
+
+Semantic HTML.
+
+Accessible labels.
+
+Keyboard navigation.
+
+Visible focus indicators.
+
+Sufficient colour contrast.
+
+Descriptive image alt text.
+
+Screen-reader-friendly controls.
+
+Performance requirements:
+
+Lazy-load images.
+
+Optimise image sizes.
+
+Paginate large lists.
+
+Avoid unnecessary Firestore reads.
+
+Use efficient queries.
+
+Debounce search inputs.
+
+Cache appropriate public data.
+
+Avoid loading entire collections into memory.
+
+Use appropriate loading and error states.
+
+21. SEO AND DISCOVERABILITY
+
+Public provider profiles should be search-engine-friendly.
+
+Implement:
+
+Descriptive page titles.
+
+Meta descriptions.
+
+Clean URLs.
+
+Descriptive slugs.
+
+Open Graph metadata.
+
+Canonical URLs.
+
+Sitemap support.
+
+Robots.txt.
+
+Structured data where appropriate.
+
+Public provider profile URLs should follow a structure similar to:
+
+/provider/business-name
+
+Category pages:
+
+/services/automotive
+
+Subcategory pages:
+
+/services/automotive/towing
+
+Search results:
+
+/search?q=tow+truck&location=sandton
+
+Ensure private dashboards and personal information are not indexed.
+
+22. INITIAL DATA AND DEMONSTRATION MODE
+
+Create a small set of clearly labelled demonstration records for development and preview purposes.
+
+Include fictional examples of:
+
+A towing provider.
+
+A plumbing business.
+
+A freelance graphic designer.
+
+A mobile nail technician.
+
+A swimming instructor.
+
+A bakery.
+
+A real estate agent.
+
+A photography business.
+
+Create realistic category and service relationships.
+
+Never present demonstration businesses as real businesses.
+
+Do not invent verified badges, genuine customer reviews or actual booking availability.
+
+Keep demonstration data isolated from production user data.
+
+Create a clear method for removing demonstration records before launch.
+
+23. REQUIRED FUNCTIONAL TESTING
+
+Before considering the initial version complete, test the following.
+
+Authentication
+
+Register a new account.
+
+Sign in.
+
+Sign out.
+
+Recover a password.
+
+Google Sign-In, when configured.
+
+Protect authenticated routes.
+
+Provider registration
+
+Complete provider onboarding.
+
+Create a provider profile.
+
+Upload a profile image.
+
+Add a service.
+
+Edit a service.
+
+Publish and unpublish a listing.
+
+Discovery
+
+Search by service.
+
+Search by location.
+
+Filter by category.
+
+Open a provider profile.
+
+Save a provider.
+
+View search results on mobile.
+
+Customer interactions
+
+Submit an enquiry.
+
+Request a quotation.
+
+View quotation status.
+
+Submit a booking request.
+
+View booking history.
+
+Provider interactions
+
+Receive an enquiry.
+
+Respond to an enquiry.
+
+Create a quotation.
+
+Manage a booking.
+
+View dashboard analytics.
+
+Administration
+
+Access the admin dashboard with authorised credentials.
+
+Manage categories.
+
+Review provider applications.
+
+Moderate reports.
+
+Suspend a test listing.
+
+Security
+
+Test that one user cannot access or modify another user's private data.
+
+Test direct Firestore access, not only the user interface.
+
+Test that providers cannot promote themselves to verified status or administrator status.
+
+24. DEPLOYMENT AND GITHUB REQUIREMENTS
+
+Prepare the application for a clean GitHub repository.
+
+Include:
+
+package.json.
+
+package-lock.json.
+
+README.md.
+
+.gitignore.
+
+.env.example.
+
+firestore.rules.
+
+firestore.indexes.json.
+
+storage.rules.
+
+netlify.toml.
+
+Firebase configuration instructions.
+
+Deployment instructions.
+
+The Netlify deployment should use a production build command and the correct publish directory.
+
+Configure a single-page application redirect so React Router routes work after refreshing a page.
+
+For example, use a Netlify redirect configuration that routes application paths to index.html.
+
+Do not commit secrets.
+
+Document the required environment variables.
+
+Separate development and production configuration.
+
+Important architecture requirement:
+
+Use Firebase client SDK for normal authenticated frontend operations, protected by strict Firebase Security Rules.
+
+For privileged operations, use Firebase Cloud Functions or another compatible serverless backend.
+
+Do not assume that Google AI Studio's built-in Node.js server runtime automatically runs on Netlify. If the generated project depends on a persistent Node server, refactor that functionality into compatible serverless functions or a supported hosting environment.
+
+Ensure that the final application can be built and deployed independently of the Google AI Studio preview environment.
+
+25. FINAL DESIGN EXPECTATIONS
+
+The finished product should feel like a combination of a modern professional directory, service marketplace and business-discovery platform.
+
+It should not look like a basic school project.
+
+Prioritise:
+
+A memorable homepage.
+
+Excellent search experience.
+
+Attractive provider profiles.
+
+Smooth registration.
+
+Functional dashboards.
+
+Strong mobile responsiveness.
+
+Reliable Firebase integration.
+
+Clear trust indicators.
+
+Professional typography.
+
+Consistent branding.
+
+Create a polished first impression.
+
+The user should understand the platform within five seconds of visiting the homepage.
+
+26. BUILD EXECUTION INSTRUCTIONS
+
+Do not attempt to generate the entire application as a single untested block of code.
+
+Work in structured implementation phases.
+
+Phase 1: Project foundation, design system, navigation and homepage.
+
+Phase 2: Firebase integration, authentication and user roles.
+
+Phase 3: Provider onboarding, profiles and service listings.
+
+Phase 4: Search, categories, filters and location discovery.
+
+Phase 5: Customer enquiries and quotation management.
+
+Phase 6: Booking system and notifications.
+
+Phase 7: Provider dashboard and customer dashboard.
+
+Phase 8: Admin dashboard and moderation.
+
+Phase 9: Security rules, validation and testing.
+
+Phase 10: Production preparation, GitHub synchronisation and Netlify deployment.
+
+At the end of each phase:
+
+Explain what was implemented.
+
+Identify any files created or modified.
+
+Test the relevant functionality.
+
+Fix compilation and runtime errors.
+
+Identify any Firebase configuration still required.
+
+Confirm that previously implemented functionality still works.
+
+Do not silently replace working functionality with placeholder screens.
+
+Do not skip phases simply to make the application appear finished.
+
+When a feature requires credentials, explain exactly which credentials are required and where they should be configured.
+
+If a requirement is ambiguous, make a sensible architectural decision and document it.
+
+Do not fabricate successful integrations, database writes or external service responses.
+
+FINAL PRODUCT OBJECTIVE
+
+Build SERVORA into a functional, secure and extensible universal service marketplace.
+
+The first release must allow:
+
+A visitor to discover services.
+
+A customer to register and search.
+
+A provider to register and publish a service profile.
+
+Customers to contact providers through enquiries.
+
+Customers to request quotations.
+
+Providers to manage their enquiries.
+
+Customers to request appointments.
+
+Providers to manage booking requests.
+
+Administrators to manage users, categories and listings.
+
+Build the foundations properly so that additional service categories, countries, business tools, subscriptions and payment integrations can be introduced without rebuilding the application.
+
+The long-term vision is to create a major digital platform connecting service providers with the people and organisations that need them.
+
+Build with that ambition, but validate the first release with real users.
+
+SERVORA — Find services. Connect. Get things done.

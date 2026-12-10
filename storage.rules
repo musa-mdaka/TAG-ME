@@ -1,0 +1,78 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerified() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isStorageAdmin() {
+      return isVerified() && (
+        ('email' in request.auth.token && request.auth.token.email.lower() == 'musamdpu@gmail.com') ||
+        ('admin' in request.auth.token && request.auth.token.admin == true)
+      );
+    }
+
+    // Public provider storefront assets (logos, covers, portfolio, service photos)
+    match /providers/{uid}/{allPaths=**} {
+      allow read: if true;
+      allow write: if isVerified()
+        && request.auth.uid == uid
+        && request.resource.size < 5 * 1024 * 1024
+        && request.resource.contentType.matches('image/.*');
+      allow delete: if isVerified() && (request.auth.uid == uid || isStorageAdmin());
+    }
+
+    // User profile avatars (readable by signed-in users, owned writes/deletes)
+    match /users/{uid}/{allPaths=**} {
+      allow read: if isSignedIn();
+      allow write: if isVerified()
+        && request.auth.uid == uid
+        && request.resource.size < 3 * 1024 * 1024
+        && request.resource.contentType.matches('image/.*');
+      allow delete: if isVerified() && (request.auth.uid == uid || isStorageAdmin());
+    }
+
+    // Customer enquiry supporting images (direct get by URL only; no directory listing)
+    match /enquiries/{uid}/{allPaths=**} {
+      allow get: if isSignedIn();
+      allow list: if isSignedIn() && (request.auth.uid == uid || isStorageAdmin());
+      allow write: if isVerified()
+        && request.auth.uid == uid
+        && request.resource.size < 4 * 1024 * 1024
+        && request.resource.contentType.matches('image/.*');
+      allow delete: if isVerified() && (request.auth.uid == uid || isStorageAdmin());
+    }
+
+    // In-app conversation image attachments (UID-prefixed writes, no directory listing)
+    match /conversations/{conversationId}/{fileName} {
+      allow get: if isSignedIn();
+      allow list: if isStorageAdmin();
+      allow create, update: if isVerified()
+        && fileName.matches('^' + request.auth.uid + '_.*')
+        && request.resource.size < 4 * 1024 * 1024
+        && request.resource.contentType.matches('image/.*');
+      allow delete: if isVerified() && (fileName.matches('^' + request.auth.uid + '_.*') || isStorageAdmin());
+    }
+
+    // Private provider credential & identity verification documents (strictly isolated)
+    match /verificationDocs/{uid}/{allPaths=**} {
+      allow read: if isSignedIn() && (request.auth.uid == uid || isStorageAdmin());
+      allow write: if isVerified()
+        && request.auth.uid == uid
+        && request.resource.size < 5 * 1024 * 1024
+        && (
+          request.resource.contentType.matches('image/.*') ||
+          request.resource.contentType == 'application/pdf'
+        );
+      allow delete: if isVerified() && (request.auth.uid == uid || isStorageAdmin());
+    }
+
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}

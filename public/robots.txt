@@ -1,0 +1,10 @@
+User-agent: *
+Allow: /
+Allow: /explore
+Allow: /services/
+Allow: /provider/
+Disallow: /dashboard
+Disallow: /provider-dashboard
+Disallow: /admin
+Disallow: /login
+Disallow: /register
