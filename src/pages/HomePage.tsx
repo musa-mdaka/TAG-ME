@@ -72,12 +72,12 @@ export function HomePage() {
   useDocumentMeta({
     title: `${settings.platformName} — ${settings.tagline}`,
     description:
-      'Discover trusted independent professionals, freelancers, and businesses across South Africa and beyond. Compare profiles, request quotes, and book directly on TAG.',
+      'Discover trusted independent professionals, freelancers, and businesses across South Africa and beyond. Compare profiles, request quotes, and book directly on TAG ME.',
     canonicalPath: '/',
     jsonLd: {
       '@context': 'https://schema.org',
       '@type': 'WebSite',
-      name: settings.platformName || 'TAG',
+      name: settings.platformName || 'TAG ME',
       description: settings.tagline || 'Find services. Connect. Get things done.',
       url: typeof window !== 'undefined' ? window.location.origin : 'https://tagmarketplace.co.za',
       potentialAction: {
@@ -413,7 +413,7 @@ export function HomePage() {
         )}
       </section>
 
-      {/* Interactive Sequential Motion & How TAG Works */}
+      {/* Interactive Sequential Motion & How TAG ME Works */}
       <section
         id="how-it-works"
         data-scroll-section
@@ -460,7 +460,7 @@ export function HomePage() {
                 Active Directory
               </p>
               <h2 className="mt-2 font-display text-3xl sm:text-4xl font-semibold text-[#1D1D1F] tracking-[-0.03em]">
-                Discover providers on TAG.
+                Discover providers on TAG ME.
               </h2>
               <p className="mt-2 text-xs font-mono tabular-nums text-[#6E6E73]">
                 {providerCount} published providers · {serviceCount} active service packages
@@ -489,7 +489,7 @@ export function HomePage() {
                 No published provider profiles yet
               </p>
               <p className="mt-1 text-sm text-[#6E6E73]">
-                Be the first business or independent professional to publish a listing on TAG.
+                Be the first business or independent professional to publish a listing on TAG ME.
               </p>
               <Link
                 to="/become-provider"

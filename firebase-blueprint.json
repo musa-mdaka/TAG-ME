@@ -76,6 +76,7 @@
         "availabilitySlots": { "type": "array" },
         "weekendAvailable": { "type": "boolean" },
         "emergencyAvailable": { "type": "boolean" },
+        "isDemo": { "type": "boolean" },
         "createdAt": { "type": "string", "format": "date-time" },
         "updatedAt": { "type": "string", "format": "date-time" }
       },
@@ -122,6 +123,7 @@
         "deliveryTypes": { "type": "array" },
         "images": { "type": "array" },
         "status": { "type": "string", "enum": ["published", "paused", "suspended"] },
+        "isDemo": { "type": "boolean" },
         "createdAt": { "type": "string", "format": "date-time" },
         "updatedAt": { "type": "string", "format": "date-time" }
       },

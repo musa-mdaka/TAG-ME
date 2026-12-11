@@ -36,9 +36,9 @@ export async function ensureUserDocument(
         const ref = doc(db, 'users', user.uid);
         const safeRole: UserRole = desiredRole === 'provider' ? 'provider' : 'seeker';
         const safeName =
-          (fullNameOverride || user.displayName || user.email?.split('@')[0] || 'TAG User')
+          (fullNameOverride || user.displayName || user.email?.split('@')[0] || 'TAG ME User')
             .trim()
-            .slice(0, 120) || 'TAG User';
+            .slice(0, 120) || 'TAG ME User';
         const safeEmail =
           (user.email || `${user.uid}@tag.local`).trim().slice(0, 180) || `${user.uid}@tag.local`;
 

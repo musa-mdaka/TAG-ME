@@ -11,7 +11,7 @@ import { useDocumentMeta } from '../hooks/useDocumentMeta';
 
 export function LoginPage() {
   useDocumentMeta({
-    title: 'Sign In · TAG',
+    title: 'Sign In · TAG ME',
     noindex: true,
   });
 
@@ -72,7 +72,7 @@ export function LoginPage() {
     <div className="max-w-md mx-auto px-4 py-14">
       <div className="apple-card p-7 sm:p-9 tag-animate-fade-scale">
         <h1 className="font-display text-2xl sm:text-3xl font-extrabold text-[#1D1D1F] tracking-[-0.025em]">
-          Sign in to TAG
+          Sign in to TAG ME
         </h1>
         <p className="mt-1.5 text-sm text-[#6E6E73]">
           Manage enquiries, quotations, bookings, and your provider profile.
@@ -162,7 +162,7 @@ export function LoginPage() {
         </form>
 
         <p className="mt-6 text-center text-xs text-[#6E6E73]">
-          New to TAG?{' '}
+          New to TAG ME?{' '}
           <Link to="/register" className="font-semibold text-[#0066CC] hover:underline">
             Create an account
           </Link>

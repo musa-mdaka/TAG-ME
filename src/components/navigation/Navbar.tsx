@@ -73,7 +73,7 @@ export function Navbar() {
             ))}
           </nav>
 
-          {/* Center Zone: Geometric TAG Emblem + Wordmark */}
+          {/* Center Zone: Geometric TAG ME Emblem + Wordmark */}
           <Link
             to="/"
             className="inline-flex items-center gap-2.5 font-display text-lg sm:text-xl font-extrabold tracking-[0.06em] text-[#1D1D1F] whitespace-nowrap shrink-0 justify-self-start md:justify-self-center pl-1 md:pl-0"
@@ -89,7 +89,7 @@ export function Navbar() {
               <rect x="2" y="16" width="10" height="10" rx="5" fill="#F5B700" />
               <rect x="16" y="16" width="10" height="10" rx="3" fill="#0B0F17" />
             </svg>
-            <span>TAG</span>
+            <span>TAG ME</span>
           </Link>
 
           {/* Right Zone: Clean Typography Links + Primary Obsidian Pill Action */}

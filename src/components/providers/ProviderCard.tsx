@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ShieldCheck, Star } from 'lucide-react';
 import { ProviderProfile, ServiceListing } from '../../types/marketplace';
-import { formatServicePrice } from '../../utils/formatters';
+import { formatServicePrice, sanitizeMediaUrl } from '../../utils/formatters';
 
 interface ProviderCardProps {
   provider: ProviderProfile;
@@ -26,6 +26,8 @@ export function ProviderCard({
     d === 'mobile' ? 'Mobile' : d === 'remote' ? 'Remote' : 'On-site'
   );
 
+  const safeCover = sanitizeMediaUrl(provider.coverURL);
+
   return (
     <article className="group apple-card apple-card-hover overflow-hidden flex flex-col justify-between h-full">
       <div>
@@ -33,9 +35,9 @@ export function ProviderCard({
           to={`/provider/${provider.slug || provider.providerId}`}
           className="block relative aspect-[4/3] bg-[#F5F5F7] overflow-hidden"
         >
-          {provider.coverURL && !imgFailed ? (
+          {safeCover && !imgFailed ? (
             <img
-              src={provider.coverURL}
+              src={safeCover}
               alt={`${provider.displayName} service showcase`}
               referrerPolicy="no-referrer"
               loading="lazy"

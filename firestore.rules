@@ -108,7 +108,7 @@ service cloud.firestore {
           'languages', 'whatsappNumber', 'businessEmail', 'website', 'portfolioURLs',
           'verificationStatus', 'credentialNote', 'profileStatus', 'featured',
           'ratingAverage', 'reviewCount', 'availabilitySlots', 'weekendAvailable',
-          'emergencyAvailable', 'createdAt', 'updatedAt'
+          'emergencyAvailable', 'isDemo', 'createdAt', 'updatedAt'
         ])
         && isValidId(data.providerId)
         && isValidId(data.ownerUid)
@@ -145,6 +145,7 @@ service cloud.firestore {
         && (!('availabilitySlots' in data) || isValidBoundedList(data.availabilitySlots, 24))
         && (!('weekendAvailable' in data) || data.weekendAvailable is bool)
         && (!('emergencyAvailable' in data) || data.emergencyAvailable is bool)
+        && (!('isDemo' in data) || data.isDemo is bool)
         && data.createdAt is timestamp
         && data.updatedAt is timestamp;
     }
@@ -157,7 +158,7 @@ service cloud.firestore {
         && data.keys().hasOnly([
           'serviceId', 'providerId', 'ownerUid', 'title', 'slug', 'description',
           'categoryId', 'categoryName', 'subcategory', 'pricingModel', 'price',
-          'currency', 'duration', 'deliveryTypes', 'images', 'status', 'createdAt', 'updatedAt'
+          'currency', 'duration', 'deliveryTypes', 'images', 'status', 'isDemo', 'createdAt', 'updatedAt'
         ])
         && isValidId(data.serviceId)
         && isValidId(data.providerId)
@@ -175,6 +176,7 @@ service cloud.firestore {
         && (!('deliveryTypes' in data) || isValidBoundedList(data.deliveryTypes, 4))
         && (!('images' in data) || isValidBoundedList(data.images, 6))
         && data.status in ['published', 'paused', 'suspended']
+        && (!('isDemo' in data) || data.isDemo is bool)
         && data.createdAt is timestamp
         && data.updatedAt is timestamp;
     }
@@ -512,14 +514,19 @@ service cloud.firestore {
         && isValidId(providerId)
         && isValidProvider(incoming())
         && incoming().providerId == providerId
-        && incoming().ownerUid == request.auth.uid
-        && isActiveAccount()
-        && incoming().verificationStatus in ['not_submitted', 'pending_review']
-        && incoming().featured == false
-        && incoming().ratingAverage == 0
-        && incoming().reviewCount == 0
         && incoming().createdAt == request.time
-        && incoming().updatedAt == request.time;
+        && incoming().updatedAt == request.time
+        && (
+          isAdmin() ||
+          (
+            incoming().ownerUid == request.auth.uid
+            && isActiveAccount()
+            && incoming().verificationStatus in ['not_submitted', 'pending_review']
+            && incoming().featured == false
+            && incoming().ratingAverage == 0
+            && incoming().reviewCount == 0
+          )
+        );
       allow update: if isVerifiedUser()
         && isValidId(providerId)
         && isValidProvider(incoming())
@@ -592,13 +599,18 @@ service cloud.firestore {
       allow create: if isVerifiedUser()
         && isValidId(serviceId)
         && isValidService(incoming())
-        && isActiveAccount()
         && incoming().serviceId == serviceId
-        && incoming().ownerUid == request.auth.uid
-        && incoming().status in ['published', 'paused']
-        && get(/databases/$(database)/documents/providers/$(incoming().providerId)).data.ownerUid == request.auth.uid
         && incoming().createdAt == request.time
-        && incoming().updatedAt == request.time;
+        && incoming().updatedAt == request.time
+        && (
+          isAdmin() ||
+          (
+            isActiveAccount()
+            && incoming().ownerUid == request.auth.uid
+            && incoming().status in ['published', 'paused']
+            && get(/databases/$(database)/documents/providers/$(incoming().providerId)).data.ownerUid == request.auth.uid
+          )
+        );
       allow update: if isVerifiedUser()
         && isValidId(serviceId)
         && isValidService(incoming())

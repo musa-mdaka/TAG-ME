@@ -148,14 +148,14 @@ export function ExplorePage() {
   useDocumentMeta({
     title: filters.category
       ? filters.subcategory
-        ? `${filters.subcategory} · ${filters.category} · TAG South Africa`
-        : `${filters.category} Services · TAG South Africa`
+        ? `${filters.subcategory} · ${filters.category} · TAG ME South Africa`
+        : `${filters.category} Services · TAG ME South Africa`
       : filters.query
-        ? `Search: ${filters.query} · TAG`
-        : 'Explore Services · TAG Marketplace',
+        ? `Search: ${filters.query} · TAG ME`
+        : 'Explore Services · TAG ME Marketplace',
     description: filters.category
-      ? `Browse ${filters.category} service providers across South Africa on TAG. Compare verified professionals, pricing, and availability.`
-      : 'Search trusted independent professionals, trades, freelancers, and local businesses across South Africa on TAG.',
+      ? `Browse ${filters.category} service providers across South Africa on TAG ME. Compare verified professionals, pricing, and availability.`
+      : 'Search trusted independent professionals, trades, freelancers, and local businesses across South Africa on TAG ME.',
     canonicalPath: categorySlug
       ? subcategorySlug
         ? `/services/${categorySlug}/${subcategorySlug}`
@@ -471,7 +471,7 @@ export function ExplorePage() {
                 ? filters.subcategory
                   ? `${filters.subcategory} · ${filters.category}`
                   : `${filters.category} Services`
-                : 'Explore Services on TAG'}
+                : 'Explore Services on TAG ME'}
             </h1>
             <p className="mt-1 text-sm text-[#6E6E73]">
               Search by trade, service package, provider name, suburb, city, or postal code.

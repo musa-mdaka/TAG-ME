@@ -25,10 +25,12 @@ import {
   fetchCategories,
   fetchPlatformSettings,
   grantAdminAccess,
+  removeDemoCatalogFromFirestore,
   revokeAdminAccess,
   saveCategory,
   savePlatformSettings,
   seedDefaultCategories,
+  seedDemoCatalogToFirestore,
 } from '../services/marketplaceService';
 import {
   AdminRecord,
@@ -61,7 +63,7 @@ export function AdminDashboard() {
   const { refreshMarketplace } = useMarketplace();
 
   useDocumentMeta({
-    title: 'Administration · TAG',
+    title: 'Administration · TAG ME',
     noindex: true,
   });
 
@@ -84,12 +86,12 @@ export function AdminDashboard() {
   const [reports, setReports] = useState<ReportItem[]>([]);
   const [reviews, setReviews] = useState<Review[]>([]);
   const [settings, setSettings] = useState<PlatformSettings>({
-    platformName: 'TAG',
+    platformName: 'TAG ME',
     tagline: 'Find services. Connect. Get things done.',
     supportEmail: 'support@tagmarketplace.co.za',
     defaultCurrency: 'ZAR',
     supportedCountries: ['South Africa'],
-    demoListingsEnabled: false,
+    demoListingsEnabled: true,
   });
   const [countriesText, setCountriesText] = useState('South Africa');
 
@@ -235,7 +237,7 @@ export function AdminDashboard() {
             Protected Console
           </p>
           <h1 className="mt-1 font-display text-2xl sm:text-3xl font-extrabold text-[#1D1D1F]">
-            TAG Administration
+            TAG ME Administration
           </h1>
         </div>
         <Link
@@ -288,22 +290,67 @@ export function AdminDashboard() {
           {loading ? (
             <div className="h-64 apple-card animate-pulse" />
           ) : tab === 'overview' ? (
-            <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
-              {[
-                { label: 'Registered Users', val: stats.users },
-                { label: 'Provider Profiles', val: stats.providers },
-                { label: 'Published Services', val: stats.services },
-                { label: 'Enquiries', val: stats.enquiries },
-                { label: 'Bookings', val: stats.bookings },
-                { label: 'Open Reports', val: stats.openReports },
-              ].map((item) => (
-                <div key={item.label} className="apple-card apple-card-hover p-5">
-                  <p className="text-xs font-medium text-[#6E6E73]">{item.label}</p>
-                  <p className="mt-2 font-mono tabular-nums text-3xl font-bold text-[#1D1D1F]">
-                    {item.val}
+            <div className="space-y-6">
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
+                {[
+                  { label: 'Registered Users', val: stats.users },
+                  { label: 'Provider Profiles', val: stats.providers },
+                  { label: 'Published Services', val: stats.services },
+                  { label: 'Enquiries', val: stats.enquiries },
+                  { label: 'Bookings', val: stats.bookings },
+                  { label: 'Open Reports', val: stats.openReports },
+                ].map((item) => (
+                  <div key={item.label} className="apple-card apple-card-hover p-5">
+                    <p className="text-xs font-medium text-[#6E6E73]">{item.label}</p>
+                    <p className="mt-2 font-mono tabular-nums text-3xl font-bold text-[#1D1D1F]">
+                      {item.val}
+                    </p>
+                  </div>
+                ))}
+              </div>
+
+              <div className="apple-card p-6 flex flex-wrap items-center justify-between gap-4">
+                <div className="max-w-lg">
+                  <p className="text-xs font-bold uppercase tracking-[0.12em] text-[#0066CC]">
+                    Marketplace Demo Catalog
+                  </p>
+                  <h2 className="mt-1 font-display text-lg font-bold text-[#1D1D1F]">
+                    36 Demo Businesses · 72 Service Packages
+                  </h2>
+                  <p className="mt-1 text-xs text-[#6E6E73]">
+                    3 businesses populated across all 12 categories. Sync them directly into Cloud Firestore or remove them cleanly before production launch.
                   </p>
                 </div>
-              ))}
+                <div className="flex flex-wrap gap-2.5">
+                  <button
+                    type="button"
+                    onClick={() =>
+                      void runAction(async () => {
+                        const res = await seedDemoCatalogToFirestore();
+                        await loadAdmin();
+                        await refreshMarketplace();
+                        void res;
+                      }, 'All 36 demo businesses and 72 service packages synced to Cloud Firestore.')
+                    }
+                    className="px-4 py-2 rounded-full bg-[#0B0F17] hover:bg-[#0066CC] text-white text-xs font-semibold cursor-pointer transition-colors"
+                  >
+                    Sync 36 Demo Businesses to Firestore
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      void runAction(async () => {
+                        await removeDemoCatalogFromFirestore();
+                        await loadAdmin();
+                        await refreshMarketplace();
+                      }, 'Demo businesses removed from Cloud Firestore and demo mode disabled.')
+                    }
+                    className="px-4 py-2 rounded-full border border-[#D9534F]/40 text-xs font-semibold text-[#D9534F] hover:bg-[#FDF0EF] cursor-pointer transition-colors"
+                  >
+                    Remove Demo Listings
+                  </button>
+                </div>
+              </div>
             </div>
           ) : tab === 'providers' ? (
             <AdminProvidersPanel
@@ -684,12 +731,27 @@ export function AdminDashboard() {
                   Show isolated Demonstration Listings in public search (turn off before production launch)
                 </span>
               </label>
-              <button
-                type="submit"
-                className="px-6 py-2.5 rounded-full bg-[#1D1D1F] hover:bg-[#0066CC] text-white text-sm font-semibold cursor-pointer transition-colors"
-              >
-                Save Platform Settings
-              </button>
+              <div className="flex flex-wrap items-center gap-3 pt-2">
+                <button
+                  type="submit"
+                  className="px-6 py-2.5 rounded-full bg-[#1D1D1F] hover:bg-[#0066CC] text-white text-sm font-semibold cursor-pointer transition-colors"
+                >
+                  Save Platform Settings
+                </button>
+                <button
+                  type="button"
+                  onClick={() =>
+                    void runAction(async () => {
+                      await seedDemoCatalogToFirestore();
+                      await loadAdmin();
+                      await refreshMarketplace();
+                    }, 'All 36 demo businesses and 72 service packages synced to Cloud Firestore.')
+                  }
+                  className="px-5 py-2.5 rounded-full border border-black/[0.1] bg-[#F5F5F7] hover:bg-white text-xs font-semibold text-[#1D1D1F] cursor-pointer transition-colors"
+                >
+                  Sync 36 Demo Businesses
+                </button>
+              </div>
             </form>
           )}
         </section>

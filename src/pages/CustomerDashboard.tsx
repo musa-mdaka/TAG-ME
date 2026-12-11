@@ -57,7 +57,7 @@ type TabId =
 
 export function CustomerDashboard() {
   useDocumentMeta({
-    title: 'Customer Workspace · TAG',
+    title: 'Customer Workspace · TAG ME',
     noindex: true,
   });
 

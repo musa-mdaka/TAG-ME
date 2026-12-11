@@ -6,6 +6,7 @@ import {
   useEffect,
   useState,
 } from 'react';
+import { DEMO_PROVIDERS, DEMO_SERVICES } from '../data/demoCatalog';
 import {
   fetchPublishedCatalogCounts,
   subscribeActiveCategories,
@@ -43,12 +44,12 @@ export function MarketplaceProvider({ children }: { children: ReactNode }) {
   const [providerCount, setProviderCount] = useState(0);
   const [serviceCount, setServiceCount] = useState(0);
   const [settings, setSettings] = useState<PlatformSettings>({
-    platformName: 'TAG',
+    platformName: 'TAG ME',
     tagline: 'Find services. Connect. Get things done.',
     supportEmail: 'support@tagmarketplace.co.za',
     defaultCurrency: 'ZAR',
     supportedCountries: ['South Africa'],
-    demoListingsEnabled: false,
+    demoListingsEnabled: true,
   });
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -58,15 +59,43 @@ export function MarketplaceProvider({ children }: { children: ReactNode }) {
     setError(null);
     try {
       const [provs, svcs, counts, cfg] = await Promise.all([
-        fetchPublishedProviders(60),
-        fetchPublishedServices(100),
+        fetchPublishedProviders(80),
+        fetchPublishedServices(140),
         fetchPublishedCatalogCounts().catch(() => ({ providerCount: 0, serviceCount: 0 })),
         fetchPlatformSettings(),
       ]);
-      setProviders(provs);
-      setServices(svcs);
-      setProviderCount(counts.providerCount || provs.length);
-      setServiceCount(counts.serviceCount || svcs.length);
+
+      let mergedProviders = provs;
+      let mergedServices = svcs;
+
+      if (cfg.demoListingsEnabled) {
+        const liveProvIds = new Set(provs.map((p) => p.providerId));
+        const liveSvcIds = new Set(svcs.map((s) => s.serviceId));
+        mergedProviders = [
+          ...provs,
+          ...DEMO_PROVIDERS.filter((d) => !liveProvIds.has(d.providerId)),
+        ];
+        mergedServices = [
+          ...svcs,
+          ...DEMO_SERVICES.filter((d) => !liveSvcIds.has(d.serviceId)),
+        ];
+      } else {
+        mergedProviders = provs.filter((p) => !p.isDemo);
+        mergedServices = svcs.filter((s) => !s.isDemo);
+      }
+
+      setProviders(mergedProviders);
+      setServices(mergedServices);
+      setProviderCount(
+        cfg.demoListingsEnabled
+          ? Math.max(counts.providerCount, mergedProviders.length)
+          : counts.providerCount || mergedProviders.length
+      );
+      setServiceCount(
+        cfg.demoListingsEnabled
+          ? Math.max(counts.serviceCount, mergedServices.length)
+          : counts.serviceCount || mergedServices.length
+      );
       setSettings(cfg);
     } catch (err) {
       setError(

@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ShieldCheck, Star } from 'lucide-react';
 import { ProviderProfile, ServiceListing } from '../../types/marketplace';
-import { formatServicePrice } from '../../utils/formatters';
+import { formatServicePrice, sanitizeMediaUrl } from '../../utils/formatters';
 
 interface ServiceListingCardProps {
   service: ServiceListing;
@@ -12,7 +12,7 @@ interface ServiceListingCardProps {
 export function ServiceListingCard({ service, provider }: ServiceListingCardProps) {
   const [imgFailed, setImgFailed] = useState(false);
 
-  const previewImg = service.images?.[0] || provider?.coverURL || '';
+  const previewImg = sanitizeMediaUrl(service.images?.[0] || provider?.coverURL || '');
   const providerPath = provider ? `/provider/${provider.slug || provider.providerId}` : '/explore';
   const targetUrl = `${providerPath}?service=${encodeURIComponent(service.serviceId)}&tab=quote`;
 

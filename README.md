@@ -1,8 +1,8 @@
-# TAG — Universal Service Discovery, Connection & Booking Marketplace
+# TAG ME — Universal Service Discovery, Connection & Booking Marketplace
 
 > **Find services. Connect. Get things done.**
 
-TAG is a full-stack React, TypeScript, Tailwind CSS, and Firebase marketplace connecting service seekers with independent professionals, freelancers, small businesses, and established companies across South Africa (`ZAR` · `Africa/Johannesburg`) and beyond.
+TAG ME is a full-stack React, TypeScript, Tailwind CSS, and Firebase marketplace connecting service seekers with independent professionals, freelancers, small businesses, and established companies across South Africa (`ZAR` · `Africa/Johannesburg`) and beyond.
 
 ## Features Implemented
 - **Public Discovery & Search (`/explore`, `/search`)**: Multi-criteria `SearchService` across service titles, categories, subcategories, suburbs, cities, provinces, postal codes, delivery modes (`mobile`, `physical`, `remote`), minimum ratings, indicative pricing, URL query synchronization, and South African geolocation hub detection.

@@ -130,7 +130,7 @@ function notificationTargetTab(type: AppNotification['type']): ProviderTab {
 
 export function ProviderDashboard() {
   useDocumentMeta({
-    title: 'Provider Business Dashboard · TAG',
+    title: 'Provider Business Dashboard · TAG ME',
     noindex: true,
   });
 
@@ -382,7 +382,7 @@ export function ProviderDashboard() {
       await updateProviderProfileStatus(provider.providerId, nextStatus);
       await refreshAll(
         nextStatus === 'published'
-          ? 'Storefront is now live in TAG Search.'
+          ? 'Storefront is now live in TAG ME Search.'
           : 'Storefront switched to Draft mode.'
       );
     } catch (err) {
@@ -785,7 +785,7 @@ export function ProviderDashboard() {
                     Storefront Quick Actions
                   </h2>
                   <p className="text-xs text-[#6E6E73] leading-relaxed">
-                    Keep your business details, service catalog, and portfolio current to convert more TAG enquiries.
+                    Keep your business details, service catalog, and portfolio current to convert more TAG ME enquiries.
                   </p>
                   <div className="flex flex-wrap gap-2.5">
                     <button

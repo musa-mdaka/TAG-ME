@@ -3,7 +3,7 @@ import { useDocumentMeta } from '../hooks/useDocumentMeta';
 
 export function NotFoundPage() {
   useDocumentMeta({
-    title: 'Page Not Found · TAG',
+    title: 'Page Not Found · TAG ME',
     noindex: true,
   });
 

@@ -23,7 +23,7 @@ const registerSchema = z
 
 export function RegisterPage() {
   useDocumentMeta({
-    title: 'Create Account · TAG',
+    title: 'Create Account · TAG ME',
     noindex: true,
   });
 
@@ -97,7 +97,7 @@ export function RegisterPage() {
     <div className="max-w-md mx-auto px-4 py-14">
       <div className="apple-card p-7 sm:p-9 tag-animate-fade-scale">
         <h1 className="font-display text-2xl sm:text-3xl font-extrabold text-[#1D1D1F] tracking-[-0.025em]">
-          Create your TAG account
+          Create your TAG ME account
         </h1>
         <p className="mt-1.5 text-sm text-[#6E6E73]">
           Join as a customer looking for services or register as a service provider.

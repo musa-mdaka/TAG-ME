@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowUpRight, CheckCircle2, Compass, ShieldCheck, Sparkles } from 'lucide-react';
+import { DEMO_IMAGES } from '../../data/demoCatalog';
 import { Category, DeliveryType, ProviderProfile, ServiceListing } from '../../types/marketplace';
 import { formatServicePrice } from '../../utils/formatters';
 
@@ -81,7 +82,7 @@ export function GuidedPathFinder({
       {/* Sunlit Photography & Botanical Color Atmosphere */}
       {!bgFailed && (
         <img
-          src="/src/assets/images/tag_marketplace_hero_1796934045841.jpg"
+          src={DEMO_IMAGES.hero}
           alt=""
           aria-hidden="true"
           referrerPolicy="no-referrer"
@@ -111,7 +112,7 @@ export function GuidedPathFinder({
 
           <div
             role="tablist"
-            aria-label="Choose your journey on TAG"
+            aria-label="Choose your journey on TAG ME"
             className="inline-flex items-center p-1 rounded-full bg-[#ECEFF4] border border-black/[0.06]"
           >
             <button
@@ -337,7 +338,7 @@ export function GuidedPathFinder({
                   Launch your storefront in minutes
                 </h2>
                 <p className="mt-1 text-sm text-[#6E6E73]">
-                  Choose your operating style to preview how customers discover you on TAG.
+                  Choose your operating style to preview how customers discover you on TAG ME.
                 </p>
               </div>
 

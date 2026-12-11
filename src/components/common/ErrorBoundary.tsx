@@ -23,7 +23,7 @@ export class ErrorBoundary extends Component<Props, State> {
   }
 
   public componentDidCatch(error: Error, info: ErrorInfo): void {
-    console.error('TAG Application ErrorBoundary:', error, info);
+    console.error('TAG ME Application ErrorBoundary:', error, info);
   }
 
   public render() {

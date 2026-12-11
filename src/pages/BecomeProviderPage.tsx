@@ -44,9 +44,9 @@ const STEPS = [
 
 export function BecomeProviderPage() {
   useDocumentMeta({
-    title: 'List Your Services · Become a Provider on TAG',
+    title: 'List Your Services · Become a Provider on TAG ME',
     description:
-      'Create a service provider profile on TAG. Publish your services, operating hours, coverage areas, and start receiving customer enquiries and bookings.',
+      'Create a service provider profile on TAG ME. Publish your services, operating hours, coverage areas, and start receiving customer enquiries and bookings.',
     canonicalPath: '/become-provider',
   });
 
@@ -368,7 +368,7 @@ export function BecomeProviderPage() {
               Step 1: Account Creation
             </h2>
             <p className="text-sm text-[#6E6E73]">
-              Sign in with Google or register an account to manage your TAG provider storefront.
+              Sign in with Google or register an account to manage your TAG ME provider storefront.
             </p>
             <div className="flex flex-wrap gap-3">
               <button

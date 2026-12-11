@@ -16,6 +16,7 @@ import {
   writeBatch,
 } from 'firebase/firestore';
 import { ZodSchema } from 'zod';
+import { DEMO_PROVIDERS, DEMO_SERVICES } from '../data/demoCatalog';
 import { CATEGORY_SEED_CATALOG } from '../data/marketplaceConstants';
 import { auth, db, handleFirestoreError, OperationType } from '../firebase/config';
 import {
@@ -100,7 +101,7 @@ function assertVerifiedAuth(): { uid: string; displayName: string } {
   }
   return {
     uid: user.uid,
-    displayName: user.displayName || user.email?.split('@')[0] || 'TAG User',
+    displayName: user.displayName || user.email?.split('@')[0] || 'TAG ME User',
   };
 }
 
@@ -183,12 +184,12 @@ export async function fetchPlatformSettings(): Promise<PlatformSettings> {
       return snap.data() as PlatformSettings;
     }
     return {
-      platformName: 'TAG',
+      platformName: 'TAG ME',
       tagline: 'Find services. Connect. Get things done.',
       supportEmail: 'support@tagmarketplace.co.za',
       defaultCurrency: 'ZAR',
       supportedCountries: ['South Africa'],
-      demoListingsEnabled: false,
+      demoListingsEnabled: true,
     };
   } catch (error) {
     handleFirestoreError(error, OperationType.GET, path);
@@ -202,7 +203,7 @@ export async function savePlatformSettings(
   const path = 'platformSettings/config';
   try {
     await setDoc(doc(db, 'platformSettings', 'config'), {
-      platformName: settings.platformName.trim().slice(0, 80) || 'TAG',
+      platformName: settings.platformName.trim().slice(0, 80) || 'TAG ME',
       tagline: settings.tagline.trim().slice(0, 160),
       supportEmail: settings.supportEmail.trim().slice(0, 180),
       defaultCurrency: settings.defaultCurrency.trim().slice(0, 10) || 'ZAR',
@@ -1872,4 +1873,176 @@ export async function adminFetchOverviewStats(): Promise<{
     bookings: bookSnap.size,
     openReports: repSnap.size,
   };
+}
+
+export async function seedDemoCatalogToFirestore(): Promise<{
+  providers: number;
+  services: number;
+}> {
+  assertVerifiedAuth();
+  const path = 'providers';
+  try {
+    const [existingCatsSnap, existingProvsSnap, existingSvcsSnap, settingsSnap] =
+      await Promise.all([
+        getDocs(query(collection(db, 'categories'), limit(50))),
+        getDocs(query(collection(db, 'providers'), where('isDemo', '==', true), limit(100))),
+        getDocs(query(collection(db, 'services'), where('isDemo', '==', true), limit(160))),
+        getDoc(doc(db, 'platformSettings', 'config')),
+      ]);
+
+    const catCreatedMap = new Map(
+      existingCatsSnap.docs.map((d) => [d.id, d.data().createdAt])
+    );
+    const provCreatedMap = new Map(
+      existingProvsSnap.docs.map((d) => [d.id, d.data().createdAt])
+    );
+    const svcCreatedMap = new Map(
+      existingSvcsSnap.docs.map((d) => [d.id, d.data().createdAt])
+    );
+
+    const ops: Array<{ ref: ReturnType<typeof doc>; data: Record<string, unknown> }> = [];
+
+    for (const cat of CATEGORY_SEED_CATALOG) {
+      const existingCreated = catCreatedMap.get(cat.categoryId);
+      ops.push({
+        ref: doc(db, 'categories', cat.categoryId),
+        data: {
+          ...cat,
+          createdAt: existingCreated || serverTimestamp(),
+          updatedAt: serverTimestamp(),
+        },
+      });
+    }
+
+    for (const prov of DEMO_PROVIDERS) {
+      const existingCreated = provCreatedMap.get(prov.providerId);
+      ops.push({
+        ref: doc(db, 'providers', prov.providerId),
+        data: {
+          ...prov,
+          logoURL: (prov.logoURL || '').slice(0, 500),
+          coverURL: (prov.coverURL || '').slice(0, 500),
+          portfolioURLs: (prov.portfolioURLs || []).slice(0, 10),
+          isDemo: true,
+          createdAt: existingCreated || serverTimestamp(),
+          updatedAt: serverTimestamp(),
+        },
+      });
+    }
+
+    for (const svc of DEMO_SERVICES) {
+      const existingCreated = svcCreatedMap.get(svc.serviceId);
+      ops.push({
+        ref: doc(db, 'services', svc.serviceId),
+        data: {
+          ...svc,
+          images: (svc.images || []).slice(0, 6),
+          isDemo: true,
+          createdAt: existingCreated || serverTimestamp(),
+          updatedAt: serverTimestamp(),
+        },
+      });
+    }
+
+    const currentSettings = settingsSnap.exists()
+      ? (settingsSnap.data() as PlatformSettings)
+      : {
+          platformName: 'TAG ME',
+          tagline: 'Find services. Connect. Get things done.',
+          supportEmail: 'support@tagmarketplace.co.za',
+          defaultCurrency: 'ZAR',
+          supportedCountries: ['South Africa'],
+        };
+
+    ops.push({
+      ref: doc(db, 'platformSettings', 'config'),
+      data: {
+        platformName: currentSettings.platformName || 'TAG ME',
+        tagline: currentSettings.tagline || 'Find services. Connect. Get things done.',
+        supportEmail: currentSettings.supportEmail || 'support@tagmarketplace.co.za',
+        defaultCurrency: currentSettings.defaultCurrency || 'ZAR',
+        supportedCountries:
+          currentSettings.supportedCountries?.length
+            ? currentSettings.supportedCountries.slice(0, 30)
+            : ['South Africa'],
+        demoListingsEnabled: true,
+        updatedAt: serverTimestamp(),
+      },
+    });
+
+    const CHUNK = 400;
+    for (let i = 0; i < ops.length; i += CHUNK) {
+      const batch = writeBatch(db);
+      for (const op of ops.slice(i, i + CHUNK)) {
+        batch.set(op.ref, op.data);
+      }
+      await batch.commit();
+    }
+
+    return {
+      providers: DEMO_PROVIDERS.length,
+      services: DEMO_SERVICES.length,
+    };
+  } catch (error) {
+    handleFirestoreError(error, OperationType.WRITE, path);
+  }
+}
+
+export async function removeDemoCatalogFromFirestore(): Promise<{
+  removedProviders: number;
+  removedServices: number;
+}> {
+  assertVerifiedAuth();
+  const path = 'providers';
+  try {
+    const [demoProvsSnap, demoSvcsSnap, settingsSnap] = await Promise.all([
+      getDocs(query(collection(db, 'providers'), where('isDemo', '==', true), limit(100))),
+      getDocs(query(collection(db, 'services'), where('isDemo', '==', true), limit(160))),
+      getDoc(doc(db, 'platformSettings', 'config')),
+    ]);
+
+    const deleteRefs = [
+      ...demoProvsSnap.docs.map((d) => d.ref),
+      ...demoSvcsSnap.docs.map((d) => d.ref),
+    ];
+
+    const CHUNK = 400;
+    for (let i = 0; i < deleteRefs.length; i += CHUNK) {
+      const batch = writeBatch(db);
+      for (const ref of deleteRefs.slice(i, i + CHUNK)) {
+        batch.delete(ref);
+      }
+      await batch.commit();
+    }
+
+    const currentSettings = settingsSnap.exists()
+      ? (settingsSnap.data() as PlatformSettings)
+      : {
+          platformName: 'TAG ME',
+          tagline: 'Find services. Connect. Get things done.',
+          supportEmail: 'support@tagmarketplace.co.za',
+          defaultCurrency: 'ZAR',
+          supportedCountries: ['South Africa'],
+        };
+
+    await setDoc(doc(db, 'platformSettings', 'config'), {
+      platformName: currentSettings.platformName || 'TAG ME',
+      tagline: currentSettings.tagline || 'Find services. Connect. Get things done.',
+      supportEmail: currentSettings.supportEmail || 'support@tagmarketplace.co.za',
+      defaultCurrency: currentSettings.defaultCurrency || 'ZAR',
+      supportedCountries:
+        currentSettings.supportedCountries?.length
+          ? currentSettings.supportedCountries.slice(0, 30)
+          : ['South Africa'],
+      demoListingsEnabled: false,
+      updatedAt: serverTimestamp(),
+    });
+
+    return {
+      removedProviders: demoProvsSnap.size,
+      removedServices: demoSvcsSnap.size,
+    };
+  } catch (error) {
+    handleFirestoreError(error, OperationType.WRITE, path);
+  }
 }

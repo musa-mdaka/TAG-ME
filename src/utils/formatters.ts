@@ -57,3 +57,27 @@ export function sanitizeExternalUrl(url?: string): string | null {
     return null;
   }
 }
+
+export function sanitizeMediaUrl(url?: string): string | null {
+  if (!url) return null;
+  const trimmed = url.trim();
+  if (!trimmed) return null;
+  // Allow Vite bundled/public relative asset paths
+  if (
+    trimmed.startsWith('/') &&
+    !trimmed.startsWith('//') &&
+    !trimmed.includes('..') &&
+    !/[\s"'<>]/.test(trimmed)
+  ) {
+    return trimmed;
+  }
+  try {
+    const parsed = new URL(trimmed);
+    if (parsed.protocol === 'http:' || parsed.protocol === 'https:') {
+      return parsed.toString();
+    }
+    return null;
+  } catch {
+    return null;
+  }
+}

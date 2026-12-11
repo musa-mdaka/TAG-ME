@@ -9,7 +9,7 @@ interface DocumentMetaOptions {
 }
 
 const DEFAULT_DESC =
-  'Discover trusted independent professionals, freelancers, and businesses across South Africa and beyond. Compare profiles, request quotes, and book directly on TAG.';
+  'Discover trusted independent professionals, freelancers, and businesses across South Africa and beyond. Compare profiles, request quotes, and book directly on TAG ME.';
 
 function upsertMeta(attr: 'name' | 'property', key: string, content: string): void {
   let el = document.head.querySelector(`meta[${attr}="${key}"]`) as HTMLMetaElement | null;

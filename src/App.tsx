@@ -211,7 +211,7 @@ export default function App() {
                       element={
                         <InfoPage
                           title="Trust & Safety Information"
-                          subtitle="How TAG protects service seekers and independent professionals."
+                          subtitle="How TAG ME protects service seekers and independent professionals."
                           sections={[
                             {
                               heading: 'Transparent Verification',
@@ -223,7 +223,7 @@ export default function App() {
                             },
                             {
                               heading: 'Reporting & Moderation',
-                              body: 'Any signed-in user can report suspicious listings, reviews, or conversations directly to TAG moderation.',
+                              body: 'Any signed-in user can report suspicious listings, reviews, or conversations directly to TAG ME moderation.',
                             },
                           ]}
                         />
@@ -234,7 +234,7 @@ export default function App() {
                       element={
                         <InfoPage
                           title="Provider Guidelines"
-                          subtitle="Standards for representing your skills and services accurately on TAG."
+                          subtitle="Standards for representing your skills and services accurately on TAG ME."
                           sections={[
                             {
                               heading: 'Accurate Scope & Pricing',
@@ -280,7 +280,7 @@ export default function App() {
                       element={
                         <InfoPage
                           title="Privacy Policy"
-                          subtitle="How TAG handles account details, enquiries, and provider records."
+                          subtitle="How TAG ME handles account details, enquiries, and provider records."
                           sections={[
                             {
                               heading: 'Private Account Data',
@@ -299,11 +299,11 @@ export default function App() {
                       element={
                         <InfoPage
                           title="Terms & Conditions"
-                          subtitle="Marketplace terms governing the use of TAG."
+                          subtitle="Marketplace terms governing the use of TAG ME."
                           sections={[
                             {
                               heading: 'Direct Service Agreements',
-                              body: 'TAG connects service seekers and independent providers. Accepting a quotation or booking initiates a service arrangement between the customer and provider.',
+                              body: 'TAG ME connects service seekers and independent providers. Accepting a quotation or booking initiates a service arrangement between the customer and provider.',
                             },
                             {
                               heading: 'Demonstration Listings',

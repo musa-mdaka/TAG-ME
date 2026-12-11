@@ -10,12 +10,18 @@ import {
 } from 'lucide-react';
 import { useAuth } from '../contexts/AuthContext';
 import { useMarketplace } from '../contexts/MarketplaceContext';
+import {
+  DEMO_REVIEWS_BY_PROVIDER,
+  DEMO_SERVICES,
+  findDemoProviderByIdOrSlug,
+} from '../data/demoCatalog';
 import { uploadMarketplaceImage } from '../firebase/storage';
 import { useDocumentMeta } from '../hooks/useDocumentMeta';
 import {
   createBookingRequest,
   createEnquiry,
   fetchBookedSlotsForProviderDate,
+  fetchPlatformSettings,
   fetchProviderByIdOrSlug,
   fetchReviewsForProvider,
   fetchServicesByProvider,
@@ -27,7 +33,12 @@ import {
   toggleFavouriteProvider,
 } from '../services/marketplaceService';
 import { ProviderProfile, Review, ServiceListing } from '../types/marketplace';
-import { formatServicePrice, formatTimestamp, sanitizeExternalUrl } from '../utils/formatters';
+import {
+  formatServicePrice,
+  formatTimestamp,
+  sanitizeExternalUrl,
+  sanitizeMediaUrl,
+} from '../utils/formatters';
 
 const DEFAULT_TIME_SLOTS = ['08:00', '09:30', '11:00', '13:00', '14:30', '16:00'];
 
@@ -46,11 +57,11 @@ export function ProviderProfilePage() {
 
   useDocumentMeta({
     title: provider
-      ? `${provider.displayName} · ${provider.primaryCategory} in ${provider.city} · TAG`
-      : 'Service Provider Profile · TAG',
+      ? `${provider.displayName} · ${provider.primaryCategory} in ${provider.city} · TAG ME`
+      : 'Service Provider Profile · TAG ME',
     description: provider
       ? provider.headline || provider.description.slice(0, 155)
-      : 'View verified service listings, availability, and customer reviews on TAG.',
+      : 'View verified service listings, availability, and customer reviews on TAG ME.',
     canonicalPath: provider ? `/provider/${provider.slug || provider.providerId}` : undefined,
     jsonLd: provider
       ? {
@@ -113,18 +124,41 @@ export function ProviderProfilePage() {
       if (!slugOrId) return;
       setLoading(true);
       try {
-        const live = await fetchProviderByIdOrSlug(slugOrId);
+        const [live, cfg] = await Promise.all([
+          fetchProviderByIdOrSlug(slugOrId),
+          fetchPlatformSettings().catch(() => null),
+        ]);
         if (!active) return;
-        setProvider(live);
-        if (live) {
+
+        const demoAllowed = cfg ? cfg.demoListingsEnabled : true;
+        let resolved: ProviderProfile | null = live;
+        if (resolved?.isDemo && !demoAllowed) {
+          resolved = null;
+        }
+        if (!resolved && demoAllowed) {
+          resolved = findDemoProviderByIdOrSlug(slugOrId);
+        }
+
+        setProvider(resolved);
+        if (resolved) {
           const [svcs, revs] = await Promise.all([
-            fetchServicesByProvider(live.providerId, false),
-            fetchReviewsForProvider(live.providerId),
+            fetchServicesByProvider(resolved.providerId, false).catch(() => []),
+            fetchReviewsForProvider(resolved.providerId).catch(() => []),
           ]);
           if (!active) return;
-          setServices(svcs);
-          setReviews(revs);
-          void recordAnalyticsEvent(live, 'profile_view');
+
+          const resolvedServices =
+            resolved.isDemo && svcs.length === 0
+              ? DEMO_SERVICES.filter((s) => s.providerId === resolved!.providerId)
+              : svcs;
+          const resolvedReviews =
+            resolved.isDemo && revs.length === 0
+              ? DEMO_REVIEWS_BY_PROVIDER[resolved.providerId] || []
+              : revs;
+
+          setServices(resolvedServices);
+          setReviews(resolvedReviews);
+          void recordAnalyticsEvent(resolved, 'profile_view');
         }
       } finally {
         if (active) setLoading(false);
@@ -203,8 +237,8 @@ export function ProviderProfilePage() {
 
   const chosenService = services.find((s) => s.serviceId === selectedServiceId) || services[0];
   const safeWebsite = sanitizeExternalUrl(provider.website);
-  const safeCover = sanitizeExternalUrl(provider.coverURL);
-  const safeLogo = sanitizeExternalUrl(provider.logoURL);
+  const safeCover = sanitizeMediaUrl(provider.coverURL);
+  const safeLogo = sanitizeMediaUrl(provider.logoURL);
   const whatsappClean = (provider.whatsappNumber || '').replace(/[^0-9]/g, '');
 
   const handleToggleSave = async () => {
@@ -356,7 +390,7 @@ export function ProviderProfilePage() {
     <div className="max-w-[1200px] mx-auto px-4 sm:px-6 py-8">
       {provider.isDemo && (
         <div className="mb-6 rounded-2xl bg-[#FFF8EB] border border-[#E5A23B]/40 px-5 py-3.5 text-sm text-[#7A4D0B]">
-          <strong>Demonstration Listing:</strong> This fictional profile illustrates how service providers appear on TAG. Verification badges and ratings are not fabricated for demo profiles.
+          <strong>Demonstration Listing:</strong> This curated sample business illustrates how providers, pricing packages, portfolio proof, and reviews appear on TAG ME.
         </div>
       )}
 
@@ -653,7 +687,7 @@ export function ProviderProfilePage() {
               <h2 className="font-display text-xl font-bold text-[#1D1D1F]">Portfolio</h2>
               <div className="mt-4 grid grid-cols-2 sm:grid-cols-3 gap-3">
                 {provider.portfolioURLs
-                  .map((url) => sanitizeExternalUrl(url))
+                  .map((url) => sanitizeMediaUrl(url))
                   .filter((u): u is string => Boolean(u))
                   .map((safeUrl, idx) => (
                     <div

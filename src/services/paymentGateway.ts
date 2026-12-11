@@ -17,7 +17,7 @@ export const SUBSCRIPTION_PLANS: PlanDefinition[] = [
     monthlyZar: 0,
     listingLimit: 'Up to 3 active services',
     highlights: [
-      'Public TAG storefront profile',
+      'Public TAG ME storefront profile',
       'Direct enquiries and quotation requests',
       'In-app customer messaging',
     ],

@@ -1,7 +1,9 @@
 import {
   collection,
+  doc,
   documentId,
   getCountFromServer,
+  getDoc,
   getDocs,
   limit,
   onSnapshot,
@@ -13,9 +15,11 @@ import {
   Unsubscribe,
   where,
 } from 'firebase/firestore';
+import { DEMO_PROVIDERS, DEMO_SERVICES } from '../data/demoCatalog';
 import { db, handleFirestoreError, OperationType } from '../firebase/config';
 import {
   Category,
+  PlatformSettings,
   ProviderProfile,
   SearchFilters,
   ServiceListing,
@@ -61,6 +65,16 @@ function chunkArray<T>(items: T[], size: number): T[][] {
     chunks.push(items.slice(i, i + size));
   }
   return chunks;
+}
+
+async function shouldIncludeDemoListings(): Promise<boolean> {
+  try {
+    const snap = await getDoc(doc(db, 'platformSettings', 'config'));
+    if (!snap.exists()) return true;
+    return Boolean((snap.data() as PlatformSettings).demoListingsEnabled);
+  } catch {
+    return true;
+  }
 }
 
 /**
@@ -204,8 +218,7 @@ function canUseDirectServerSort(filters: SearchFilters): boolean {
 /**
  * Primary Firestore Provider Search & Discovery Engine.
  * - Uses direct Firestore indexed pushdown queries + `startAfter` cursor pagination when applicable.
- * - Falls back seamlessly to index-free Cloud Firestore cursor batch queries (`profileStatus == published`,
- *   `orderBy(documentId())`) if composite indexes aren't yet deployed or cross-collection/full-text filters apply.
+ * - Seamlessly merges curated demonstration listings when `demoListingsEnabled` is active in PlatformSettings.
  */
 export async function discoverProvidersFromFirestore(params: {
   filters: SearchFilters;
@@ -214,8 +227,9 @@ export async function discoverProvidersFromFirestore(params: {
 }): Promise<ProviderDiscoveryResponse> {
   const { filters, pageSize, cursor } = params;
   const path = 'providers';
+  const includeDemo = await shouldIncludeDemoListings();
 
-  if (canUseDirectServerSort(filters)) {
+  if (!includeDemo && canUseDirectServerSort(filters)) {
     const constraints: QueryConstraint[] = [where('profileStatus', '==', 'published')];
     if (filters.category) {
       constraints.push(where('categories', 'array-contains', filters.category));
@@ -254,7 +268,9 @@ export async function discoverProvidersFromFirestore(params: {
       const snap = await getDocs(query(collection(db, path), ...pagedConstraints));
       const hasMore = snap.docs.length > pageSize;
       const pageDocs = hasMore ? snap.docs.slice(0, pageSize) : snap.docs;
-      const providers = pageDocs.map((d) => d.data() as ProviderProfile);
+      const providers = pageDocs
+        .map((d) => d.data() as ProviderProfile)
+        .filter((p) => !p.isDemo);
       const servicesMap = await fetchPublishedServicesForProviders(
         providers.map((p) => p.providerId)
       );
@@ -270,7 +286,7 @@ export async function discoverProvidersFromFirestore(params: {
       }
 
       const items: SearchResultItem[] = providers.map((prov) => {
-        const svcs = servicesMap.get(prov.providerId) || [];
+        const svcs = (servicesMap.get(prov.providerId) || []).filter((s) => !s.isDemo);
         const minPrice = svcs.reduce<number | null>((acc, s) => {
           if (typeof s.price !== 'number' || s.price <= 0) return acc;
           return acc === null ? s.price : Math.min(acc, s.price);
@@ -299,9 +315,10 @@ export async function discoverProvidersFromFirestore(params: {
     }
   }
 
-  // Stage B: Index-free Cloud Firestore cursor scan across published providers (always supported by single-field indexes)
+  // Stage B: Index-free Cloud Firestore cursor scan + optional curated demo catalog merge
   try {
     const matchedAll: SearchResultItem[] = [];
+    const seenProviderIds = new Set<string>();
     let scanCursor: QueryDocumentSnapshot | null = null;
     const BATCH_LIMIT = 80;
     const MAX_BATCHES = 4;
@@ -323,13 +340,28 @@ export async function discoverProvidersFromFirestore(params: {
       );
 
       for (const prov of batchProviders) {
-        const svcs = servicesMap.get(prov.providerId) || [];
-        const evaluated = evaluateProviderMatch(prov, svcs, filters);
+        if (!includeDemo && prov.isDemo) continue;
+        seenProviderIds.add(prov.providerId);
+        const liveSvcs = (servicesMap.get(prov.providerId) || []).filter(
+          (s) => includeDemo || !s.isDemo
+        );
+        const evaluated = evaluateProviderMatch(prov, liveSvcs, filters);
         if (evaluated) matchedAll.push(evaluated);
       }
 
       scanCursor = snap.docs[snap.docs.length - 1];
       if (snap.docs.length < BATCH_LIMIT) break;
+    }
+
+    if (includeDemo) {
+      for (const demoProv of DEMO_PROVIDERS) {
+        if (seenProviderIds.has(demoProv.providerId)) continue;
+        const demoSvcs = DEMO_SERVICES.filter(
+          (s) => s.providerId === demoProv.providerId
+        );
+        const evaluated = evaluateProviderMatch(demoProv, demoSvcs, filters);
+        if (evaluated) matchedAll.push(evaluated);
+      }
     }
 
     const sorted = sortSearchResults(matchedAll, filters.sortBy);
@@ -348,7 +380,7 @@ export async function discoverProvidersFromFirestore(params: {
 
 /**
  * Firestore Service Listing Search & Discovery Engine.
- * Queries live published service packages from Cloud Firestore (`services`) and hydrates provider metadata.
+ * Queries live published service packages from Cloud Firestore (`services`) and merges curated demo services when enabled.
  */
 export async function discoverServicesFromFirestore(params: {
   filters: SearchFilters;
@@ -357,9 +389,12 @@ export async function discoverServicesFromFirestore(params: {
 }): Promise<ServiceDiscoveryResponse> {
   const { filters, pageSize } = params;
   const path = 'services';
+  const includeDemo = await shouldIncludeDemoListings();
 
   try {
     const matchedAll: ServiceSearchResultItem[] = [];
+    const seenServiceIds = new Set<string>();
+    const demoProviderLookup = new Map(DEMO_PROVIDERS.map((p) => [p.providerId, p]));
     let scanCursor: QueryDocumentSnapshot | null = null;
     const BATCH_LIMIT = 80;
     const MAX_BATCHES = 4;
@@ -375,16 +410,42 @@ export async function discoverServicesFromFirestore(params: {
       const snap = await getDocs(query(collection(db, path), ...batchConstraints));
       if (snap.empty) break;
 
-      const batchServices = snap.docs.map((d) => d.data() as ServiceListing);
+      const batchServices = snap.docs
+        .map((d) => d.data() as ServiceListing)
+        .filter((s) => includeDemo || !s.isDemo);
+      for (const s of batchServices) seenServiceIds.add(s.serviceId);
+
       const providerMap = await fetchPublishedProvidersByIds(
         batchServices.map((s) => s.providerId)
       );
+      if (includeDemo) {
+        for (const s of batchServices) {
+          if (!providerMap.has(s.providerId)) {
+            const fallbackProv = demoProviderLookup.get(s.providerId);
+            if (fallbackProv) providerMap.set(s.providerId, fallbackProv);
+          }
+        }
+      }
 
       const batchMatches = filterAndSortServiceResults(batchServices, providerMap, filters);
       matchedAll.push(...batchMatches);
 
       scanCursor = snap.docs[snap.docs.length - 1];
       if (snap.docs.length < BATCH_LIMIT) break;
+    }
+
+    if (includeDemo) {
+      const remainingDemoServices = DEMO_SERVICES.filter(
+        (s) => !seenServiceIds.has(s.serviceId)
+      );
+      if (remainingDemoServices.length > 0) {
+        const demoMatches = filterAndSortServiceResults(
+          remainingDemoServices,
+          demoProviderLookup,
+          filters
+        );
+        matchedAll.push(...demoMatches);
+      }
     }
 
     // Re-sort combined batches using requested sortBy

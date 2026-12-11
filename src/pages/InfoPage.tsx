@@ -9,7 +9,7 @@ interface InfoPageProps {
 
 export function InfoPage({ title, subtitle, sections }: InfoPageProps) {
   useDocumentMeta({
-    title: `${title} · TAG`,
+    title: `${title} · TAG ME`,
     description: subtitle,
   });
 
@@ -38,7 +38,7 @@ export function InfoPage({ title, subtitle, sections }: InfoPageProps) {
           to="/explore"
           className="inline-block px-6 py-2.5 rounded-full bg-[#1D1D1F] hover:bg-[#0066CC] text-white text-sm font-semibold transition-colors"
         >
-          Explore TAG Services
+          Explore TAG ME Services
         </Link>
       </div>
     </div>

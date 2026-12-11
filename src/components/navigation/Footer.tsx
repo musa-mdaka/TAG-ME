@@ -16,7 +16,7 @@ export function Footer() {
                 <rect x="2" y="14" width="8" height="8" rx="4" fill="#F5B700" />
                 <rect x="14" y="14" width="8" height="8" rx="2.5" fill="#0B0F17" />
               </svg>
-              <span>TAG</span>
+              <span>TAG ME</span>
             </Link>
             <p className="mt-3 text-sm text-[#6E6E73] leading-relaxed">
               Find services. Connect. Get things done. Universal service discovery for independent professionals and businesses across South Africa.
@@ -45,7 +45,7 @@ export function Footer() {
               </li>
               <li>
                 <Link to="/#how-it-works" className="hover:text-[#0066CC] transition-colors">
-                  How TAG Works
+                  How TAG ME Works
                 </Link>
               </li>
             </ul>
@@ -99,7 +99,7 @@ export function Footer() {
         </div>
 
         <div className="mt-12 pt-6 border-t border-black/[0.06] flex flex-wrap items-center justify-between gap-4 text-xs text-[#6E6E73]">
-          <span>&copy; {new Date().getFullYear()} TAG Marketplace. All rights reserved.</span>
+          <span>&copy; {new Date().getFullYear()} TAG ME Marketplace. All rights reserved.</span>
           <span>Find services. Connect. Get things done.</span>
         </div>
       </div>

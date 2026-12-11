@@ -29,10 +29,22 @@ import {
   ServiceListing,
 } from '../src/types/marketplace';
 import {
+  DEMO_IMAGES,
+  DEMO_PROVIDERS,
+  DEMO_REVIEWS_BY_PROVIDER,
+  DEMO_SERVICES,
+  findDemoProviderByIdOrSlug,
+} from '../src/data/demoCatalog';
+import { CATEGORY_SEED_CATALOG } from '../src/data/marketplaceConstants';
+import {
   formatStorageError,
   isStorageNotInitializedError,
 } from '../src/firebase/storage';
-import { formatServicePrice, sanitizeExternalUrl } from '../src/utils/formatters';
+import {
+  formatServicePrice,
+  sanitizeExternalUrl,
+  sanitizeMediaUrl,
+} from '../src/utils/formatters';
 
 const TEST_PROVIDERS: ProviderProfile[] = [
   {
@@ -147,6 +159,18 @@ test('sanitizeExternalUrl accepts http/https and rejects javascript/data URIs', 
   assert.equal(sanitizeExternalUrl('javascript:alert(1)'), null);
   assert.equal(sanitizeExternalUrl('data:text/html,hi'), null);
   assert.equal(sanitizeExternalUrl('   '), null);
+});
+
+test('sanitizeMediaUrl permits safe local asset paths and http/https URLs while rejecting unsafe inputs', () => {
+  assert.equal(
+    sanitizeMediaUrl('/assets/images/tag_service_home_1796934045637.jpg'),
+    '/assets/images/tag_service_home_1796934045637.jpg'
+  );
+  assert.equal(sanitizeMediaUrl('https://cdn.example.co.za/photo.jpg'), 'https://cdn.example.co.za/photo.jpg');
+  assert.equal(sanitizeMediaUrl('//evil.com/x.jpg'), null);
+  assert.equal(sanitizeMediaUrl('/assets/../secret.txt'), null);
+  assert.equal(sanitizeMediaUrl('javascript:alert(1)'), null);
+  assert.equal(sanitizeMediaUrl('data:image/png;base64,abc'), null);
 });
 
 test('formatStorageError translates 404/NoSuchBucket (storage/unknown) and permission errors clearly', () => {
@@ -537,4 +561,46 @@ test('computeProviderAnalyticsSummary calculates conversion rates, ZAR pipeline,
   assert.equal(summary.repliedReviews, 1);
   assert.equal(summary.last7Days.length, 7);
   assert.equal(summary.last7Days[6].bookings, 2);
+});
+
+test('demoCatalog provides 36 complete businesses (3 per category), 72 services, 36 reviews, and valid bundled assets', () => {
+  assert.equal(CATEGORY_SEED_CATALOG.length, 12);
+  assert.equal(DEMO_PROVIDERS.length, 36);
+  assert.equal(DEMO_SERVICES.length, 72);
+
+  // Every DEMO_IMAGES asset must exist in public/assets/images/
+  for (const mediaPath of Object.values(DEMO_IMAGES)) {
+    const absPath = path.resolve(process.cwd(), 'public', mediaPath.replace(/^\//, ''));
+    assert.equal(fs.existsSync(absPath), true, `Missing asset on disk: ${absPath}`);
+  }
+
+  // Exactly 3 businesses and 6 services per category
+  const seenProviderIds = new Set<string>();
+  const seenSlugs = new Set<string>();
+  for (const cat of CATEGORY_SEED_CATALOG) {
+    const provsInCat = DEMO_PROVIDERS.filter((p) => p.primaryCategory === cat.name);
+    assert.equal(provsInCat.length, 3, `Expected 3 businesses in ${cat.name}, got ${provsInCat.length}`);
+
+    const svcsInCat = DEMO_SERVICES.filter((s) => s.categoryId === cat.categoryId);
+    assert.equal(svcsInCat.length, 6, `Expected 6 services in ${cat.name}, got ${svcsInCat.length}`);
+  }
+
+  for (const prov of DEMO_PROVIDERS) {
+    assert.equal(seenProviderIds.has(prov.providerId), false);
+    assert.equal(seenSlugs.has(prov.slug), false);
+    seenProviderIds.add(prov.providerId);
+    seenSlugs.add(prov.slug);
+
+    assert.equal(prov.isDemo, true);
+    assert.equal(prov.profileStatus, 'published');
+    assert.ok(prov.description.length >= 10 && prov.description.length <= 2500);
+    assert.ok(sanitizeMediaUrl(prov.coverURL));
+    assert.ok(sanitizeMediaUrl(prov.logoURL));
+    assert.ok((prov.portfolioURLs || []).length >= 2);
+    assert.ok(findDemoProviderByIdOrSlug(prov.slug));
+    assert.ok(findDemoProviderByIdOrSlug(prov.providerId));
+
+    const reviews = DEMO_REVIEWS_BY_PROVIDER[prov.providerId] || [];
+    assert.equal(reviews.length, 1, `Expected sample review for ${prov.providerId}`);
+  }
 });
