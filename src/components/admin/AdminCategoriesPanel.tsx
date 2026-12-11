@@ -85,15 +85,15 @@ export function AdminCategoriesPanel({
 
   return (
     <div className="space-y-6">
-      <div className="rounded-xl bg-white border border-[#E5EAF0] p-6 space-y-4">
+      <div className="apple-card p-6 sm:p-8 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <h2 className="font-display text-lg font-bold text-[#162D50]">
+          <h2 className="font-display text-lg font-bold text-[#1D1D1F]">
             {editingCat ? `Edit Category: ${editingCat.name}` : 'Manage Marketplace Categories'}
           </h2>
           <button
             type="button"
             onClick={() => void onSeedDefaults()}
-            className="px-3.5 py-2 rounded-lg border border-[#E5EAF0] text-xs font-semibold text-[#162D50] hover:bg-[#F7F9FC] cursor-pointer"
+            className="px-4 py-2 rounded-full border border-black/[0.1] bg-[#F5F5F7] hover:bg-white text-xs font-semibold text-[#1D1D1F] cursor-pointer transition-colors"
           >
             Sync Default 12 Categories
           </button>
@@ -105,13 +105,13 @@ export function AdminCategoriesPanel({
             value={catName}
             onChange={(e) => setCatName(e.target.value)}
             placeholder="Category name (e.g. Solar & Energy)"
-            className="px-3 py-2 rounded-lg border border-[#E5EAF0] text-sm"
+            className="px-4 py-2.5 rounded-2xl bg-[#F5F5F7] border border-black/[0.08] text-sm focus:bg-white focus:outline-none focus:border-[#0066CC]"
           />
           <select
             aria-label="Category icon"
             value={catIcon}
             onChange={(e) => setCatIcon(e.target.value)}
-            className="px-3 py-2 rounded-lg border border-[#E5EAF0] bg-white text-sm"
+            className="px-4 py-2.5 rounded-2xl bg-[#F5F5F7] border border-black/[0.08] text-sm focus:bg-white focus:outline-none focus:border-[#0066CC]"
           >
             {ICON_OPTIONS.map((ic) => (
               <option key={ic} value={ic}>
@@ -125,26 +125,26 @@ export function AdminCategoriesPanel({
             value={catOrder}
             onChange={(e) => setCatOrder(e.target.value)}
             placeholder="Display order"
-            className="px-3 py-2 rounded-lg border border-[#E5EAF0] text-sm font-mono"
+            className="px-4 py-2.5 rounded-2xl bg-[#F5F5F7] border border-black/[0.08] text-sm font-mono focus:bg-white focus:outline-none focus:border-[#0066CC]"
           />
           <input
             required
             value={catDesc}
             onChange={(e) => setCatDesc(e.target.value)}
             placeholder="Short category description"
-            className="sm:col-span-3 px-3 py-2 rounded-lg border border-[#E5EAF0] text-sm"
+            className="sm:col-span-3 px-4 py-2.5 rounded-2xl bg-[#F5F5F7] border border-black/[0.08] text-sm focus:bg-white focus:outline-none focus:border-[#0066CC]"
           />
           <input
             value={catSubs}
             onChange={(e) => setCatSubs(e.target.value)}
             placeholder="Subcategories (comma-separated)"
-            className="sm:col-span-3 px-3 py-2 rounded-lg border border-[#E5EAF0] text-sm"
+            className="sm:col-span-3 px-4 py-2.5 rounded-2xl bg-[#F5F5F7] border border-black/[0.08] text-sm focus:bg-white focus:outline-none focus:border-[#0066CC]"
           />
           <div className="sm:col-span-3 flex flex-wrap gap-2">
             <button
               type="submit"
               disabled={saving}
-              className="px-4 py-2 rounded-lg bg-[#162D50] text-white text-xs font-semibold disabled:opacity-60 cursor-pointer"
+              className="px-5 py-2.5 rounded-full bg-[#1D1D1F] hover:bg-[#0066CC] text-white text-xs font-semibold disabled:opacity-60 cursor-pointer transition-colors"
             >
               {saving ? 'Saving...' : editingCat ? 'Save Category Changes' : 'Create Category'}
             </button>
@@ -152,7 +152,7 @@ export function AdminCategoriesPanel({
               <button
                 type="button"
                 onClick={resetForm}
-                className="px-4 py-2 rounded-lg border border-[#E5EAF0] text-xs font-semibold text-[#5B6B82] cursor-pointer"
+                className="px-5 py-2.5 rounded-full border border-black/[0.1] text-xs font-semibold text-[#6E6E73] cursor-pointer"
               >
                 Cancel Edit
               </button>
@@ -161,18 +161,18 @@ export function AdminCategoriesPanel({
         </form>
       </div>
 
-      <div className="rounded-xl bg-white border border-[#E5EAF0] divide-y divide-[#E5EAF0]">
+      <div className="apple-card divide-y divide-black/[0.06] overflow-hidden">
         {categories.map((c) => (
-          <div key={c.categoryId} className="p-4 flex flex-wrap items-center justify-between gap-4">
+          <div key={c.categoryId} className="p-5 flex flex-wrap items-center justify-between gap-4">
             <div>
-              <p className="font-semibold text-sm text-[#172337]">
+              <p className="font-semibold text-sm text-[#1D1D1F]">
                 {c.displayOrder}. {c.name}{' '}
-                <span className="text-xs font-normal text-[#5B6B82]">
+                <span className="text-xs font-normal text-[#6E6E73]">
                   ({c.active ? 'Active' : 'Inactive'} · {c.icon})
                 </span>
               </p>
-              <p className="text-xs text-[#5B6B82] mt-0.5">{c.description}</p>
-              <p className="text-xs text-[#5B6B82] mt-0.5">
+              <p className="text-xs text-[#6E6E73] mt-0.5">{c.description}</p>
+              <p className="text-xs text-[#6E6E73] mt-0.5">
                 {c.subcategories.join(' · ') || 'No subcategories'}
               </p>
             </div>
@@ -180,14 +180,14 @@ export function AdminCategoriesPanel({
               <button
                 type="button"
                 onClick={() => startEdit(c)}
-                className="px-3 py-1.5 rounded-lg border border-[#E5EAF0] text-xs font-semibold text-[#162D50] hover:bg-[#F7F9FC] cursor-pointer"
+                className="px-4 py-1.5 rounded-full border border-black/[0.1] bg-[#F5F5F7] text-xs font-semibold text-[#1D1D1F] hover:bg-white cursor-pointer transition-colors"
               >
                 Edit
               </button>
               <button
                 type="button"
                 onClick={() => void onSaveCategory({ ...c, active: !c.active }, false)}
-                className="px-3 py-1.5 rounded-lg border border-[#E5EAF0] text-xs font-semibold cursor-pointer"
+                className="px-4 py-1.5 rounded-full border border-black/[0.1] text-xs font-semibold text-[#1D1D1F] cursor-pointer"
               >
                 {c.active ? 'Deactivate' : 'Activate'}
               </button>

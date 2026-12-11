@@ -27,11 +27,11 @@ export function ProviderCard({
   );
 
   return (
-    <article className="rounded-xl bg-white border border-[#E5EAF0] overflow-hidden flex flex-col justify-between transition-colors hover:border-[#C5D1DF]">
+    <article className="group apple-card apple-card-hover overflow-hidden flex flex-col justify-between h-full">
       <div>
         <Link
           to={`/provider/${provider.slug || provider.providerId}`}
-          className="block relative aspect-[4/3] bg-[#EDF2F7] overflow-hidden"
+          className="block relative aspect-[4/3] bg-[#F5F5F7] overflow-hidden"
         >
           {provider.coverURL && !imgFailed ? (
             <img
@@ -40,10 +40,10 @@ export function ProviderCard({
               referrerPolicy="no-referrer"
               loading="lazy"
               onError={() => setImgFailed(true)}
-              className="w-full h-full object-cover"
+              className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
             />
           ) : (
-            <div className="w-full h-full bg-gradient-to-br from-[#162D50] to-[#243F61] flex items-center justify-center p-6 text-center">
+            <div className="w-full h-full bg-gradient-to-br from-[#0B0F17] to-[#1D2B44] flex items-center justify-center p-6 text-center">
               <span className="font-display text-lg font-bold text-white">
                 {provider.displayName}
               </span>
@@ -51,10 +51,10 @@ export function ProviderCard({
           )}
         </Link>
 
-        <div className="p-5">
+        <div className="p-5 sm:p-6">
           {/* Unboxed metadata row with typographic separators */}
-          <div className="flex flex-wrap items-center gap-1.5 text-xs text-[#5B6B82]">
-            <span className="font-medium text-[#0F766E]">{provider.primaryCategory}</span>
+          <div className="flex flex-wrap items-center gap-1.5 text-xs text-[#6E6E73]">
+            <span className="font-semibold text-[#0F766E]">{provider.primaryCategory}</span>
             <span aria-hidden="true">·</span>
             <span className="truncate">{locationText || provider.country}</span>
             {deliveryLabels.length > 0 && (
@@ -65,28 +65,28 @@ export function ProviderCard({
             )}
           </div>
 
-          <h3 className="mt-1.5 font-display text-lg font-bold text-[#172337] leading-snug">
+          <h3 className="mt-1.5 font-display text-lg font-bold text-[#1D1D1F] leading-snug">
             <Link
               to={`/provider/${provider.slug || provider.providerId}`}
-              className="hover:text-[#162D50] transition-colors"
+              className="hover:text-[#0066CC] transition-colors"
             >
               {provider.displayName}
             </Link>
           </h3>
 
-          <p className="mt-2 text-sm text-[#5B6B82] line-clamp-2 leading-relaxed">
+          <p className="mt-2 text-sm text-[#6E6E73] line-clamp-2 leading-relaxed">
             {provider.headline || provider.description}
           </p>
 
           {highlightedService && (
-            <p className="mt-2.5 text-xs text-[#162D50] truncate">
-              <span className="text-[#5B6B82]">Featured service: </span>
+            <p className="mt-2.5 text-xs text-[#1D1D1F] truncate">
+              <span className="text-[#6E6E73]">Featured service: </span>
               <span className="font-semibold">{highlightedService.title}</span>
             </p>
           )}
 
           {/* Genuine verification / rating line — never fabricated */}
-          <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-[#5B6B82]">
+          <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-[#6E6E73]">
             {provider.verificationStatus === 'verified' && (
               <span className="inline-flex items-center gap-1 font-semibold text-[#21865A]">
                 <ShieldCheck className="w-3.5 h-3.5" aria-hidden="true" />
@@ -94,7 +94,7 @@ export function ProviderCard({
               </span>
             )}
             {provider.reviewCount > 0 ? (
-              <span className="inline-flex items-center gap-1 font-mono tabular-nums text-[#172337] font-semibold">
+              <span className="inline-flex items-center gap-1 font-mono tabular-nums text-[#1D1D1F] font-semibold">
                 <Star className="w-3.5 h-3.5 text-[#E5A23B] fill-[#E5A23B]" aria-hidden="true" />
                 {provider.ratingAverage.toFixed(1)} ({provider.reviewCount})
               </span>
@@ -102,19 +102,19 @@ export function ProviderCard({
               <span>No reviews yet</span>
             )}
             {provider.featured && (
-              <span className="font-semibold text-[#162D50]">Promoted</span>
+              <span className="font-semibold text-[#0066CC]">Promoted</span>
             )}
           </div>
         </div>
       </div>
 
-      <div className="px-5 py-3.5 border-t border-[#E5EAF0] flex items-center justify-between gap-3 bg-[#FAFBFD]">
-        <div className="text-xs font-mono tabular-nums font-semibold text-[#172337] truncate">
+      <div className="px-5 sm:px-6 py-4 border-t border-black/[0.05] flex items-center justify-between gap-3 bg-[#F8FAFD]">
+        <div className="text-xs font-mono tabular-nums font-semibold text-[#1D1D1F] truncate">
           {startingService ? formatServicePrice(startingService) : 'Request quotation'}
         </div>
         <Link
           to={`/provider/${provider.slug || provider.providerId}`}
-          className="px-3.5 py-2 rounded-lg bg-[#162D50] hover:bg-[#243F61] text-white text-xs font-semibold transition-colors whitespace-nowrap shrink-0"
+          className="px-4 py-2 rounded-full bg-[#0B0F17] hover:bg-[#0066CC] text-white text-xs font-semibold transition-colors whitespace-nowrap shrink-0"
         >
           View Profile
         </Link>

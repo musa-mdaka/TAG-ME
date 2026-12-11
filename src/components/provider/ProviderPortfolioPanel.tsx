@@ -31,6 +31,7 @@ export function ProviderPortfolioPanel({
   onError,
 }: ProviderPortfolioPanelProps) {
   const [items, setItems] = useState<string[]>(provider.portfolioURLs || []);
+  const [urlInput, setUrlInput] = useState('');
   const [uploading, setUploading] = useState(false);
   const [savingOrder, setSavingOrder] = useState(false);
 
@@ -108,21 +109,21 @@ export function ProviderPortfolioPanel({
   };
 
   return (
-    <div className="rounded-xl bg-white border border-[#E5EAF0] p-6 space-y-5">
-      <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[#E5EAF0]">
+    <div className="apple-card p-6 sm:p-8 space-y-5">
+      <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-black/[0.06]">
         <div>
-          <h2 className="font-display text-lg font-bold text-[#162D50]">
+          <h2 className="font-display text-lg font-bold text-[#1D1D1F]">
             Portfolio &amp; Work Gallery
           </h2>
-          <p className="text-xs text-[#5B6B82] mt-0.5">
+          <p className="text-xs text-[#6E6E73] mt-0.5">
             Showcase completed projects on your public storefront. Photos upload to Firebase Storage and sync to Firestore.
           </p>
         </div>
         <div className="flex items-center gap-3">
-          <span className="font-mono tabular-nums text-xs font-semibold text-[#5B6B82]">
+          <span className="font-mono tabular-nums text-xs font-semibold text-[#6E6E73]">
             {items.length} / {MAX_PORTFOLIO_ITEMS} photos
           </span>
-          <label className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#162D50] hover:bg-[#243F61] text-white text-xs font-semibold cursor-pointer whitespace-nowrap">
+          <label className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#1D1D1F] hover:bg-[#0066CC] text-white text-xs font-semibold cursor-pointer whitespace-nowrap transition-colors">
             <ImagePlus className="w-3.5 h-3.5" />
             {uploading ? 'Uploading...' : 'Add Photos'}
             <input
@@ -140,10 +141,48 @@ export function ProviderPortfolioPanel({
         </div>
       </div>
 
+      <div className="flex flex-wrap gap-2">
+        <input
+          type="url"
+          disabled={disabled || savingOrder || items.length >= MAX_PORTFOLIO_ITEMS}
+          aria-label="Portfolio image HTTPS URL"
+          value={urlInput}
+          onChange={(e) => setUrlInput(e.target.value)}
+          placeholder="Or paste an https://... portfolio image URL"
+          className="flex-1 min-w-[220px] px-4 py-2 rounded-full bg-[#F5F5F7] border border-black/[0.08] text-xs focus:bg-white focus:outline-none focus:border-[#0066CC]"
+        />
+        <button
+          type="button"
+          disabled={disabled || savingOrder || items.length >= MAX_PORTFOLIO_ITEMS}
+          onClick={async () => {
+            const clean = sanitizeExternalUrl(urlInput);
+            if (!clean) {
+              onError('Enter a valid http:// or https:// image URL.');
+              return;
+            }
+            const next = [...items, clean].slice(0, MAX_PORTFOLIO_ITEMS);
+            setItems(next);
+            setUrlInput('');
+            setSavingOrder(true);
+            try {
+              await updateProviderPortfolio(provider.providerId, next);
+              await onUpdated('Portfolio image link added and saved.');
+            } catch (err) {
+              onError(err instanceof Error ? err.message : 'Unable to save portfolio link.');
+            } finally {
+              setSavingOrder(false);
+            }
+          }}
+          className="px-4 py-2 rounded-full border border-black/[0.1] bg-[#F5F5F7] hover:bg-white text-xs font-semibold text-[#1D1D1F] cursor-pointer whitespace-nowrap disabled:opacity-50 transition-colors"
+        >
+          Add Link
+        </button>
+      </div>
+
       {items.length === 0 ? (
-        <div className="rounded-lg border border-dashed border-[#D3DCE6] bg-[#F7F9FC] p-10 text-center space-y-2">
-          <p className="text-sm font-semibold text-[#172337]">No portfolio photos uploaded yet</p>
-          <p className="text-xs text-[#5B6B82]">
+        <div className="rounded-2xl border border-dashed border-black/[0.15] bg-[#F5F5F7] p-10 text-center space-y-2">
+          <p className="text-sm font-semibold text-[#1D1D1F]">No portfolio photos uploaded yet</p>
+          <p className="text-xs text-[#6E6E73]">
             Add JPG, PNG, or WebP photos (up to 4 MB each) to showcase finished installations, designs, or client results.
           </p>
         </div>
@@ -154,7 +193,7 @@ export function ProviderPortfolioPanel({
             return (
               <div
                 key={`${url}-${idx}`}
-                className="rounded-lg border border-[#E5EAF0] bg-[#F7F9FC] overflow-hidden flex flex-col"
+                className="group rounded-2xl border border-black/[0.08] bg-[#F5F5F7] overflow-hidden flex flex-col"
               >
                 <a
                   href={safeUrl || '#'}
@@ -166,16 +205,16 @@ export function ProviderPortfolioPanel({
                     <img
                       src={safeUrl}
                       alt={`Portfolio work item ${idx + 1}`}
-                      className="w-full h-full object-cover"
+                      className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
                     />
                   ) : (
-                    <div className="w-full h-full flex items-center justify-center text-xs text-[#5B6B82]">
+                    <div className="w-full h-full flex items-center justify-center text-xs text-[#6E6E73]">
                       Invalid URL
                     </div>
                   )}
                 </a>
-                <div className="px-3 py-2 flex items-center justify-between gap-2 bg-white border-t border-[#E5EAF0]">
-                  <span className="font-mono tabular-nums text-xs text-[#5B6B82]">
+                <div className="px-3.5 py-2.5 flex items-center justify-between gap-2 bg-white border-t border-black/[0.06]">
+                  <span className="font-mono tabular-nums text-xs text-[#6E6E73]">
                     #{idx + 1}
                     {idx === 0 ? ' · Featured' : ''}
                   </span>
@@ -185,7 +224,7 @@ export function ProviderPortfolioPanel({
                       disabled={disabled || savingOrder || idx === 0}
                       onClick={() => void handleMove(idx, -1)}
                       aria-label="Move photo left"
-                      className="p-1.5 rounded border border-[#E5EAF0] text-[#5B6B82] hover:text-[#162D50] disabled:opacity-40 cursor-pointer"
+                      className="p-1.5 rounded-full border border-black/[0.08] text-[#6E6E73] hover:text-[#1D1D1F] disabled:opacity-40 cursor-pointer"
                     >
                       <ArrowLeft className="w-3.5 h-3.5" />
                     </button>
@@ -194,7 +233,7 @@ export function ProviderPortfolioPanel({
                       disabled={disabled || savingOrder || idx === items.length - 1}
                       onClick={() => void handleMove(idx, 1)}
                       aria-label="Move photo right"
-                      className="p-1.5 rounded border border-[#E5EAF0] text-[#5B6B82] hover:text-[#162D50] disabled:opacity-40 cursor-pointer"
+                      className="p-1.5 rounded-full border border-black/[0.08] text-[#6E6E73] hover:text-[#1D1D1F] disabled:opacity-40 cursor-pointer"
                     >
                       <ArrowRight className="w-3.5 h-3.5" />
                     </button>
@@ -203,7 +242,7 @@ export function ProviderPortfolioPanel({
                       disabled={disabled || savingOrder}
                       onClick={() => void handleRemove(idx)}
                       aria-label="Delete portfolio photo"
-                      className="p-1.5 rounded border border-[#E5EAF0] text-[#D9534F] hover:bg-[#FDF0EF] disabled:opacity-40 cursor-pointer"
+                      className="p-1.5 rounded-full border border-black/[0.08] text-[#D9534F] hover:bg-[#FDF0EF] disabled:opacity-40 cursor-pointer"
                     >
                       <Trash2 className="w-3.5 h-3.5" />
                     </button>

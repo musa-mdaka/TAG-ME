@@ -147,18 +147,20 @@ export function AdminDashboard() {
   if (!user || !isAdmin) {
     return (
       <div className="max-w-xl mx-auto px-4 py-16 text-center">
-        <h1 className="font-display text-2xl font-bold text-[#162D50]">
-          Administrator Access Required
-        </h1>
-        <p className="mt-2 text-sm text-[#5B6B82]">
-          This workspace is restricted to server-authorised marketplace administrators.
-        </p>
-        <Link
-          to="/"
-          className="mt-5 inline-block px-5 py-2.5 rounded-lg bg-[#162D50] text-white text-sm font-semibold"
-        >
-          Return Home
-        </Link>
+        <div className="apple-card p-8 tag-animate-fade-up">
+          <h1 className="font-display text-2xl font-bold text-[#1D1D1F]">
+            Administrator Access Required
+          </h1>
+          <p className="mt-2 text-sm text-[#6E6E73]">
+            This workspace is restricted to server-authorised marketplace administrators.
+          </p>
+          <Link
+            to="/"
+            className="mt-5 inline-block px-6 py-3 rounded-full bg-[#1D1D1F] hover:bg-[#0066CC] text-white text-sm font-semibold transition-colors"
+          >
+            Return Home
+          </Link>
+        </div>
       </div>
     );
   }
@@ -226,17 +228,19 @@ export function AdminDashboard() {
   ];
 
   return (
-    <div className="max-w-[1200px] mx-auto px-4 sm:px-6 py-8">
-      <div className="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-[#E5EAF0]">
+    <div className="max-w-[1200px] mx-auto px-4 sm:px-6 py-8 tag-animate-fade-up">
+      <div className="apple-card p-6 flex flex-wrap items-center justify-between gap-4">
         <div>
-          <p className="text-xs font-semibold text-[#0F766E]">Protected Console</p>
-          <h1 className="mt-1 font-display text-2xl sm:text-3xl font-extrabold text-[#162D50]">
+          <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#0066CC]">
+            Protected Console
+          </p>
+          <h1 className="mt-1 font-display text-2xl sm:text-3xl font-extrabold text-[#1D1D1F]">
             TAG Administration
           </h1>
         </div>
         <Link
           to="/dashboard"
-          className="px-4 py-2 rounded-lg border border-[#E5EAF0] bg-white text-xs font-semibold text-[#162D50]"
+          className="px-4 py-2 rounded-full border border-black/[0.1] bg-[#F5F5F7] hover:bg-white text-xs font-semibold text-[#1D1D1F] transition-colors"
         >
           Back to User Workspace
         </Link>
@@ -246,7 +250,7 @@ export function AdminDashboard() {
         <div
           role={notice.type === 'err' ? 'alert' : 'status'}
           aria-live="polite"
-          className={`mt-5 rounded-lg border px-4 py-2.5 text-xs font-medium ${
+          className={`mt-5 rounded-2xl border px-4 py-3 text-xs font-medium ${
             notice.type === 'ok'
               ? 'bg-[#EAF6F0] border-[#21865A]/25 text-[#21865A]'
               : 'bg-[#FDF0EF] border-[#D9534F]/25 text-[#D9534F]'
@@ -260,7 +264,7 @@ export function AdminDashboard() {
         <aside
           role="tablist"
           aria-label="Administration sections"
-          className="lg:col-span-3 rounded-xl bg-white border border-[#E5EAF0] p-2 flex lg:flex-col gap-1 overflow-x-auto"
+          className="lg:col-span-3 apple-card p-2.5 flex lg:flex-col gap-1.5 overflow-x-auto no-scrollbar"
         >
           {TABS.map((t) => (
             <button
@@ -269,10 +273,10 @@ export function AdminDashboard() {
               role="tab"
               aria-selected={tab === t.id}
               onClick={() => setTab(t.id)}
-              className={`lg:w-full text-left px-3.5 py-2.5 rounded-lg text-sm font-medium cursor-pointer whitespace-nowrap shrink-0 ${
+              className={`lg:w-full text-left px-4 py-2.5 rounded-full text-sm font-medium cursor-pointer whitespace-nowrap shrink-0 transition-all ${
                 tab === t.id
-                  ? 'bg-[#162D50] text-white font-semibold'
-                  : 'text-[#5B6B82] hover:bg-[#F7F9FC]'
+                  ? 'bg-[#1D1D1F] text-white font-semibold shadow-sm'
+                  : 'text-[#6E6E73] hover:bg-[#F5F5F7] hover:text-[#1D1D1F]'
               }`}
             >
               {t.label}
@@ -282,7 +286,7 @@ export function AdminDashboard() {
 
         <section className="lg:col-span-9">
           {loading ? (
-            <div className="h-64 rounded-xl bg-white border border-[#E5EAF0] animate-pulse" />
+            <div className="h-64 apple-card animate-pulse" />
           ) : tab === 'overview' ? (
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
               {[
@@ -293,9 +297,9 @@ export function AdminDashboard() {
                 { label: 'Bookings', val: stats.bookings },
                 { label: 'Open Reports', val: stats.openReports },
               ].map((item) => (
-                <div key={item.label} className="rounded-xl bg-white border border-[#E5EAF0] p-5">
-                  <p className="text-xs text-[#5B6B82]">{item.label}</p>
-                  <p className="mt-2 font-mono tabular-nums text-3xl font-bold text-[#162D50]">
+                <div key={item.label} className="apple-card apple-card-hover p-5">
+                  <p className="text-xs font-medium text-[#6E6E73]">{item.label}</p>
+                  <p className="mt-2 font-mono tabular-nums text-3xl font-bold text-[#1D1D1F]">
                     {item.val}
                   </p>
                 </div>
@@ -348,14 +352,14 @@ export function AdminDashboard() {
                 value={userSearch}
                 onChange={(e) => setUserSearch(e.target.value)}
                 placeholder="Search users by name, email, or role..."
-                className="w-full px-4 py-2.5 rounded-lg border border-[#E5EAF0] bg-white text-sm"
+                className="w-full px-5 py-3 rounded-full bg-white border border-black/[0.08] text-sm shadow-sm focus:outline-none focus:border-[#0066CC]"
               />
-              <div className="rounded-xl bg-white border border-[#E5EAF0] divide-y divide-[#E5EAF0]">
+              <div className="apple-card divide-y divide-black/[0.06] overflow-hidden">
                 {filteredUsers.map((u) => (
-                  <div key={u.uid} className="p-4 flex flex-wrap items-center justify-between gap-4">
+                  <div key={u.uid} className="p-5 flex flex-wrap items-center justify-between gap-4">
                     <div>
-                      <p className="font-semibold text-sm text-[#172337]">{u.fullName}</p>
-                      <p className="text-xs text-[#5B6B82]">
+                      <p className="font-semibold text-sm text-[#1D1D1F]">{u.fullName}</p>
+                      <p className="text-xs text-[#6E6E73]">
                         {u.email} · Role: {u.role} · Status: {u.accountStatus} · UID:{' '}
                         <span className="font-mono">{u.uid}</span>
                       </p>
@@ -371,7 +375,7 @@ export function AdminDashboard() {
                           await loadAdmin();
                         }, `Account status updated for ${u.fullName}.`)
                       }
-                      className="px-3 py-1.5 rounded-lg border border-[#E5EAF0] text-xs font-semibold cursor-pointer"
+                      className="px-4 py-1.5 rounded-full border border-black/[0.1] bg-[#F5F5F7] hover:bg-white text-xs font-semibold text-[#1D1D1F] cursor-pointer transition-colors"
                     >
                       {u.accountStatus === 'active' ? 'Suspend User' : 'Restore User'}
                     </button>
@@ -383,17 +387,17 @@ export function AdminDashboard() {
             <div className="space-y-6">
               <form
                 onSubmit={handleGrantAdmin}
-                className="rounded-xl bg-white border border-[#E5EAF0] p-6 space-y-4"
+                className="apple-card p-6 space-y-4"
               >
-                <h2 className="font-display text-lg font-bold text-[#162D50]">
+                <h2 className="font-display text-lg font-bold text-[#1D1D1F]">
                   Grant Administrator Access
                 </h2>
-                <p className="text-xs text-[#5B6B82]">
+                <p className="text-xs text-[#6E6E73]">
                   Add a user&apos;s Firebase UID and verified email to grant console and moderation permissions via Firestore `/admins/&#123;uid&#125;`.
                 </p>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
-                    <label htmlFor="admin-grant-uid" className="block text-xs font-semibold text-[#172337] mb-1">
+                    <label htmlFor="admin-grant-uid" className="block text-xs font-semibold text-[#1D1D1F] mb-1.5">
                       Firebase User UID
                     </label>
                     <input
@@ -402,11 +406,11 @@ export function AdminDashboard() {
                       value={newAdminUid}
                       onChange={(e) => setNewAdminUid(e.target.value)}
                       placeholder="Firebase User UID"
-                      className="w-full px-3.5 py-2.5 rounded-lg border border-[#E5EAF0] text-sm font-mono"
+                      className="w-full px-4 py-2.5 rounded-2xl bg-[#F5F5F7] border border-black/[0.08] text-sm font-mono focus:bg-white focus:outline-none focus:border-[#0066CC]"
                     />
                   </div>
                   <div>
-                    <label htmlFor="admin-grant-email" className="block text-xs font-semibold text-[#172337] mb-1">
+                    <label htmlFor="admin-grant-email" className="block text-xs font-semibold text-[#1D1D1F] mb-1.5">
                       Admin Email
                     </label>
                     <input
@@ -416,32 +420,32 @@ export function AdminDashboard() {
                       value={newAdminEmail}
                       onChange={(e) => setNewAdminEmail(e.target.value)}
                       placeholder="user@domain.co.za"
-                      className="w-full px-3.5 py-2.5 rounded-lg border border-[#E5EAF0] text-sm"
+                      className="w-full px-4 py-2.5 rounded-2xl bg-[#F5F5F7] border border-black/[0.08] text-sm focus:bg-white focus:outline-none focus:border-[#0066CC]"
                     />
                   </div>
                 </div>
                 <button
                   type="submit"
-                  className="px-4 py-2 rounded-lg bg-[#162D50] text-white text-xs font-semibold cursor-pointer"
+                  className="px-5 py-2.5 rounded-full bg-[#1D1D1F] hover:bg-[#0066CC] text-white text-xs font-semibold cursor-pointer transition-colors"
                 >
                   Grant Admin Access
                 </button>
               </form>
 
-              <div className="rounded-xl bg-white border border-[#E5EAF0] divide-y divide-[#E5EAF0]">
+              <div className="apple-card divide-y divide-black/[0.06] overflow-hidden">
                 {admins.length === 0 ? (
-                  <p className="p-6 text-sm text-[#5B6B82]">
+                  <p className="p-6 text-sm text-[#6E6E73]">
                     No additional `/admins` documents created yet. Bootstrap administrator access remains active.
                   </p>
                 ) : (
                   admins.map((adm) => (
                     <div
                       key={adm.uid}
-                      className="p-4 flex flex-wrap items-center justify-between gap-4"
+                      className="p-5 flex flex-wrap items-center justify-between gap-4"
                     >
                       <div>
-                        <p className="font-semibold text-sm text-[#172337]">{adm.email}</p>
-                        <p className="text-xs text-[#5B6B82] font-mono">UID: {adm.uid}</p>
+                        <p className="font-semibold text-sm text-[#1D1D1F]">{adm.email}</p>
+                        <p className="text-xs text-[#6E6E73] font-mono">UID: {adm.uid}</p>
                       </div>
                       {adm.uid !== user.uid && (
                         <button
@@ -452,7 +456,7 @@ export function AdminDashboard() {
                               await loadAdmin();
                             }, `Revoked admin access for ${adm.email}.`)
                           }
-                          className="px-3 py-1.5 rounded-lg border border-[#D9534F]/40 text-xs font-semibold text-[#D9534F] cursor-pointer"
+                          className="px-4 py-1.5 rounded-full border border-[#D9534F]/40 text-xs font-semibold text-[#D9534F] hover:bg-[#FDF0EF] cursor-pointer"
                         >
                           Revoke
                         </button>
@@ -463,22 +467,22 @@ export function AdminDashboard() {
               </div>
             </div>
           ) : tab === 'subscriptions' ? (
-            <div className="rounded-xl bg-white border border-[#E5EAF0] divide-y divide-[#E5EAF0]">
+            <div className="apple-card divide-y divide-black/[0.06] overflow-hidden">
               {subscriptions.length === 0 ? (
-                <p className="p-8 text-sm text-[#5B6B82]">
+                <p className="p-8 text-sm text-[#6E6E73]">
                   No provider subscription records recorded yet.
                 </p>
               ) : (
                 subscriptions.map((sub) => (
                   <div
                     key={sub.subscriptionId}
-                    className="p-4 flex flex-wrap items-center justify-between gap-3"
+                    className="p-5 flex flex-wrap items-center justify-between gap-3"
                   >
                     <div>
-                      <p className="font-semibold text-sm text-[#172337] capitalize">
+                      <p className="font-semibold text-sm text-[#1D1D1F] capitalize">
                         {sub.plan} Plan · {sub.status.replace('_', ' ')}
                       </p>
-                      <p className="text-xs text-[#5B6B82] font-mono">
+                      <p className="text-xs text-[#6E6E73] font-mono">
                         Provider: {sub.providerId} · Owner: {sub.ownerUid}
                       </p>
                     </div>
@@ -487,9 +491,9 @@ export function AdminDashboard() {
               )}
             </div>
           ) : tab === 'reports' ? (
-            <div className="rounded-xl bg-white border border-[#E5EAF0] divide-y divide-[#E5EAF0]">
+            <div className="apple-card divide-y divide-black/[0.06] overflow-hidden">
               {reports.length === 0 ? (
-                <p className="p-8 text-sm text-[#5B6B82]">No safety reports submitted.</p>
+                <p className="p-8 text-sm text-[#6E6E73]">No safety reports submitted.</p>
               ) : (
                 reports.map((rep) => (
                   <div key={rep.reportId} className="p-5 flex flex-wrap items-start justify-between gap-4">
@@ -497,8 +501,8 @@ export function AdminDashboard() {
                       <p className="text-xs font-semibold text-[#D9534F] uppercase">
                         {rep.targetType} · {rep.status}
                       </p>
-                      <p className="font-semibold text-sm text-[#172337] mt-1">{rep.reason}</p>
-                      <p className="text-xs text-[#5B6B82] mt-1">{rep.description}</p>
+                      <p className="font-semibold text-sm text-[#1D1D1F] mt-1">{rep.reason}</p>
+                      <p className="text-xs text-[#6E6E73] mt-1">{rep.description}</p>
                     </div>
                     {(rep.status === 'open' || rep.status === 'investigating') && (
                       <div className="flex flex-wrap gap-2">
@@ -515,7 +519,7 @@ export function AdminDashboard() {
                                 await loadAdmin();
                               }, 'Report marked as investigating.')
                             }
-                            className="px-3 py-1.5 rounded-lg border border-[#E5EAF0] text-xs font-semibold cursor-pointer"
+                            className="px-4 py-1.5 rounded-full border border-black/[0.1] bg-[#F5F5F7] text-xs font-semibold cursor-pointer"
                           >
                             Investigate
                           </button>
@@ -528,7 +532,7 @@ export function AdminDashboard() {
                               await loadAdmin();
                             }, 'Report marked as resolved.')
                           }
-                          className="px-3 py-1.5 rounded-lg bg-[#21865A] text-white text-xs font-semibold cursor-pointer"
+                          className="px-4 py-1.5 rounded-full bg-[#21865A] text-white text-xs font-semibold cursor-pointer"
                         >
                           Resolve
                         </button>
@@ -544,7 +548,7 @@ export function AdminDashboard() {
                               await loadAdmin();
                             }, 'Report dismissed.')
                           }
-                          className="px-3 py-1.5 rounded-lg border border-[#E5EAF0] text-xs font-semibold cursor-pointer"
+                          className="px-4 py-1.5 rounded-full border border-black/[0.1] text-xs font-semibold cursor-pointer"
                         >
                           Dismiss
                         </button>
@@ -555,17 +559,17 @@ export function AdminDashboard() {
               )}
             </div>
           ) : tab === 'reviews' ? (
-            <div className="rounded-xl bg-white border border-[#E5EAF0] divide-y divide-[#E5EAF0]">
+            <div className="apple-card divide-y divide-black/[0.06] overflow-hidden">
               {reviews.length === 0 ? (
-                <p className="p-8 text-sm text-[#5B6B82]">No customer reviews recorded yet.</p>
+                <p className="p-8 text-sm text-[#6E6E73]">No customer reviews recorded yet.</p>
               ) : (
                 reviews.map((r) => (
                   <div key={r.reviewId} className="p-5 flex flex-wrap items-center justify-between gap-4">
                     <div>
-                      <p className="text-xs font-semibold text-[#172337]">
+                      <p className="text-xs font-semibold text-[#1D1D1F]">
                         {r.customerName} · {r.rating}/5 · Status: {r.status}
                       </p>
-                      <p className="text-sm text-[#5B6B82] mt-1">{r.comment}</p>
+                      <p className="text-sm text-[#6E6E73] mt-1">{r.comment}</p>
                     </div>
                     <button
                       type="button"
@@ -578,7 +582,7 @@ export function AdminDashboard() {
                           await loadAdmin();
                         }, `Updated review visibility for ${r.customerName}.`)
                       }
-                      className="px-3 py-1.5 rounded-lg border border-[#E5EAF0] text-xs font-semibold cursor-pointer"
+                      className="px-4 py-1.5 rounded-full border border-black/[0.1] bg-[#F5F5F7] hover:bg-white text-xs font-semibold cursor-pointer"
                     >
                       {r.status === 'published' ? 'Hide Review' : 'Restore Review'}
                     </button>
@@ -591,13 +595,13 @@ export function AdminDashboard() {
           ) : (
             <form
               onSubmit={handleSaveSettings}
-              className="rounded-xl bg-white border border-[#E5EAF0] p-6 space-y-4 max-w-xl"
+              className="apple-card p-6 sm:p-8 space-y-4 max-w-xl"
             >
-              <h2 className="font-display text-lg font-bold text-[#162D50]">
+              <h2 className="font-display text-lg font-bold text-[#1D1D1F]">
                 Platform Settings
               </h2>
               <div>
-                <label htmlFor="admin-platform-name" className="block text-xs font-semibold text-[#172337] mb-1">
+                <label htmlFor="admin-platform-name" className="block text-xs font-semibold text-[#1D1D1F] mb-1.5">
                   Platform Name
                 </label>
                 <input
@@ -606,11 +610,11 @@ export function AdminDashboard() {
                   onChange={(e) =>
                     setSettings((s) => ({ ...s, platformName: e.target.value }))
                   }
-                  className="w-full px-3.5 py-2.5 rounded-lg border border-[#E5EAF0] text-sm"
+                  className="w-full px-4 py-2.5 rounded-2xl bg-[#F5F5F7] border border-black/[0.08] text-sm focus:bg-white focus:outline-none focus:border-[#0066CC]"
                 />
               </div>
               <div>
-                <label htmlFor="admin-platform-tagline" className="block text-xs font-semibold text-[#172337] mb-1">
+                <label htmlFor="admin-platform-tagline" className="block text-xs font-semibold text-[#1D1D1F] mb-1.5">
                   Marketplace Tagline
                 </label>
                 <input
@@ -619,12 +623,12 @@ export function AdminDashboard() {
                   onChange={(e) =>
                     setSettings((s) => ({ ...s, tagline: e.target.value }))
                   }
-                  className="w-full px-3.5 py-2.5 rounded-lg border border-[#E5EAF0] text-sm"
+                  className="w-full px-4 py-2.5 rounded-2xl bg-[#F5F5F7] border border-black/[0.08] text-sm focus:bg-white focus:outline-none focus:border-[#0066CC]"
                 />
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label htmlFor="admin-support-email" className="block text-xs font-semibold text-[#172337] mb-1">
+                  <label htmlFor="admin-support-email" className="block text-xs font-semibold text-[#1D1D1F] mb-1.5">
                     Support Email
                   </label>
                   <input
@@ -634,11 +638,11 @@ export function AdminDashboard() {
                     onChange={(e) =>
                       setSettings((s) => ({ ...s, supportEmail: e.target.value }))
                     }
-                    className="w-full px-3.5 py-2.5 rounded-lg border border-[#E5EAF0] text-sm"
+                    className="w-full px-4 py-2.5 rounded-2xl bg-[#F5F5F7] border border-black/[0.08] text-sm focus:bg-white focus:outline-none focus:border-[#0066CC]"
                   />
                 </div>
                 <div>
-                  <label htmlFor="admin-default-currency" className="block text-xs font-semibold text-[#172337] mb-1">
+                  <label htmlFor="admin-default-currency" className="block text-xs font-semibold text-[#1D1D1F] mb-1.5">
                     Default Currency
                   </label>
                   <input
@@ -650,22 +654,22 @@ export function AdminDashboard() {
                         defaultCurrency: e.target.value.toUpperCase().slice(0, 6),
                       }))
                     }
-                    className="w-full px-3.5 py-2.5 rounded-lg border border-[#E5EAF0] text-sm font-mono"
+                    className="w-full px-4 py-2.5 rounded-2xl bg-[#F5F5F7] border border-black/[0.08] text-sm font-mono focus:bg-white focus:outline-none focus:border-[#0066CC]"
                   />
                 </div>
               </div>
               <div>
-                <label htmlFor="admin-supported-countries" className="block text-xs font-semibold text-[#172337] mb-1">
+                <label htmlFor="admin-supported-countries" className="block text-xs font-semibold text-[#1D1D1F] mb-1.5">
                   Supported Countries (comma-separated)
                 </label>
                 <input
                   id="admin-supported-countries"
                   value={countriesText}
                   onChange={(e) => setCountriesText(e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-lg border border-[#E5EAF0] text-sm"
+                  className="w-full px-4 py-2.5 rounded-2xl bg-[#F5F5F7] border border-black/[0.08] text-sm focus:bg-white focus:outline-none focus:border-[#0066CC]"
                 />
               </div>
-              <label className="flex items-center gap-2.5 text-sm text-[#172337] cursor-pointer pt-2">
+              <label className="flex items-center gap-2.5 text-sm text-[#1D1D1F] cursor-pointer pt-2">
                 <input
                   type="checkbox"
                   checked={settings.demoListingsEnabled}
@@ -682,7 +686,7 @@ export function AdminDashboard() {
               </label>
               <button
                 type="submit"
-                className="px-5 py-2.5 rounded-lg bg-[#162D50] text-white text-sm font-semibold cursor-pointer"
+                className="px-6 py-2.5 rounded-full bg-[#1D1D1F] hover:bg-[#0066CC] text-white text-sm font-semibold cursor-pointer transition-colors"
               >
                 Save Platform Settings
               </button>

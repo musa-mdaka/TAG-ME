@@ -290,8 +290,8 @@ export function ProviderProfilePanel({
         slug: provider.slug,
         headline,
         description,
-        logoURL,
-        coverURL,
+        logoURL: sanitizeExternalUrl(logoURL) || '',
+        coverURL: sanitizeExternalUrl(coverURL) || '',
         primaryCategory,
         categories: allCategories,
         subcategories: subcategories.slice(0, 16),
@@ -367,26 +367,26 @@ export function ProviderProfilePanel({
     <div className="space-y-6">
       <form
         onSubmit={handleSaveProfile}
-        className="rounded-xl bg-white border border-[#E5EAF0] p-6 space-y-6"
+        className="apple-card p-6 sm:p-8 space-y-6"
       >
-        <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[#E5EAF0]">
+        <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-black/[0.06]">
           <div>
-            <h2 className="font-display text-lg font-bold text-[#162D50]">
+            <h2 className="font-display text-lg font-bold text-[#1D1D1F]">
               Storefront &amp; Business Profile
             </h2>
-            <p className="text-xs text-[#5B6B82] mt-0.5">
+            <p className="text-xs text-[#6E6E73] mt-0.5">
               Changes save directly to Firestore and update your public listing immediately.
             </p>
           </div>
           <div className="flex items-center gap-2">
-            <label className="text-xs font-semibold text-[#172337] whitespace-nowrap">
+            <label className="text-xs font-semibold text-[#1D1D1F] whitespace-nowrap">
               Visibility:
             </label>
             <select
               disabled={disabled || provider.profileStatus === 'suspended'}
               value={profileStatus}
               onChange={(e) => setProfileStatus(e.target.value as 'draft' | 'published')}
-              className="px-3 py-1.5 rounded-lg border border-[#E5EAF0] bg-white text-xs font-semibold text-[#162D50]"
+              className="px-3.5 py-1.5 rounded-full border border-black/[0.08] bg-[#F5F5F7] text-xs font-semibold text-[#1D1D1F] focus:bg-white focus:outline-none focus:border-[#0066CC]"
             >
               <option value="published">Published (Live in Search)</option>
               <option value="draft">Draft (Hidden)</option>
@@ -396,9 +396,9 @@ export function ProviderProfilePanel({
 
         {/* Media Assets */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-          <div className="rounded-lg border border-[#E5EAF0] bg-[#F7F9FC] p-4 space-y-3">
+          <div className="rounded-2xl border border-black/[0.08] bg-[#F5F5F7] p-4 space-y-3">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-semibold text-[#172337]">Business Logo</span>
+              <span className="text-xs font-semibold text-[#1D1D1F]">Business Logo</span>
               {safeLogo && (
                 <button
                   type="button"
@@ -415,30 +415,42 @@ export function ProviderProfilePanel({
                 <img
                   src={safeLogo}
                   alt="Provider logo"
-                  className="w-16 h-16 rounded-xl object-cover border border-[#E5EAF0] bg-white"
+                  className="w-16 h-16 rounded-2xl object-cover border border-black/[0.08] bg-white"
                 />
               ) : (
-                <div className="w-16 h-16 rounded-xl border border-dashed border-[#D3DCE6] bg-white flex items-center justify-center text-xs text-[#5B6B82]">
+                <div className="w-16 h-16 rounded-2xl border border-dashed border-black/[0.15] bg-white flex items-center justify-center text-xs text-[#6E6E73]">
                   No logo
                 </div>
               )}
-              <label className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-[#E5EAF0] bg-white text-xs font-semibold text-[#162D50] hover:bg-[#F7F9FC] cursor-pointer whitespace-nowrap">
+              <label className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-black/[0.1] bg-white text-xs font-semibold text-[#1D1D1F] hover:bg-[#F5F5F7] cursor-pointer whitespace-nowrap transition-colors">
                 <Upload className="w-3.5 h-3.5" />
                 {uploadingTarget === 'logo' ? 'Uploading...' : 'Upload Logo'}
                 <input
                   type="file"
                   accept="image/*"
                   disabled={disabled || uploadingTarget !== ''}
-                  onChange={(e) => void handleUploadMedia(e.target.files?.[0], 'logo')}
+                  onChange={(e) => {
+                    void handleUploadMedia(e.target.files?.[0], 'logo');
+                    e.currentTarget.value = '';
+                  }}
                   className="hidden"
                 />
               </label>
             </div>
+            <input
+              type="url"
+              disabled={disabled}
+              aria-label="Business logo HTTPS URL"
+              value={logoURL}
+              onChange={(e) => setLogoURL(e.target.value)}
+              placeholder="Or paste https://... logo URL"
+              className="w-full px-3.5 py-2 rounded-2xl border border-black/[0.08] bg-white text-xs focus:outline-none focus:border-[#0066CC]"
+            />
           </div>
 
-          <div className="rounded-lg border border-[#E5EAF0] bg-[#F7F9FC] p-4 space-y-3">
+          <div className="rounded-2xl border border-black/[0.08] bg-[#F5F5F7] p-4 space-y-3">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-semibold text-[#172337]">Cover Banner</span>
+              <span className="text-xs font-semibold text-[#1D1D1F]">Cover Banner</span>
               {safeCover && (
                 <button
                   type="button"
@@ -455,32 +467,44 @@ export function ProviderProfilePanel({
                 <img
                   src={safeCover}
                   alt="Provider cover banner"
-                  className="w-28 h-16 rounded-xl object-cover border border-[#E5EAF0] bg-white"
+                  className="w-28 h-16 rounded-2xl object-cover border border-black/[0.08] bg-white"
                 />
               ) : (
-                <div className="w-28 h-16 rounded-xl border border-dashed border-[#D3DCE6] bg-white flex items-center justify-center text-xs text-[#5B6B82]">
+                <div className="w-28 h-16 rounded-2xl border border-dashed border-black/[0.15] bg-white flex items-center justify-center text-xs text-[#6E6E73]">
                   No banner
                 </div>
               )}
-              <label className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-[#E5EAF0] bg-white text-xs font-semibold text-[#162D50] hover:bg-[#F7F9FC] cursor-pointer whitespace-nowrap">
+              <label className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-black/[0.1] bg-white text-xs font-semibold text-[#1D1D1F] hover:bg-[#F5F5F7] cursor-pointer whitespace-nowrap transition-colors">
                 <Upload className="w-3.5 h-3.5" />
                 {uploadingTarget === 'cover' ? 'Uploading...' : 'Upload Cover'}
                 <input
                   type="file"
                   accept="image/*"
                   disabled={disabled || uploadingTarget !== ''}
-                  onChange={(e) => void handleUploadMedia(e.target.files?.[0], 'cover')}
+                  onChange={(e) => {
+                    void handleUploadMedia(e.target.files?.[0], 'cover');
+                    e.currentTarget.value = '';
+                  }}
                   className="hidden"
                 />
               </label>
             </div>
+            <input
+              type="url"
+              disabled={disabled}
+              aria-label="Storefront cover HTTPS URL"
+              value={coverURL}
+              onChange={(e) => setCoverURL(e.target.value)}
+              placeholder="Or paste https://... cover banner URL"
+              className="w-full px-3.5 py-2 rounded-2xl border border-black/[0.08] bg-white text-xs focus:outline-none focus:border-[#0066CC]"
+            />
           </div>
         </div>
 
         {/* Identity & Bio */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
-            <label className="block text-xs font-semibold text-[#172337] mb-1">
+            <label className="block text-xs font-semibold text-[#1D1D1F] mb-1.5">
               Business / Provider Name
             </label>
             <input
@@ -490,18 +514,18 @@ export function ProviderProfilePanel({
               disabled={disabled}
               value={displayName}
               onChange={(e) => setDisplayName(e.target.value)}
-              className="w-full px-3.5 py-2.5 rounded-lg border border-[#E5EAF0] text-sm"
+              className="w-full px-4 py-2.5 rounded-2xl bg-[#F5F5F7] border border-black/[0.08] text-sm focus:bg-white focus:outline-none focus:border-[#0066CC]"
             />
           </div>
           <div>
-            <label className="block text-xs font-semibold text-[#172337] mb-1">
+            <label className="block text-xs font-semibold text-[#1D1D1F] mb-1.5">
               Provider Type
             </label>
             <select
               disabled={disabled}
               value={providerType}
               onChange={(e) => setProviderType(e.target.value as ProviderType)}
-              className="w-full px-3.5 py-2.5 rounded-lg border border-[#E5EAF0] bg-white text-sm"
+              className="w-full px-4 py-2.5 rounded-2xl bg-[#F5F5F7] border border-black/[0.08] text-sm focus:bg-white focus:outline-none focus:border-[#0066CC]"
             >
               {PROVIDER_TYPES.map((pt) => (
                 <option key={pt.value} value={pt.value}>
@@ -513,7 +537,7 @@ export function ProviderProfilePanel({
         </div>
 
         <div>
-          <label className="block text-xs font-semibold text-[#172337] mb-1">
+          <label className="block text-xs font-semibold text-[#1D1D1F] mb-1.5">
             Headline / Tagline
           </label>
           <input
@@ -522,12 +546,12 @@ export function ProviderProfilePanel({
             value={headline}
             onChange={(e) => setHeadline(e.target.value)}
             placeholder="e.g. Same-day COC electrical inspections across Pretoria & Centurion"
-            className="w-full px-3.5 py-2.5 rounded-lg border border-[#E5EAF0] text-sm"
+            className="w-full px-4 py-2.5 rounded-2xl bg-[#F5F5F7] border border-black/[0.08] text-sm focus:bg-white focus:outline-none focus:border-[#0066CC]"
           />
         </div>
 
         <div>
-          <label className="block text-xs font-semibold text-[#172337] mb-1">
+          <label className="block text-xs font-semibold text-[#1D1D1F] mb-1.5">
             About Your Services &amp; Experience
           </label>
           <textarea
@@ -538,13 +562,13 @@ export function ProviderProfilePanel({
             disabled={disabled}
             value={description}
             onChange={(e) => setDescription(e.target.value)}
-            className="w-full px-3.5 py-2.5 rounded-lg border border-[#E5EAF0] text-sm"
+            className="w-full px-4 py-3 rounded-2xl bg-[#F5F5F7] border border-black/[0.08] text-sm focus:bg-white focus:outline-none focus:border-[#0066CC]"
           />
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
-            <label className="block text-xs font-semibold text-[#172337] mb-1">
+            <label className="block text-xs font-semibold text-[#1D1D1F] mb-1.5">
               Years of Experience
             </label>
             <input
@@ -554,11 +578,11 @@ export function ProviderProfilePanel({
               disabled={disabled}
               value={yearsExperience}
               onChange={(e) => setYearsExperience(e.target.value)}
-              className="w-full px-3.5 py-2.5 rounded-lg border border-[#E5EAF0] text-sm font-mono tabular-nums"
+              className="w-full px-4 py-2.5 rounded-2xl bg-[#F5F5F7] border border-black/[0.08] text-sm font-mono tabular-nums focus:bg-white focus:outline-none focus:border-[#0066CC]"
             />
           </div>
           <div>
-            <label className="block text-xs font-semibold text-[#172337] mb-1">
+            <label className="block text-xs font-semibold text-[#1D1D1F] mb-1.5">
               Languages Spoken (comma-separated)
             </label>
             <input
@@ -566,16 +590,16 @@ export function ProviderProfilePanel({
               value={languagesText}
               onChange={(e) => setLanguagesText(e.target.value)}
               placeholder="English, isiZulu, Afrikaans"
-              className="w-full px-3.5 py-2.5 rounded-lg border border-[#E5EAF0] text-sm"
+              className="w-full px-4 py-2.5 rounded-2xl bg-[#F5F5F7] border border-black/[0.08] text-sm focus:bg-white focus:outline-none focus:border-[#0066CC]"
             />
           </div>
         </div>
 
         {/* Categories & Subcategories */}
-        <div className="pt-2 border-t border-[#E5EAF0] space-y-4">
+        <div className="pt-2 border-t border-black/[0.06] space-y-4">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="block text-xs font-semibold text-[#172337] mb-1">
+              <label className="block text-xs font-semibold text-[#1D1D1F] mb-1.5">
                 Primary Category
               </label>
               <select
@@ -586,7 +610,7 @@ export function ProviderProfilePanel({
                   setPrimaryCategory(next);
                   setExtraCategories((prev) => prev.filter((c) => c !== next));
                 }}
-                className="w-full px-3.5 py-2.5 rounded-lg border border-[#E5EAF0] bg-white text-sm"
+                className="w-full px-4 py-2.5 rounded-2xl bg-[#F5F5F7] border border-black/[0.08] text-sm focus:bg-white focus:outline-none focus:border-[#0066CC]"
               >
                 {categories.map((cat) => (
                   <option key={cat.categoryId} value={cat.name}>
@@ -596,16 +620,16 @@ export function ProviderProfilePanel({
               </select>
             </div>
             <div>
-              <label className="block text-xs font-semibold text-[#172337] mb-1">
+              <label className="block text-xs font-semibold text-[#1D1D1F] mb-1.5">
                 Additional Categories (optional)
               </label>
-              <div className="max-h-28 overflow-y-auto rounded-lg border border-[#E5EAF0] p-2.5 space-y-1.5 bg-[#F7F9FC]">
+              <div className="max-h-28 overflow-y-auto rounded-2xl border border-black/[0.08] p-3 space-y-1.5 bg-[#F5F5F7]">
                 {categories
                   .filter((c) => c.name !== primaryCategory)
                   .map((cat) => (
                     <label
                       key={cat.categoryId}
-                      className="flex items-center gap-2 text-xs text-[#172337] cursor-pointer"
+                      className="flex items-center gap-2 text-xs text-[#1D1D1F] cursor-pointer"
                     >
                       <input
                         type="checkbox"
@@ -622,7 +646,7 @@ export function ProviderProfilePanel({
 
           {availableSubcategories.length > 0 && (
             <div>
-              <label className="block text-xs font-semibold text-[#172337] mb-2">
+              <label className="block text-xs font-semibold text-[#1D1D1F] mb-2">
                 Specialisations / Subcategories
               </label>
               <div className="flex flex-wrap gap-2">
@@ -634,10 +658,10 @@ export function ProviderProfilePanel({
                       type="button"
                       disabled={disabled}
                       onClick={() => toggleSubcategory(sub)}
-                      className={`px-3 py-1.5 rounded-lg border text-xs font-medium cursor-pointer whitespace-nowrap ${
+                      className={`px-3.5 py-1.5 rounded-full border text-xs font-medium cursor-pointer whitespace-nowrap transition-colors ${
                         active
-                          ? 'bg-[#162D50] border-[#162D50] text-white'
-                          : 'bg-white border-[#E5EAF0] text-[#5B6B82] hover:text-[#172337]'
+                          ? 'bg-[#1D1D1F] border-[#1D1D1F] text-white'
+                          : 'bg-[#F5F5F7] border-black/[0.08] text-[#6E6E73] hover:text-[#1D1D1F]'
                       }`}
                     >
                       {sub}
@@ -650,14 +674,14 @@ export function ProviderProfilePanel({
         </div>
 
         {/* Location & Delivery Modes */}
-        <div className="pt-2 border-t border-[#E5EAF0] space-y-4">
-          <div className="flex items-center gap-2 text-xs font-semibold text-[#162D50]">
-            <MapPin className="w-4 h-4 text-[#17A89B]" />
+        <div className="pt-2 border-t border-black/[0.06] space-y-4">
+          <div className="flex items-center gap-2 text-xs font-semibold text-[#1D1D1F]">
+            <MapPin className="w-4 h-4 text-[#0066CC]" />
             <span>Service Location &amp; Coverage</span>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <div>
-              <label className="block text-xs font-semibold text-[#172337] mb-1">
+              <label className="block text-xs font-semibold text-[#1D1D1F] mb-1.5">
                 Country
               </label>
               <input
@@ -665,18 +689,18 @@ export function ProviderProfilePanel({
                 disabled={disabled}
                 value={country}
                 onChange={(e) => setCountry(e.target.value)}
-                className="w-full px-3.5 py-2.5 rounded-lg border border-[#E5EAF0] text-sm"
+                className="w-full px-4 py-2.5 rounded-2xl bg-[#F5F5F7] border border-black/[0.08] text-sm focus:bg-white focus:outline-none focus:border-[#0066CC]"
               />
             </div>
             <div>
-              <label className="block text-xs font-semibold text-[#172337] mb-1">
+              <label className="block text-xs font-semibold text-[#1D1D1F] mb-1.5">
                 Province / Region
               </label>
               <select
                 disabled={disabled}
                 value={province}
                 onChange={(e) => setProvince(e.target.value)}
-                className="w-full px-3.5 py-2.5 rounded-lg border border-[#E5EAF0] bg-white text-sm"
+                className="w-full px-4 py-2.5 rounded-2xl bg-[#F5F5F7] border border-black/[0.08] text-sm focus:bg-white focus:outline-none focus:border-[#0066CC]"
               >
                 {SA_PROVINCES.map((prov) => (
                   <option key={prov} value={prov}>
@@ -686,7 +710,7 @@ export function ProviderProfilePanel({
               </select>
             </div>
             <div>
-              <label className="block text-xs font-semibold text-[#172337] mb-1">
+              <label className="block text-xs font-semibold text-[#1D1D1F] mb-1.5">
                 City / Town
               </label>
               <input
@@ -694,14 +718,14 @@ export function ProviderProfilePanel({
                 disabled={disabled}
                 value={city}
                 onChange={(e) => setCity(e.target.value)}
-                className="w-full px-3.5 py-2.5 rounded-lg border border-[#E5EAF0] text-sm"
+                className="w-full px-4 py-2.5 rounded-2xl bg-[#F5F5F7] border border-black/[0.08] text-sm focus:bg-white focus:outline-none focus:border-[#0066CC]"
               />
             </div>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <div>
-              <label className="block text-xs font-semibold text-[#172337] mb-1">
+              <label className="block text-xs font-semibold text-[#1D1D1F] mb-1.5">
                 Suburb
               </label>
               <input
@@ -709,11 +733,11 @@ export function ProviderProfilePanel({
                 value={suburb}
                 onChange={(e) => setSuburb(e.target.value)}
                 placeholder="e.g. Rosebank"
-                className="w-full px-3.5 py-2.5 rounded-lg border border-[#E5EAF0] text-sm"
+                className="w-full px-4 py-2.5 rounded-2xl bg-[#F5F5F7] border border-black/[0.08] text-sm focus:bg-white focus:outline-none focus:border-[#0066CC]"
               />
             </div>
             <div>
-              <label className="block text-xs font-semibold text-[#172337] mb-1">
+              <label className="block text-xs font-semibold text-[#1D1D1F] mb-1.5">
                 Postal Code
               </label>
               <input
@@ -721,11 +745,11 @@ export function ProviderProfilePanel({
                 value={postalCode}
                 onChange={(e) => setPostalCode(e.target.value)}
                 placeholder="e.g. 2196"
-                className="w-full px-3.5 py-2.5 rounded-lg border border-[#E5EAF0] text-sm font-mono"
+                className="w-full px-4 py-2.5 rounded-2xl bg-[#F5F5F7] border border-black/[0.08] text-sm font-mono focus:bg-white focus:outline-none focus:border-[#0066CC]"
               />
             </div>
             <div>
-              <label className="block text-xs font-semibold text-[#172337] mb-1">
+              <label className="block text-xs font-semibold text-[#1D1D1F] mb-1.5">
                 Service Areas (comma-separated)
               </label>
               <input
@@ -733,20 +757,20 @@ export function ProviderProfilePanel({
                 value={serviceAreasText}
                 onChange={(e) => setServiceAreasText(e.target.value)}
                 placeholder="Sandton, Randburg, Midrand"
-                className="w-full px-3.5 py-2.5 rounded-lg border border-[#E5EAF0] text-sm"
+                className="w-full px-4 py-2.5 rounded-2xl bg-[#F5F5F7] border border-black/[0.08] text-sm focus:bg-white focus:outline-none focus:border-[#0066CC]"
               />
             </div>
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-[#172337] mb-2">
+            <label className="block text-xs font-semibold text-[#1D1D1F] mb-2">
               Service Delivery Methods
             </label>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
               {DELIVERY_MODES.map((m) => (
                 <label
                   key={m.value}
-                  className="flex items-start gap-2 rounded-lg border border-[#E5EAF0] bg-[#F7F9FC] p-3 text-xs text-[#172337] cursor-pointer"
+                  className="flex items-start gap-2 rounded-2xl border border-black/[0.08] bg-[#F5F5F7] p-3.5 text-xs text-[#1D1D1F] cursor-pointer"
                 >
                   <input
                     type="checkbox"
@@ -763,10 +787,10 @@ export function ProviderProfilePanel({
         </div>
 
         {/* Contact & Booking Availability */}
-        <div className="pt-2 border-t border-[#E5EAF0] space-y-4">
+        <div className="pt-2 border-t border-black/[0.06] space-y-4">
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <div>
-              <label className="block text-xs font-semibold text-[#172337] mb-1">
+              <label className="block text-xs font-semibold text-[#1D1D1F] mb-1.5">
                 Operating Hours
               </label>
               <input
@@ -774,11 +798,11 @@ export function ProviderProfilePanel({
                 value={operatingHours}
                 onChange={(e) => setOperatingHours(e.target.value)}
                 placeholder="Mon-Fri 08:00-17:00"
-                className="w-full px-3.5 py-2.5 rounded-lg border border-[#E5EAF0] text-sm"
+                className="w-full px-4 py-2.5 rounded-2xl bg-[#F5F5F7] border border-black/[0.08] text-sm focus:bg-white focus:outline-none focus:border-[#0066CC]"
               />
             </div>
             <div>
-              <label className="block text-xs font-semibold text-[#172337] mb-1">
+              <label className="block text-xs font-semibold text-[#1D1D1F] mb-1.5">
                 Public WhatsApp Number
               </label>
               <input
@@ -786,11 +810,11 @@ export function ProviderProfilePanel({
                 value={whatsappNumber}
                 onChange={(e) => setWhatsappNumber(e.target.value)}
                 placeholder="+27 82 000 0000"
-                className="w-full px-3.5 py-2.5 rounded-lg border border-[#E5EAF0] text-sm font-mono"
+                className="w-full px-4 py-2.5 rounded-2xl bg-[#F5F5F7] border border-black/[0.08] text-sm font-mono focus:bg-white focus:outline-none focus:border-[#0066CC]"
               />
             </div>
             <div>
-              <label className="block text-xs font-semibold text-[#172337] mb-1">
+              <label className="block text-xs font-semibold text-[#1D1D1F] mb-1.5">
                 Business Email
               </label>
               <input
@@ -799,30 +823,30 @@ export function ProviderProfilePanel({
                 value={businessEmail}
                 onChange={(e) => setBusinessEmail(e.target.value)}
                 placeholder="hello@business.co.za"
-                className="w-full px-3.5 py-2.5 rounded-lg border border-[#E5EAF0] text-sm"
+                className="w-full px-4 py-2.5 rounded-2xl bg-[#F5F5F7] border border-black/[0.08] text-sm focus:bg-white focus:outline-none focus:border-[#0066CC]"
               />
             </div>
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-[#172337] mb-1">
+            <label className="block text-xs font-semibold text-[#1D1D1F] mb-1.5">
               Website URL (optional)
             </label>
             <div className="relative">
-              <Globe className="w-4 h-4 text-[#5B6B82] absolute left-3 top-3" />
+              <Globe className="w-4 h-4 text-[#6E6E73] absolute left-3.5 top-3" />
               <input
                 type="url"
                 disabled={disabled}
                 value={website}
                 onChange={(e) => setWebsite(e.target.value)}
                 placeholder="https://yourbusiness.co.za"
-                className="w-full pl-9 pr-3.5 py-2.5 rounded-lg border border-[#E5EAF0] text-sm"
+                className="w-full pl-10 pr-4 py-2.5 rounded-2xl bg-[#F5F5F7] border border-black/[0.08] text-sm focus:bg-white focus:outline-none focus:border-[#0066CC]"
               />
             </div>
           </div>
 
           <div className="space-y-2">
-            <label className="block text-xs font-semibold text-[#172337]">
+            <label className="block text-xs font-semibold text-[#1D1D1F]">
               Bookable Time Slots (SAST)
             </label>
             <div className="flex flex-wrap gap-1.5">
@@ -838,10 +862,10 @@ export function ProviderProfilePanel({
                         active ? prev.filter((s) => s !== slot) : [...prev, slot].sort()
                       )
                     }
-                    className={`px-2.5 py-1 rounded-md border text-xs font-mono tabular-nums cursor-pointer ${
+                    className={`px-3 py-1 rounded-full border text-xs font-mono tabular-nums cursor-pointer transition-colors ${
                       active
-                        ? 'bg-[#162D50] border-[#162D50] text-white'
-                        : 'bg-[#F7F9FC] border-[#E5EAF0] text-[#5B6B82]'
+                        ? 'bg-[#1D1D1F] border-[#1D1D1F] text-white'
+                        : 'bg-[#F5F5F7] border-black/[0.08] text-[#6E6E73] hover:text-[#1D1D1F]'
                     }`}
                   >
                     {slot}
@@ -849,7 +873,7 @@ export function ProviderProfilePanel({
                 );
               })}
             </div>
-            <div className="flex flex-wrap gap-5 pt-1 text-xs text-[#172337]">
+            <div className="flex flex-wrap gap-5 pt-1 text-xs text-[#1D1D1F]">
               <label className="inline-flex items-center gap-2 cursor-pointer">
                 <input
                   type="checkbox"
@@ -872,14 +896,14 @@ export function ProviderProfilePanel({
           </div>
         </div>
 
-        <div className="pt-2 flex flex-wrap items-center justify-between gap-3 border-t border-[#E5EAF0]">
-          <p className="text-xs text-[#5B6B82]">
-            Slug: <span className="font-mono text-[#172337]">{provider.slug}</span>
+        <div className="pt-3 flex flex-wrap items-center justify-between gap-3 border-t border-black/[0.06]">
+          <p className="text-xs text-[#6E6E73]">
+            Slug: <span className="font-mono text-[#1D1D1F]">{provider.slug}</span>
           </p>
           <button
             type="submit"
             disabled={disabled || savingProfile || uploadingTarget !== ''}
-            className="px-5 py-2.5 rounded-lg bg-[#162D50] hover:bg-[#243F61] disabled:opacity-50 text-white text-sm font-semibold cursor-pointer whitespace-nowrap"
+            className="px-6 py-2.5 rounded-full bg-[#1D1D1F] hover:bg-[#0066CC] disabled:opacity-50 text-white text-sm font-semibold cursor-pointer whitespace-nowrap transition-colors"
           >
             {savingProfile ? 'Saving Changes...' : 'Save Full Profile'}
           </button>
@@ -887,17 +911,17 @@ export function ProviderProfilePanel({
       </form>
 
       {/* Verification Credentials Card */}
-      <div className="rounded-xl bg-white border border-[#E5EAF0] p-6 space-y-4">
+      <div className="apple-card p-6 sm:p-8 space-y-4">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div className="flex items-start gap-2.5">
-            <ShieldCheck className="w-5 h-5 text-[#17A89B] mt-0.5 shrink-0" />
+            <ShieldCheck className="w-5 h-5 text-[#0066CC] mt-0.5 shrink-0" />
             <div>
-              <h3 className="font-display text-base font-bold text-[#162D50]">
+              <h3 className="font-display text-base font-bold text-[#1D1D1F]">
                 Business &amp; Credential Verification
               </h3>
-              <p className="text-xs text-[#5B6B82] mt-0.5">
+              <p className="text-xs text-[#6E6E73] mt-0.5">
                 Current Status:{' '}
-                <strong className="capitalize text-[#172337]">
+                <strong className="capitalize text-[#1D1D1F]">
                   {provider.verificationStatus.replace('_', ' ')}
                 </strong>
                 {dossier?.reviewNote ? ` · Reviewer note: ${dossier.reviewNote}` : ''}
@@ -913,7 +937,7 @@ export function ProviderProfilePanel({
         </div>
 
         <div>
-          <label className="block text-xs font-semibold text-[#172337] mb-1">
+          <label className="block text-xs font-semibold text-[#1D1D1F] mb-1.5">
             Registration / Trade Certificate / Qualification Notes
           </label>
           <input
@@ -922,16 +946,16 @@ export function ProviderProfilePanel({
             value={credentialNote}
             onChange={(e) => setCredentialNote(e.target.value)}
             placeholder="e.g. CIPC Reg 2021/123456/07 · PIRB Licensed Plumber"
-            className="w-full px-3.5 py-2.5 rounded-lg border border-[#E5EAF0] text-sm"
+            className="w-full px-4 py-2.5 rounded-2xl bg-[#F5F5F7] border border-black/[0.08] text-sm focus:bg-white focus:outline-none focus:border-[#0066CC]"
           />
         </div>
 
         <div>
-          <label className="block text-xs font-semibold text-[#172337] mb-1.5">
+          <label className="block text-xs font-semibold text-[#1D1D1F] mb-1.5">
             Supporting Documents (ID, CIPC, Certificate, Insurance — PDF or Image, max 6)
           </label>
           <div className="flex flex-wrap items-center gap-3">
-            <label className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-[#E5EAF0] bg-[#F7F9FC] hover:bg-white text-xs font-semibold text-[#162D50] cursor-pointer whitespace-nowrap">
+            <label className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-black/[0.1] bg-[#F5F5F7] hover:bg-white text-xs font-semibold text-[#1D1D1F] cursor-pointer whitespace-nowrap transition-colors">
               <Upload className="w-3.5 h-3.5" />
               {uploadingTarget === 'verification' ? 'Uploading...' : 'Upload Document'}
               <input
@@ -948,7 +972,7 @@ export function ProviderProfilePanel({
                 className="hidden"
               />
             </label>
-            <span className="text-xs text-[#5B6B82] font-mono tabular-nums">
+            <span className="text-xs text-[#6E6E73] font-mono tabular-nums">
               {verificationDocURLs.length} / 6 attached
             </span>
           </div>
@@ -958,13 +982,13 @@ export function ProviderProfilePanel({
               {verificationDocURLs.map((docUrl, idx) => (
                 <li
                   key={docUrl}
-                  className="flex items-center justify-between gap-2 rounded-lg border border-[#E5EAF0] bg-[#F7F9FC] px-3 py-2 text-xs"
+                  className="flex items-center justify-between gap-2 rounded-2xl border border-black/[0.08] bg-[#F5F5F7] px-4 py-2.5 text-xs"
                 >
                   <a
                     href={sanitizeExternalUrl(docUrl) || '#'}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-1.5 text-[#162D50] hover:underline truncate"
+                    className="inline-flex items-center gap-1.5 text-[#0066CC] hover:underline truncate"
                   >
                     <FileText className="w-3.5 h-3.5 shrink-0" />
                     Verification Document #{idx + 1}
@@ -996,7 +1020,7 @@ export function ProviderProfilePanel({
               type="button"
               disabled={disabled || submittingVerification || uploadingTarget !== ''}
               onClick={() => void handleSubmitVerification()}
-              className="px-4 py-2 rounded-lg bg-[#17A89B] hover:opacity-90 disabled:opacity-50 text-white text-xs font-semibold cursor-pointer whitespace-nowrap"
+              className="px-5 py-2.5 rounded-full bg-[#0066CC] hover:bg-[#0052A3] disabled:opacity-50 text-white text-xs font-semibold cursor-pointer whitespace-nowrap transition-colors"
             >
               {submittingVerification
                 ? 'Submitting...'

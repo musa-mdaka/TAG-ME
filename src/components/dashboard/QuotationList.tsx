@@ -24,48 +24,48 @@ export function QuotationList({
 }: QuotationListProps) {
   if (quotations.length === 0) {
     return (
-      <div className="rounded-xl bg-white border border-[#E5EAF0]">
-        <p className="p-8 text-sm text-[#5B6B82]">No quotation requests yet.</p>
+      <div className="apple-card">
+        <p className="p-8 text-sm text-[#6E6E73]">No quotation requests yet.</p>
       </div>
     );
   }
 
   return (
-    <div className="rounded-xl bg-white border border-[#E5EAF0] divide-y divide-[#E5EAF0]">
+    <div className="apple-card divide-y divide-black/[0.06] overflow-hidden">
       {quotations.map((q) => (
-        <div key={q.quotationId} className="p-5 space-y-2.5">
+        <div key={q.quotationId} className="p-6 space-y-2.5">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h3 className="font-display text-base font-bold text-[#172337]">
+              <h3 className="font-display text-base font-bold text-[#1D1D1F]">
                 {q.serviceTitle}
               </h3>
-              <p className="text-xs text-[#5B6B82]">
+              <p className="text-xs text-[#6E6E73]">
                 {role === 'customer'
                   ? `Provider: ${q.providerName}`
                   : `Customer: ${q.customerName}`}
               </p>
             </div>
             <div className="text-right">
-              <p className="font-mono tabular-nums text-base font-bold text-[#162D50]">
+              <p className="font-mono tabular-nums text-base font-bold text-[#1D1D1F]">
                 {q.amount > 0
                   ? `${q.currency} ${q.amount.toLocaleString('en-ZA')}`
                   : 'Awaiting quote'}
               </p>
-              <p className="text-xs capitalize text-[#0F766E] font-semibold">
+              <p className="text-xs capitalize text-[#0066CC] font-semibold">
                 {q.status}
               </p>
             </div>
           </div>
 
-          <p className="text-sm text-[#5B6B82]">{q.description}</p>
+          <p className="text-sm text-[#6E6E73]">{q.description}</p>
 
           {q.includedItems && (
-            <p className="text-xs text-[#172337]">
+            <p className="text-xs text-[#1D1D1F]">
               <strong>Included:</strong> {q.includedItems}
             </p>
           )}
           {(q.estimatedTimeline || q.expiryDate) && (
-            <p className="text-xs text-[#5B6B82]">
+            <p className="text-xs text-[#6E6E73]">
               {q.estimatedTimeline ? `Timeline: ${q.estimatedTimeline}` : ''}
               {q.estimatedTimeline && q.expiryDate ? ' · ' : ''}
               {q.expiryDate ? `Valid until: ${q.expiryDate}` : ''}
@@ -78,7 +78,7 @@ export function QuotationList({
                 <button
                   type="button"
                   onClick={() => void onCustomerStatusChange(q, 'cancelled')}
-                  className="px-3.5 py-1.5 rounded-lg border border-[#E5EAF0] text-xs font-semibold text-[#5B6B82] hover:text-[#D9534F] cursor-pointer"
+                  className="px-4 py-1.5 rounded-full border border-black/[0.1] text-xs font-semibold text-[#6E6E73] hover:text-[#D9534F] cursor-pointer"
                 >
                   Cancel Request
                 </button>
@@ -88,14 +88,14 @@ export function QuotationList({
                   <button
                     type="button"
                     onClick={() => void onCustomerStatusChange(q, 'accepted')}
-                    className="px-3.5 py-1.5 rounded-lg bg-[#21865A] text-white text-xs font-semibold cursor-pointer"
+                    className="px-4 py-1.5 rounded-full bg-[#21865A] text-white text-xs font-semibold cursor-pointer"
                   >
                     Accept Quotation
                   </button>
                   <button
                     type="button"
                     onClick={() => void onCustomerStatusChange(q, 'declined')}
-                    className="px-3.5 py-1.5 rounded-lg border border-[#E5EAF0] text-xs font-semibold text-[#D9534F] cursor-pointer"
+                    className="px-4 py-1.5 rounded-full border border-black/[0.1] text-xs font-semibold text-[#D9534F] hover:bg-[#FDF0EF] cursor-pointer"
                   >
                     Decline
                   </button>
@@ -106,7 +106,7 @@ export function QuotationList({
                   to={`/provider/${q.providerId}?tab=booking&service=${encodeURIComponent(
                     q.serviceTitle
                   )}`}
-                  className="px-3.5 py-1.5 rounded-lg bg-[#162D50] text-white text-xs font-semibold"
+                  className="px-4 py-1.5 rounded-full bg-[#1D1D1F] hover:bg-[#0066CC] text-white text-xs font-semibold transition-colors"
                 >
                   Book This Quoted Service &rarr;
                 </Link>
@@ -121,7 +121,7 @@ export function QuotationList({
                   <button
                     type="button"
                     onClick={() => onPrepareQuote(q)}
-                    className="px-4 py-2 rounded-lg bg-[#162D50] text-white text-xs font-semibold cursor-pointer"
+                    className="px-4 py-2 rounded-full bg-[#1D1D1F] hover:bg-[#0066CC] text-white text-xs font-semibold cursor-pointer transition-colors"
                   >
                     {q.status === 'pending' ? 'Prepare Quote' : 'Revise Quote'}
                   </button>
@@ -136,7 +136,7 @@ export function QuotationList({
                         q.status === 'pending' ? 'declined' : 'expired'
                       )
                     }
-                    className="px-3.5 py-2 rounded-lg border border-[#E5EAF0] text-xs font-semibold text-[#5B6B82] hover:text-[#D9534F] cursor-pointer"
+                    className="px-4 py-2 rounded-full border border-black/[0.1] text-xs font-semibold text-[#6E6E73] hover:text-[#D9534F] cursor-pointer"
                   >
                     {q.status === 'pending' ? 'Decline Request' : 'Mark Expired'}
                   </button>

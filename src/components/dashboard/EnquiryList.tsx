@@ -26,8 +26,8 @@ export function EnquiryList({
 
   if (enquiries.length === 0) {
     return (
-      <div className="rounded-xl bg-white border border-[#E5EAF0]">
-        <p className="p-8 text-sm text-[#5B6B82]">
+      <div className="apple-card">
+        <p className="p-8 text-sm text-[#6E6E73]">
           {role === 'customer'
             ? 'You have not submitted any enquiries yet.'
             : 'No customer enquiries received yet.'}
@@ -37,17 +37,17 @@ export function EnquiryList({
   }
 
   return (
-    <div className="rounded-xl bg-white border border-[#E5EAF0] divide-y divide-[#E5EAF0]">
+    <div className="apple-card divide-y divide-black/[0.06] overflow-hidden">
       {enquiries.map((e) => {
         const safeAttachment = sanitizeExternalUrl(e.attachmentURL);
         return (
-          <div key={e.enquiryId} className="p-5 space-y-2.5">
+          <div key={e.enquiryId} className="p-6 space-y-2.5">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
-                <h3 className="font-display text-base font-bold text-[#172337]">
+                <h3 className="font-display text-base font-bold text-[#1D1D1F]">
                   {e.subject}
                 </h3>
-                <p className="text-xs text-[#5B6B82]">
+                <p className="text-xs text-[#6E6E73]">
                   {role === 'customer'
                     ? `To ${e.providerName} · ${formatTimestamp(e.createdAt)}`
                     : `From ${e.customerName} · Preferred: ${e.contactPreference} · ${formatTimestamp(e.createdAt)}`}
@@ -70,7 +70,7 @@ export function EnquiryList({
                       setBusyId('');
                     }
                   }}
-                  className="px-3 py-1.5 rounded-lg border border-[#E5EAF0] text-xs font-semibold bg-white"
+                  className="px-3.5 py-1.5 rounded-full bg-[#F5F5F7] border border-black/[0.08] text-xs font-semibold text-[#1D1D1F]"
                 >
                   <option value="new">New</option>
                   <option value="in_progress">In Progress</option>
@@ -78,13 +78,13 @@ export function EnquiryList({
                   {e.status === 'closed' && <option value="closed">Closed</option>}
                 </select>
               ) : (
-                <span className="text-xs font-semibold capitalize text-[#0F766E]">
+                <span className="text-xs font-semibold capitalize text-[#0066CC]">
                   {e.status.replace('_', ' ')}
                 </span>
               )}
             </div>
 
-            <p className="text-sm text-[#172337]">{e.description}</p>
+            <p className="text-sm text-[#1D1D1F]">{e.description}</p>
 
             {safeAttachment && (
               <div>
@@ -97,14 +97,14 @@ export function EnquiryList({
                   <img
                     src={safeAttachment}
                     alt="Enquiry attachment"
-                    className="h-20 w-20 rounded-lg object-cover border border-[#E5EAF0]"
+                    className="h-20 w-20 rounded-2xl object-cover border border-black/[0.08]"
                   />
                 </a>
               </div>
             )}
 
             {role === 'customer' && e.providerReply && (
-              <div className="rounded-lg bg-[#F7F9FC] border border-[#E5EAF0] p-3 text-xs text-[#172337]">
+              <div className="rounded-2xl bg-[#F5F5F7] border border-black/[0.08] p-3.5 text-xs text-[#1D1D1F]">
                 <strong>Provider Reply:</strong> {e.providerReply}
               </div>
             )}
@@ -122,7 +122,7 @@ export function EnquiryList({
                       setBusyId('');
                     }
                   }}
-                  className="px-3 py-1.5 rounded-lg border border-[#E5EAF0] text-xs font-semibold text-[#5B6B82] hover:text-[#172337] cursor-pointer"
+                  className="px-4 py-1.5 rounded-full border border-black/[0.1] bg-[#F5F5F7] text-xs font-semibold text-[#6E6E73] hover:text-[#1D1D1F] cursor-pointer transition-colors"
                 >
                   Close Enquiry
                 </button>
@@ -140,7 +140,7 @@ export function EnquiryList({
                     }))
                   }
                   placeholder="Write a reply to the customer..."
-                  className="flex-1 min-w-[200px] px-3 py-2 rounded-lg border border-[#E5EAF0] text-xs"
+                  className="flex-1 min-w-[200px] px-4 py-2 rounded-full bg-[#F5F5F7] border border-black/[0.08] text-xs focus:bg-white focus:outline-none focus:border-[#0066CC]"
                 />
                 <button
                   type="button"
@@ -157,7 +157,7 @@ export function EnquiryList({
                       setBusyId('');
                     }
                   }}
-                  className="px-4 py-2 rounded-lg bg-[#162D50] text-white text-xs font-semibold cursor-pointer whitespace-nowrap"
+                  className="px-4 py-2 rounded-full bg-[#1D1D1F] hover:bg-[#0066CC] text-white text-xs font-semibold cursor-pointer whitespace-nowrap transition-colors"
                 >
                   Send Reply
                 </button>
@@ -165,7 +165,7 @@ export function EnquiryList({
                   <button
                     type="button"
                     onClick={() => onCreateQuoteFromEnquiry(e)}
-                    className="px-3.5 py-2 rounded-lg border border-[#E5EAF0] text-xs font-semibold text-[#0F766E] hover:bg-[#F7F9FC] cursor-pointer whitespace-nowrap"
+                    className="px-4 py-2 rounded-full border border-black/[0.1] bg-[#F5F5F7] text-xs font-semibold text-[#0066CC] hover:bg-white cursor-pointer whitespace-nowrap transition-colors"
                   >
                     Create Quote
                   </button>

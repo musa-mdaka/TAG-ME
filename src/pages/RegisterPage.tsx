@@ -95,27 +95,27 @@ export function RegisterPage() {
 
   return (
     <div className="max-w-md mx-auto px-4 py-14">
-      <div className="rounded-xl bg-white border border-[#E5EAF0] p-7 sm:p-8">
-        <h1 className="font-display text-2xl font-extrabold text-[#162D50]">
+      <div className="apple-card p-7 sm:p-9 tag-animate-fade-scale">
+        <h1 className="font-display text-2xl sm:text-3xl font-extrabold text-[#1D1D1F] tracking-[-0.025em]">
           Create your TAG account
         </h1>
-        <p className="mt-1.5 text-sm text-[#5B6B82]">
+        <p className="mt-1.5 text-sm text-[#6E6E73]">
           Join as a customer looking for services or register as a service provider.
         </p>
 
         <div
           role="group"
           aria-label="Account role"
-          className="mt-5 grid grid-cols-2 gap-2 p-1 rounded-lg bg-[#F7F9FC] border border-[#E5EAF0]"
+          className="mt-5 grid grid-cols-2 gap-1.5 p-1 rounded-full bg-[#F5F5F7] border border-black/[0.06]"
         >
           <button
             type="button"
             aria-pressed={role === 'seeker'}
             onClick={() => setRole('seeker')}
-            className={`py-2 px-3 rounded-md text-xs font-semibold transition-colors cursor-pointer ${
+            className={`py-2 px-3 rounded-full text-xs font-semibold transition-all cursor-pointer ${
               role === 'seeker'
-                ? 'bg-[#162D50] text-white'
-                : 'text-[#5B6B82] hover:text-[#172337]'
+                ? 'bg-[#1D1D1F] text-white shadow-sm'
+                : 'text-[#6E6E73] hover:text-[#1D1D1F]'
             }`}
           >
             Find Services
@@ -124,10 +124,10 @@ export function RegisterPage() {
             type="button"
             aria-pressed={role === 'provider'}
             onClick={() => setRole('provider')}
-            className={`py-2 px-3 rounded-md text-xs font-semibold transition-colors cursor-pointer ${
+            className={`py-2 px-3 rounded-full text-xs font-semibold transition-all cursor-pointer ${
               role === 'provider'
-                ? 'bg-[#0F766E] text-white'
-                : 'text-[#5B6B82] hover:text-[#172337]'
+                ? 'bg-[#0066CC] text-white shadow-sm'
+                : 'text-[#6E6E73] hover:text-[#1D1D1F]'
             }`}
           >
             Offer Services
@@ -138,20 +138,20 @@ export function RegisterPage() {
           type="button"
           onClick={handleGoogle}
           disabled={loading}
-          className="mt-5 w-full py-2.5 px-4 rounded-lg border border-[#E5EAF0] bg-white hover:bg-[#F7F9FC] text-sm font-semibold text-[#172337] transition-colors cursor-pointer"
+          className="mt-5 w-full py-2.5 px-4 rounded-full border border-black/[0.09] bg-[#F5F5F7] hover:bg-white text-sm font-semibold text-[#1D1D1F] transition-all cursor-pointer"
         >
           Continue with Google
         </button>
 
-        <div className="my-5 flex items-center gap-3 text-xs text-[#5B6B82]">
-          <div className="h-px flex-1 bg-[#E5EAF0]" />
+        <div className="my-5 flex items-center gap-3 text-xs text-[#6E6E73]">
+          <div className="h-px flex-1 bg-black/[0.08]" />
           <span>or register with email</span>
-          <div className="h-px flex-1 bg-[#E5EAF0]" />
+          <div className="h-px flex-1 bg-black/[0.08]" />
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
-            <label htmlFor="reg-fullname" className="block text-xs font-semibold text-[#172337] mb-1">
+            <label htmlFor="reg-fullname" className="block text-xs font-semibold text-[#1D1D1F] mb-1">
               Full name
             </label>
             <input
@@ -162,12 +162,12 @@ export function RegisterPage() {
               value={fullName}
               onChange={(e) => setFullName(e.target.value)}
               placeholder="Thabo Mokoena"
-              className="w-full px-3.5 py-2.5 rounded-lg border border-[#E5EAF0] text-sm"
+              className="w-full px-4 py-2.5 rounded-2xl border border-black/[0.08] bg-[#F5F5F7] text-sm focus:bg-white focus:outline-none focus:ring-4 focus:ring-[#0066CC]/12 focus:border-[#0066CC] transition-all"
             />
           </div>
 
           <div>
-            <label htmlFor="reg-email" className="block text-xs font-semibold text-[#172337] mb-1">
+            <label htmlFor="reg-email" className="block text-xs font-semibold text-[#1D1D1F] mb-1">
               Email address
             </label>
             <input
@@ -178,12 +178,12 @@ export function RegisterPage() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="you@example.co.za"
-              className="w-full px-3.5 py-2.5 rounded-lg border border-[#E5EAF0] text-sm"
+              className="w-full px-4 py-2.5 rounded-2xl border border-black/[0.08] bg-[#F5F5F7] text-sm focus:bg-white focus:outline-none focus:ring-4 focus:ring-[#0066CC]/12 focus:border-[#0066CC] transition-all"
             />
           </div>
 
           <div>
-            <label htmlFor="reg-password" className="block text-xs font-semibold text-[#172337] mb-1">
+            <label htmlFor="reg-password" className="block text-xs font-semibold text-[#1D1D1F] mb-1">
               Password
             </label>
             <input
@@ -194,12 +194,12 @@ export function RegisterPage() {
               minLength={6}
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="w-full px-3.5 py-2.5 rounded-lg border border-[#E5EAF0] text-sm"
+              className="w-full px-4 py-2.5 rounded-2xl border border-black/[0.08] bg-[#F5F5F7] text-sm focus:bg-white focus:outline-none focus:ring-4 focus:ring-[#0066CC]/12 focus:border-[#0066CC] transition-all"
             />
           </div>
 
           <div>
-            <label htmlFor="reg-confirm" className="block text-xs font-semibold text-[#172337] mb-1">
+            <label htmlFor="reg-confirm" className="block text-xs font-semibold text-[#1D1D1F] mb-1">
               Confirm password
             </label>
             <input
@@ -210,14 +210,14 @@ export function RegisterPage() {
               minLength={6}
               value={confirmPassword}
               onChange={(e) => setConfirmPassword(e.target.value)}
-              className="w-full px-3.5 py-2.5 rounded-lg border border-[#E5EAF0] text-sm"
+              className="w-full px-4 py-2.5 rounded-2xl border border-black/[0.08] bg-[#F5F5F7] text-sm focus:bg-white focus:outline-none focus:ring-4 focus:ring-[#0066CC]/12 focus:border-[#0066CC] transition-all"
             />
           </div>
 
           {error && (
             <div
               role="alert"
-              className="rounded-lg bg-[#FDF0EF] border border-[#D9534F]/25 px-3.5 py-2.5 text-xs text-[#D9534F]"
+              className="rounded-2xl bg-[#FDF0EF] border border-[#D9534F]/25 px-4 py-2.5 text-xs text-[#D9534F]"
             >
               {error}
             </div>
@@ -226,7 +226,7 @@ export function RegisterPage() {
             <div
               role="status"
               aria-live="polite"
-              className="rounded-lg bg-[#EAF6F0] border border-[#21865A]/25 px-3.5 py-2.5 text-xs text-[#21865A]"
+              className="rounded-2xl bg-[#EAF6F0] border border-[#21865A]/25 px-4 py-2.5 text-xs text-[#21865A]"
             >
               {successMsg}
             </div>
@@ -235,15 +235,15 @@ export function RegisterPage() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full py-2.5 px-4 rounded-lg bg-[#162D50] hover:bg-[#243F61] disabled:opacity-60 text-white text-sm font-semibold transition-colors cursor-pointer"
+            className="w-full py-2.5 px-5 rounded-full bg-[#0066CC] hover:bg-[#0052A3] disabled:opacity-60 text-white text-sm font-semibold transition-colors cursor-pointer shadow-sm"
           >
             {loading ? 'Creating account...' : 'Create Account'}
           </button>
         </form>
 
-        <p className="mt-6 text-center text-xs text-[#5B6B82]">
+        <p className="mt-6 text-center text-xs text-[#6E6E73]">
           Already registered?{' '}
-          <Link to="/login" className="font-semibold text-[#162D50] hover:underline">
+          <Link to="/login" className="font-semibold text-[#0066CC] hover:underline">
             Sign in
           </Link>
         </p>

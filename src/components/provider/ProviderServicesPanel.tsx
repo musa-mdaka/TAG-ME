@@ -63,6 +63,7 @@ export function ProviderServicesPanel({
     provider.serviceDeliveryTypes.length > 0 ? provider.serviceDeliveryTypes : ['mobile']
   );
   const [images, setImages] = useState<string[]>([]);
+  const [imageUrlInput, setImageUrlInput] = useState('');
   const [status, setStatus] = useState<Extract<ServiceStatus, 'published' | 'paused'>>(
     'published'
   );
@@ -90,6 +91,7 @@ export function ProviderServicesPanel({
       provider.serviceDeliveryTypes.length > 0 ? provider.serviceDeliveryTypes : ['mobile']
     );
     setImages([]);
+    setImageUrlInput('');
     setStatus('published');
   };
 
@@ -208,17 +210,17 @@ export function ProviderServicesPanel({
     <div className="space-y-6">
       <form
         onSubmit={handleSave}
-        className="rounded-xl bg-white border border-[#E5EAF0] p-6 space-y-4"
+        className="apple-card p-6 sm:p-8 space-y-4"
       >
         <div className="flex items-center justify-between gap-2">
-          <h2 className="font-display text-lg font-bold text-[#162D50]">
+          <h2 className="font-display text-lg font-bold text-[#1D1D1F]">
             {editingId ? 'Edit Service Listing' : 'Add New Service Listing'}
           </h2>
           {editingId && (
             <button
               type="button"
               onClick={resetForm}
-              className="text-xs font-semibold text-[#5B6B82] hover:text-[#162D50] cursor-pointer"
+              className="text-xs font-semibold text-[#0066CC] hover:underline cursor-pointer"
             >
               + Create New Instead
             </button>
@@ -227,7 +229,7 @@ export function ProviderServicesPanel({
 
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
           <div className="sm:col-span-1">
-            <label className="block text-xs font-semibold text-[#172337] mb-1">
+            <label className="block text-xs font-semibold text-[#1D1D1F] mb-1.5">
               Service Title
             </label>
             <input
@@ -238,12 +240,12 @@ export function ProviderServicesPanel({
               value={title}
               onChange={(e) => setTitle(e.target.value)}
               placeholder="e.g. Geyser Element Replacement"
-              className="w-full px-3.5 py-2.5 rounded-lg border border-[#E5EAF0] text-sm"
+              className="w-full px-4 py-2.5 rounded-2xl bg-[#F5F5F7] border border-black/[0.08] text-sm focus:bg-white focus:outline-none focus:border-[#0066CC]"
             />
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-[#172337] mb-1">
+            <label className="block text-xs font-semibold text-[#1D1D1F] mb-1.5">
               Category
             </label>
             <select
@@ -253,7 +255,7 @@ export function ProviderServicesPanel({
                 setCatId(e.target.value);
                 setSubcategory('');
               }}
-              className="w-full px-3.5 py-2.5 rounded-lg border border-[#E5EAF0] bg-white text-sm"
+              className="w-full px-4 py-2.5 rounded-2xl bg-[#F5F5F7] border border-black/[0.08] text-sm focus:bg-white focus:outline-none focus:border-[#0066CC]"
             >
               {categories.map((c) => (
                 <option key={c.categoryId} value={c.categoryId}>
@@ -264,14 +266,14 @@ export function ProviderServicesPanel({
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-[#172337] mb-1">
+            <label className="block text-xs font-semibold text-[#1D1D1F] mb-1.5">
               Subcategory
             </label>
             <select
               disabled={disabled}
               value={subcategory}
               onChange={(e) => setSubcategory(e.target.value)}
-              className="w-full px-3.5 py-2.5 rounded-lg border border-[#E5EAF0] bg-white text-sm"
+              className="w-full px-4 py-2.5 rounded-2xl bg-[#F5F5F7] border border-black/[0.08] text-sm focus:bg-white focus:outline-none focus:border-[#0066CC]"
             >
               <option value="">General / All</option>
               {(selectedCategory?.subcategories || []).map((sub) => (
@@ -284,7 +286,7 @@ export function ProviderServicesPanel({
         </div>
 
         <div>
-          <label className="block text-xs font-semibold text-[#172337] mb-1">
+          <label className="block text-xs font-semibold text-[#1D1D1F] mb-1.5">
             Description &amp; Scope
           </label>
           <textarea
@@ -296,20 +298,20 @@ export function ProviderServicesPanel({
             value={desc}
             onChange={(e) => setDesc(e.target.value)}
             placeholder="Describe what is included, materials/tools provided, and customer requirements..."
-            className="w-full px-3.5 py-2.5 rounded-lg border border-[#E5EAF0] text-sm"
+            className="w-full px-4 py-3 rounded-2xl bg-[#F5F5F7] border border-black/[0.08] text-sm focus:bg-white focus:outline-none focus:border-[#0066CC]"
           />
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-4 gap-4">
           <div>
-            <label className="block text-xs font-semibold text-[#172337] mb-1">
+            <label className="block text-xs font-semibold text-[#1D1D1F] mb-1.5">
               Pricing Model
             </label>
             <select
               disabled={disabled}
               value={pricingModel}
               onChange={(e) => setPricingModel(e.target.value as PricingModel)}
-              className="w-full px-3 py-2.5 rounded-lg border border-[#E5EAF0] bg-white text-sm"
+              className="w-full px-4 py-2.5 rounded-2xl bg-[#F5F5F7] border border-black/[0.08] text-sm focus:bg-white focus:outline-none focus:border-[#0066CC]"
             >
               <option value="starting_from">Starting From</option>
               <option value="fixed">Fixed Price</option>
@@ -321,7 +323,7 @@ export function ProviderServicesPanel({
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-[#172337] mb-1">
+            <label className="block text-xs font-semibold text-[#1D1D1F] mb-1.5">
               Amount (ZAR)
             </label>
             <input
@@ -331,12 +333,12 @@ export function ProviderServicesPanel({
               value={price}
               onChange={(e) => setPrice(e.target.value)}
               placeholder="500"
-              className="w-full px-3.5 py-2.5 rounded-lg border border-[#E5EAF0] text-sm font-mono tabular-nums"
+              className="w-full px-4 py-2.5 rounded-2xl bg-[#F5F5F7] border border-black/[0.08] text-sm font-mono tabular-nums focus:bg-white focus:outline-none focus:border-[#0066CC]"
             />
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-[#172337] mb-1">
+            <label className="block text-xs font-semibold text-[#1D1D1F] mb-1.5">
               Estimated Duration
             </label>
             <input
@@ -344,19 +346,19 @@ export function ProviderServicesPanel({
               value={duration}
               onChange={(e) => setDuration(e.target.value)}
               placeholder="e.g. 2 hours"
-              className="w-full px-3.5 py-2.5 rounded-lg border border-[#E5EAF0] text-sm"
+              className="w-full px-4 py-2.5 rounded-2xl bg-[#F5F5F7] border border-black/[0.08] text-sm focus:bg-white focus:outline-none focus:border-[#0066CC]"
             />
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-[#172337] mb-1">
+            <label className="block text-xs font-semibold text-[#1D1D1F] mb-1.5">
               Listing Status
             </label>
             <select
               disabled={disabled}
               value={status}
               onChange={(e) => setStatus(e.target.value as 'published' | 'paused')}
-              className="w-full px-3 py-2.5 rounded-lg border border-[#E5EAF0] bg-white text-sm"
+              className="w-full px-4 py-2.5 rounded-2xl bg-[#F5F5F7] border border-black/[0.08] text-sm focus:bg-white focus:outline-none focus:border-[#0066CC]"
             >
               <option value="published">Published</option>
               <option value="paused">Paused (Hidden)</option>
@@ -365,14 +367,14 @@ export function ProviderServicesPanel({
         </div>
 
         <div>
-          <label className="block text-xs font-semibold text-[#172337] mb-2">
+          <label className="block text-xs font-semibold text-[#1D1D1F] mb-2">
             Service Delivery Modes
           </label>
-          <div className="flex flex-wrap gap-3">
+          <div className="flex flex-wrap gap-2.5">
             {DELIVERY_OPTIONS.map((opt) => (
               <label
                 key={opt.value}
-                className="inline-flex items-center gap-2 rounded-lg border border-[#E5EAF0] bg-[#F7F9FC] px-3 py-1.5 text-xs text-[#172337] cursor-pointer"
+                className="inline-flex items-center gap-2 rounded-full border border-black/[0.08] bg-[#F5F5F7] px-3.5 py-2 text-xs font-medium text-[#1D1D1F] cursor-pointer"
               >
                 <input
                   type="checkbox"
@@ -387,11 +389,11 @@ export function ProviderServicesPanel({
         </div>
 
         <div>
-          <label className="block text-xs font-semibold text-[#172337] mb-1.5">
+          <label className="block text-xs font-semibold text-[#1D1D1F] mb-1.5">
             Service Photos (optional, up to 6)
           </label>
           <div className="flex flex-wrap items-center gap-3">
-            <label className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-[#E5EAF0] bg-[#F7F9FC] hover:bg-white text-xs font-semibold text-[#162D50] cursor-pointer whitespace-nowrap">
+            <label className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-black/[0.1] bg-[#F5F5F7] hover:bg-white text-xs font-semibold text-[#1D1D1F] cursor-pointer whitespace-nowrap transition-colors">
               <Upload className="w-3.5 h-3.5" />
               {uploadingImg ? 'Uploading...' : 'Upload Photo'}
               <input
@@ -405,9 +407,37 @@ export function ProviderServicesPanel({
                 className="hidden"
               />
             </label>
-            <span className="text-xs font-mono tabular-nums text-[#5B6B82]">
+            <span className="text-xs font-mono tabular-nums text-[#6E6E73]">
               {images.length} / 6 photos
             </span>
+          </div>
+
+          <div className="mt-2.5 flex flex-wrap gap-2">
+            <input
+              type="url"
+              disabled={disabled || images.length >= 6}
+              aria-label="Service photo HTTPS URL"
+              value={imageUrlInput}
+              onChange={(e) => setImageUrlInput(e.target.value)}
+              placeholder="Or paste an https://... image URL"
+              className="flex-1 min-w-[200px] px-4 py-2 rounded-full bg-[#F5F5F7] border border-black/[0.08] text-xs focus:bg-white focus:outline-none focus:border-[#0066CC]"
+            />
+            <button
+              type="button"
+              disabled={disabled || images.length >= 6}
+              onClick={() => {
+                const clean = sanitizeExternalUrl(imageUrlInput);
+                if (!clean) {
+                  onError('Enter a valid http:// or https:// image URL.');
+                  return;
+                }
+                setImages((prev) => [...prev, clean].slice(0, 6));
+                setImageUrlInput('');
+              }}
+              className="px-4 py-2 rounded-full border border-black/[0.1] bg-[#F5F5F7] hover:bg-white text-xs font-semibold text-[#1D1D1F] cursor-pointer whitespace-nowrap disabled:opacity-50 transition-colors"
+            >
+              Add Link
+            </button>
           </div>
 
           {images.length > 0 && (
@@ -420,7 +450,7 @@ export function ProviderServicesPanel({
                       <img
                         src={safeImg}
                         alt={`Service sample ${idx + 1}`}
-                        className="w-16 h-16 rounded-lg object-cover border border-[#E5EAF0]"
+                        className="w-16 h-16 rounded-2xl object-cover border border-black/[0.08]"
                       />
                     )}
                     <button
@@ -428,7 +458,7 @@ export function ProviderServicesPanel({
                       disabled={disabled}
                       onClick={() => void handleRemoveFormImage(idx)}
                       aria-label="Remove service image"
-                      className="absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full bg-white border border-[#E5EAF0] flex items-center justify-center text-[#D9534F] cursor-pointer"
+                      className="absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full bg-white border border-black/[0.1] flex items-center justify-center text-[#D9534F] cursor-pointer shadow-sm"
                     >
                       <X className="w-3 h-3" />
                     </button>
@@ -439,11 +469,11 @@ export function ProviderServicesPanel({
           )}
         </div>
 
-        <div className="flex flex-wrap gap-2 pt-1">
+        <div className="flex flex-wrap gap-2 pt-2">
           <button
             type="submit"
             disabled={disabled || uploadingImg || saving}
-            className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-lg bg-[#162D50] hover:bg-[#243F61] disabled:opacity-50 text-white text-sm font-semibold cursor-pointer whitespace-nowrap"
+            className="inline-flex items-center gap-1.5 px-6 py-2.5 rounded-full bg-[#1D1D1F] hover:bg-[#0066CC] disabled:opacity-50 text-white text-sm font-semibold cursor-pointer whitespace-nowrap transition-colors"
           >
             <Plus className="w-4 h-4" />
             {saving
@@ -456,7 +486,7 @@ export function ProviderServicesPanel({
             <button
               type="button"
               onClick={resetForm}
-              className="px-4 py-2.5 rounded-lg border border-[#E5EAF0] text-sm font-semibold text-[#5B6B82] hover:text-[#172337] cursor-pointer"
+              className="px-5 py-2.5 rounded-full border border-black/[0.1] text-sm font-semibold text-[#6E6E73] hover:text-[#1D1D1F] cursor-pointer"
             >
               Cancel Edit
             </button>
@@ -465,18 +495,18 @@ export function ProviderServicesPanel({
       </form>
 
       {/* Services List + Filters */}
-      <div className="rounded-xl bg-white border border-[#E5EAF0] overflow-hidden">
-        <div className="p-4 border-b border-[#E5EAF0] flex flex-wrap items-center justify-between gap-3 bg-[#F7F9FC]">
+      <div className="apple-card overflow-hidden">
+        <div className="p-4 border-b border-black/[0.06] flex flex-wrap items-center justify-between gap-3 bg-[#F5F5F7]/70">
           <div className="flex flex-wrap items-center gap-1.5">
             {(['all', 'published', 'paused', 'suspended'] as const).map((st) => (
               <button
                 key={st}
                 type="button"
                 onClick={() => setStatusFilter(st)}
-                className={`px-3 py-1.5 rounded-lg text-xs font-semibold capitalize cursor-pointer whitespace-nowrap ${
+                className={`px-3.5 py-1.5 rounded-full text-xs font-semibold capitalize cursor-pointer whitespace-nowrap transition-colors ${
                   statusFilter === st
-                    ? 'bg-[#162D50] text-white'
-                    : 'bg-white border border-[#E5EAF0] text-[#5B6B82] hover:text-[#172337]'
+                    ? 'bg-[#1D1D1F] text-white'
+                    : 'bg-white border border-black/[0.08] text-[#6E6E73] hover:text-[#1D1D1F]'
                 }`}
               >
                 {st}
@@ -484,19 +514,19 @@ export function ProviderServicesPanel({
             ))}
           </div>
           <div className="relative w-full sm:w-60">
-            <Search className="w-3.5 h-3.5 text-[#5B6B82] absolute left-3 top-2.5" />
+            <Search className="w-3.5 h-3.5 text-[#6E6E73] absolute left-3.5 top-2.5" />
             <input
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search your services..."
-              className="w-full pl-8 pr-3 py-1.5 rounded-lg border border-[#E5EAF0] bg-white text-xs"
+              className="w-full pl-9 pr-4 py-1.5 rounded-full border border-black/[0.08] bg-white text-xs focus:outline-none focus:border-[#0066CC]"
             />
           </div>
         </div>
 
-        <div className="divide-y divide-[#E5EAF0]">
+        <div className="divide-y divide-black/[0.06]">
           {filteredServices.length === 0 ? (
-            <p className="p-8 text-sm text-[#5B6B82]">
+            <p className="p-8 text-sm text-[#6E6E73]">
               {services.length === 0
                 ? 'No services listed yet. Create your first service offering above.'
                 : 'No services match the current filter.'}
@@ -514,20 +544,20 @@ export function ProviderServicesPanel({
                       <img
                         src={thumbUrl}
                         alt={s.title}
-                        className="w-14 h-14 rounded-lg object-cover border border-[#E5EAF0] shrink-0"
+                        className="w-14 h-14 rounded-2xl object-cover border border-black/[0.08] shrink-0"
                       />
                     ) : null;
                   })()}
                   <div className="min-w-0">
-                    <p className="text-xs font-semibold text-[#0F766E]">
+                    <p className="text-xs font-semibold text-[#0066CC]">
                       {s.categoryName}
                       {s.subcategory ? ` · ${s.subcategory}` : ''} ·{' '}
                       <span className="capitalize">{s.status}</span>
                     </p>
-                    <h3 className="font-display text-base font-bold text-[#172337] truncate">
+                    <h3 className="font-display text-base font-bold text-[#1D1D1F] truncate">
                       {s.title}
                     </h3>
-                    <p className="text-xs font-mono tabular-nums text-[#5B6B82] mt-0.5">
+                    <p className="text-xs font-mono tabular-nums text-[#6E6E73] mt-0.5">
                       {formatServicePrice(s)}
                       {s.duration ? ` · ${s.duration}` : ''}
                     </p>
@@ -556,7 +586,7 @@ export function ProviderServicesPanel({
                       setStatus(s.status === 'paused' ? 'paused' : 'published');
                       window.scrollTo({ top: 0, behavior: 'smooth' });
                     }}
-                    className="px-3 py-1.5 rounded-lg border border-[#E5EAF0] text-xs font-semibold text-[#162D50] hover:bg-[#F7F9FC] cursor-pointer"
+                    className="px-3.5 py-1.5 rounded-full border border-black/[0.1] bg-[#F5F5F7] text-xs font-semibold text-[#1D1D1F] hover:bg-white cursor-pointer"
                   >
                     Edit
                   </button>
@@ -564,7 +594,7 @@ export function ProviderServicesPanel({
                     type="button"
                     disabled={disabled || s.status === 'suspended'}
                     onClick={() => void handleToggleStatus(s)}
-                    className="px-3 py-1.5 rounded-lg border border-[#E5EAF0] text-xs font-semibold text-[#5B6B82] hover:text-[#162D50] cursor-pointer"
+                    className="px-3.5 py-1.5 rounded-full border border-black/[0.1] text-xs font-semibold text-[#6E6E73] hover:text-[#1D1D1F] cursor-pointer"
                   >
                     {s.status === 'published' ? 'Pause' : 'Publish'}
                   </button>
@@ -573,7 +603,7 @@ export function ProviderServicesPanel({
                     disabled={disabled}
                     aria-label="Delete service"
                     onClick={() => void handleDelete(s)}
-                    className="p-2 rounded-lg border border-[#E5EAF0] text-[#D9534F] hover:bg-[#FDF0EF] cursor-pointer"
+                    className="p-2 rounded-full border border-black/[0.1] text-[#D9534F] hover:bg-[#FDF0EF] cursor-pointer"
                   >
                     <Trash2 className="w-3.5 h-3.5" />
                   </button>

@@ -28,6 +28,10 @@ import {
   SearchFilters,
   ServiceListing,
 } from '../src/types/marketplace';
+import {
+  formatStorageError,
+  isStorageNotInitializedError,
+} from '../src/firebase/storage';
 import { formatServicePrice, sanitizeExternalUrl } from '../src/utils/formatters';
 
 const TEST_PROVIDERS: ProviderProfile[] = [
@@ -143,6 +147,26 @@ test('sanitizeExternalUrl accepts http/https and rejects javascript/data URIs', 
   assert.equal(sanitizeExternalUrl('javascript:alert(1)'), null);
   assert.equal(sanitizeExternalUrl('data:text/html,hi'), null);
   assert.equal(sanitizeExternalUrl('   '), null);
+});
+
+test('formatStorageError translates 404/NoSuchBucket (storage/unknown) and permission errors clearly', () => {
+  const missingBucketErr = {
+    code: 'storage/unknown',
+    message:
+      'Firebase Storage: An unknown error occurred, please check the error payload for server response. (storage/unknown)',
+    customData: {
+      serverResponse: '{\n  "error": {\n    "code": 404,\n    "message": "Not Found."\n  }\n}',
+    },
+  };
+  assert.equal(isStorageNotInitializedError(missingBucketErr), true);
+  assert.match(
+    formatStorageError(missingBucketErr, 'example.firebasestorage.app'),
+    /not enabled yet.*example\.firebasestorage\.app/
+  );
+
+  const authErr = { code: 'storage/unauthorized', message: 'Permission denied.' };
+  assert.equal(isStorageNotInitializedError(authErr), false);
+  assert.match(formatStorageError(authErr), /Permission denied by Firebase Storage rules/);
 });
 
 test('Zod schemas validate valid payloads and reject invalid ones', () => {

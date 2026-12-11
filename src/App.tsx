@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect } from 'react';
+import { lazy, Suspense } from 'react';
 import {
   BrowserRouter,
   Link,
@@ -11,6 +11,9 @@ import { Briefcase, LayoutDashboard, Search, Shield } from 'lucide-react';
 import { AuthProvider, useAuth } from './contexts/AuthContext';
 import { MarketplaceProvider } from './contexts/MarketplaceContext';
 import { ErrorBoundary } from './components/common/ErrorBoundary';
+import { FloatingAtmosphere } from './components/motion/FloatingAtmosphere';
+import { MouseCursor } from './components/motion/MouseCursor';
+import { SmoothScrollProvider } from './components/motion/SmoothScrollProvider';
 import { Footer } from './components/navigation/Footer';
 import { Navbar } from './components/navigation/Navbar';
 import { HomePage } from './pages/HomePage';
@@ -54,26 +57,9 @@ const NotFoundPage = lazy(() =>
 function RouteSkeleton() {
   return (
     <div className="max-w-[1200px] mx-auto px-4 sm:px-6 py-12" role="status" aria-label="Loading page">
-      <div className="h-56 rounded-xl bg-white border border-[#E5EAF0] animate-pulse" />
+      <div className="h-60 rounded-3xl bg-white/80 border border-black/[0.06] animate-pulse shadow-sm" />
     </div>
   );
-}
-
-function ScrollToHash() {
-  const { pathname, hash } = useLocation();
-
-  useEffect(() => {
-    if (hash) {
-      const target = document.getElementById(hash.replace('#', ''));
-      if (target) {
-        target.scrollIntoView({ behavior: 'smooth' });
-        return;
-      }
-    }
-    window.scrollTo(0, 0);
-  }, [pathname, hash]);
-
-  return null;
 }
 
 function MobileBottomNav() {
@@ -89,13 +75,13 @@ function MobileBottomNav() {
   return (
     <nav
       aria-label="Mobile quick navigation"
-      className="md:hidden fixed bottom-0 inset-x-0 z-30 bg-white border-t border-[#E5EAF0] px-2 py-1 flex items-center justify-around"
+      className="md:hidden fixed bottom-3 inset-x-3 z-30 apple-glass-pill px-2 py-1 flex items-center justify-around"
     >
       <Link
         to="/explore"
         aria-current={isExplore ? 'page' : undefined}
-        className={`flex flex-col items-center justify-center gap-0.5 min-h-[44px] min-w-[56px] px-3 py-1 text-[11px] font-medium ${
-          isExplore ? 'text-[#162D50] font-semibold' : 'text-[#5B6B82]'
+        className={`flex flex-col items-center justify-center gap-0.5 min-h-[42px] min-w-[56px] px-3 py-1 rounded-full text-[11px] font-medium transition-colors ${
+          isExplore ? 'bg-[#1D1D1F] text-white font-semibold' : 'text-[#6E6E73]'
         }`}
       >
         <Search className="w-4 h-4" aria-hidden="true" />
@@ -104,8 +90,8 @@ function MobileBottomNav() {
       <Link
         to="/dashboard"
         aria-current={isDash ? 'page' : undefined}
-        className={`flex flex-col items-center justify-center gap-0.5 min-h-[44px] min-w-[56px] px-3 py-1 text-[11px] font-medium ${
-          isDash ? 'text-[#162D50] font-semibold' : 'text-[#5B6B82]'
+        className={`flex flex-col items-center justify-center gap-0.5 min-h-[42px] min-w-[56px] px-3 py-1 rounded-full text-[11px] font-medium transition-colors ${
+          isDash ? 'bg-[#1D1D1F] text-white font-semibold' : 'text-[#6E6E73]'
         }`}
       >
         <LayoutDashboard className="w-4 h-4" aria-hidden="true" />
@@ -115,8 +101,8 @@ function MobileBottomNav() {
         <Link
           to="/provider-dashboard"
           aria-current={isProvDash ? 'page' : undefined}
-          className={`flex flex-col items-center justify-center gap-0.5 min-h-[44px] min-w-[56px] px-3 py-1 text-[11px] font-medium ${
-            isProvDash ? 'text-[#162D50] font-semibold' : 'text-[#5B6B82]'
+          className={`flex flex-col items-center justify-center gap-0.5 min-h-[42px] min-w-[56px] px-3 py-1 rounded-full text-[11px] font-medium transition-colors ${
+            isProvDash ? 'bg-[#1D1D1F] text-white font-semibold' : 'text-[#6E6E73]'
           }`}
         >
           <Briefcase className="w-4 h-4" aria-hidden="true" />
@@ -127,8 +113,8 @@ function MobileBottomNav() {
         <Link
           to="/admin"
           aria-current={isAdminDash ? 'page' : undefined}
-          className={`flex flex-col items-center justify-center gap-0.5 min-h-[44px] min-w-[56px] px-3 py-1 text-[11px] font-semibold ${
-            isAdminDash ? 'text-[#162D50]' : 'text-[#0F766E]'
+          className={`flex flex-col items-center justify-center gap-0.5 min-h-[42px] min-w-[56px] px-3 py-1 rounded-full text-[11px] font-semibold transition-colors ${
+            isAdminDash ? 'bg-[#1D1D1F] text-white' : 'text-[#0F766E]'
           }`}
         >
           <Shield className="w-4 h-4" aria-hidden="true" />
@@ -158,17 +144,19 @@ export default function App() {
       <AuthProvider>
         <MarketplaceProvider>
           <BrowserRouter>
-            <ScrollToHash />
-            <div className="min-h-screen flex flex-col bg-[#F7F9FC] text-[#172337]">
-              <a
-                href="#main-content"
-                className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2 focus:rounded-lg focus:bg-[#162D50] focus:text-white focus:text-sm focus:font-semibold"
-              >
-                Skip to main content
-              </a>
-              <Navbar />
-              <main id="main-content" className="flex-1 pb-16 md:pb-0">
-                <Suspense fallback={<RouteSkeleton />}>
+            <SmoothScrollProvider>
+              <MouseCursor />
+              <FloatingAtmosphere />
+              <div className="relative z-10 min-h-screen flex flex-col bg-transparent text-[#1D1D1F]">
+                <a
+                  href="#main-content"
+                  className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2 focus:rounded-full focus:bg-[#1D1D1F] focus:text-white focus:text-sm focus:font-semibold"
+                >
+                  Skip to main content
+                </a>
+                <Navbar />
+                <main id="main-content" className="flex-1 pb-20 md:pb-0">
+                  <Suspense fallback={<RouteSkeleton />}>
                   <Routes>
                     <Route path="/" element={<HomePage />} />
                     <Route path="/explore" element={<ExplorePage />} />
@@ -330,9 +318,10 @@ export default function App() {
                   </Routes>
                 </Suspense>
               </main>
-              <Footer />
-              <MobileBottomNav />
-            </div>
+                <Footer />
+                <MobileBottomNav />
+              </div>
+            </SmoothScrollProvider>
           </BrowserRouter>
         </MarketplaceProvider>
       </AuthProvider>

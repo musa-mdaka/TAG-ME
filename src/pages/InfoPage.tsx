@@ -15,28 +15,28 @@ export function InfoPage({ title, subtitle, sections }: InfoPageProps) {
 
   return (
     <div className="max-w-3xl mx-auto px-4 sm:px-6 py-12">
-      <div className="rounded-xl bg-white border border-[#E5EAF0] p-7 sm:p-10 space-y-6">
+      <div className="apple-card p-7 sm:p-10 space-y-6 tag-animate-fade-up">
         <div>
-          <h1 className="font-display text-3xl font-extrabold text-[#162D50]">
+          <h1 className="font-display text-3xl font-extrabold text-[#1D1D1F] tracking-[-0.025em]">
             {title}
           </h1>
-          <p className="mt-2 text-sm text-[#5B6B82]">{subtitle}</p>
+          <p className="mt-2 text-sm text-[#6E6E73]">{subtitle}</p>
         </div>
 
-        <div className="divide-y divide-[#E5EAF0]">
+        <div className="divide-y divide-black/[0.06]">
           {sections.map((s) => (
             <div key={s.heading} className="py-5">
-              <h2 className="font-display text-lg font-bold text-[#172337]">
+              <h2 className="font-display text-lg font-bold text-[#1D1D1F]">
                 {s.heading}
               </h2>
-              <p className="mt-1.5 text-sm text-[#5B6B82] leading-relaxed">{s.body}</p>
+              <p className="mt-1.5 text-sm text-[#6E6E73] leading-relaxed">{s.body}</p>
             </div>
           ))}
         </div>
 
         <Link
           to="/explore"
-          className="inline-block px-5 py-2.5 rounded-lg bg-[#162D50] text-white text-sm font-semibold"
+          className="inline-block px-6 py-2.5 rounded-full bg-[#1D1D1F] hover:bg-[#0066CC] text-white text-sm font-semibold transition-colors"
         >
           Explore TAG Services
         </Link>

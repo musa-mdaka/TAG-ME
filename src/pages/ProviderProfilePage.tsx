@@ -175,7 +175,7 @@ export function ProviderProfilePage() {
   if (loading) {
     return (
       <div className="max-w-[1200px] mx-auto px-4 sm:px-6 py-12">
-        <div className="h-64 rounded-xl bg-white border border-[#E5EAF0] animate-pulse" />
+        <div className="h-64 rounded-3xl bg-white border border-black/[0.06] animate-pulse" />
       </div>
     );
   }
@@ -183,18 +183,20 @@ export function ProviderProfilePage() {
   if (!provider) {
     return (
       <div className="max-w-[1200px] mx-auto px-4 sm:px-6 py-16 text-center">
-        <h1 className="font-display text-2xl font-bold text-[#162D50]">
-          Provider Profile Not Found
-        </h1>
-        <p className="mt-2 text-sm text-[#5B6B82]">
-          This listing may have been unpublished or moved.
-        </p>
-        <Link
-          to="/explore"
-          className="mt-5 inline-block px-5 py-2.5 rounded-lg bg-[#162D50] text-white text-sm font-semibold"
-        >
-          Back to Explore
-        </Link>
+        <div className="apple-card max-w-lg mx-auto p-10">
+          <h1 className="font-display text-2xl font-bold text-[#1D1D1F]">
+            Provider Profile Not Found
+          </h1>
+          <p className="mt-2 text-sm text-[#6E6E73]">
+            This listing may have been unpublished or moved.
+          </p>
+          <Link
+            to="/explore"
+            className="mt-5 inline-block px-6 py-2.5 rounded-full bg-[#1D1D1F] hover:bg-[#0066CC] text-white text-sm font-semibold transition-colors"
+          >
+            Back to Explore
+          </Link>
+        </div>
       </div>
     );
   }
@@ -353,29 +355,29 @@ export function ProviderProfilePage() {
   return (
     <div className="max-w-[1200px] mx-auto px-4 sm:px-6 py-8">
       {provider.isDemo && (
-        <div className="mb-6 rounded-xl bg-[#FFF8EB] border border-[#E5A23B]/40 px-5 py-3.5 text-sm text-[#7A4D0B]">
+        <div className="mb-6 rounded-2xl bg-[#FFF8EB] border border-[#E5A23B]/40 px-5 py-3.5 text-sm text-[#7A4D0B]">
           <strong>Demonstration Listing:</strong> This fictional profile illustrates how service providers appear on TAG. Verification badges and ratings are not fabricated for demo profiles.
         </div>
       )}
 
       {/* Storefront Header */}
-      <section className="rounded-xl bg-white border border-[#E5EAF0] overflow-hidden">
-        <div className="h-44 sm:h-56 bg-[#162D50] relative">
+      <section className="apple-card overflow-hidden tag-animate-fade-up">
+        <div className="h-48 sm:h-60 bg-[#0B0F17] relative overflow-hidden">
           {safeCover && !coverFailed && (
             <img
               src={safeCover}
               alt={`${provider.displayName} cover`}
               referrerPolicy="no-referrer"
               onError={() => setCoverFailed(true)}
-              className="w-full h-full object-cover opacity-80"
+              className="w-full h-full object-cover opacity-85"
             />
           )}
-          <div className="absolute inset-0 bg-gradient-to-t from-[#162D50]/80 via-transparent to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#0B0F17]/80 via-transparent to-transparent" />
         </div>
 
         <div className="p-6 sm:p-8 flex flex-wrap items-start justify-between gap-6">
           <div className="flex items-start gap-4">
-            <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-xl bg-[#F7F9FC] border border-[#E5EAF0] overflow-hidden shrink-0 flex items-center justify-center font-display text-xl font-bold text-[#162D50]">
+            <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-[#F5F5F7] border border-black/[0.08] overflow-hidden shrink-0 flex items-center justify-center font-display text-xl font-bold text-[#1D1D1F]">
               {safeLogo && !logoFailed ? (
                 <img
                   src={safeLogo}
@@ -390,7 +392,7 @@ export function ProviderProfilePage() {
             </div>
 
             <div>
-              <div className="flex flex-wrap items-center gap-2 text-xs text-[#5B6B82]">
+              <div className="flex flex-wrap items-center gap-2 text-xs text-[#6E6E73]">
                 <span className="font-semibold text-[#0F766E]">{provider.primaryCategory}</span>
                 <span aria-hidden="true">·</span>
                 <span>
@@ -407,17 +409,17 @@ export function ProviderProfilePage() {
                 )}
               </div>
 
-              <h1 className="mt-1 font-display text-2xl sm:text-3xl font-extrabold text-[#162D50]">
+              <h1 className="mt-1 font-display text-2xl sm:text-3xl font-extrabold text-[#1D1D1F] tracking-[-0.025em]">
                 {provider.displayName}
               </h1>
 
               {provider.headline && (
-                <p className="mt-1 text-sm text-[#5B6B82]">{provider.headline}</p>
+                <p className="mt-1 text-sm text-[#6E6E73]">{provider.headline}</p>
               )}
 
-              <div className="mt-2.5 flex flex-wrap items-center gap-4 text-xs text-[#5B6B82]">
+              <div className="mt-2.5 flex flex-wrap items-center gap-4 text-xs text-[#6E6E73]">
                 {provider.reviewCount > 0 ? (
-                  <span className="inline-flex items-center gap-1 font-mono tabular-nums font-semibold text-[#172337]">
+                  <span className="inline-flex items-center gap-1 font-mono tabular-nums font-semibold text-[#1D1D1F]">
                     <Star className="w-3.5 h-3.5 text-[#E5A23B] fill-[#E5A23B]" />
                     {provider.ratingAverage.toFixed(1)} ({provider.reviewCount} reviews)
                   </span>
@@ -436,10 +438,10 @@ export function ProviderProfilePage() {
             <button
               type="button"
               onClick={handleToggleSave}
-              className={`px-4 py-2.5 rounded-lg border text-xs font-semibold inline-flex items-center gap-1.5 transition-colors cursor-pointer ${
+              className={`px-4 py-2.5 rounded-full border text-xs font-semibold inline-flex items-center gap-1.5 transition-all cursor-pointer ${
                 saved
-                  ? 'bg-[#162D50] border-[#162D50] text-white'
-                  : 'bg-white border-[#E5EAF0] text-[#172337] hover:bg-[#F7F9FC]'
+                  ? 'bg-[#1D1D1F] border-[#1D1D1F] text-white'
+                  : 'bg-[#F5F5F7] border-black/[0.08] text-[#1D1D1F] hover:bg-white'
               }`}
             >
               <Bookmark className="w-3.5 h-3.5" />
@@ -449,7 +451,7 @@ export function ProviderProfilePage() {
             <button
               type="button"
               onClick={handleStartChat}
-              className="px-4 py-2.5 rounded-lg bg-[#0F766E] hover:bg-[#0D625B] text-white text-xs font-semibold inline-flex items-center gap-1.5 transition-colors cursor-pointer"
+              className="px-5 py-2.5 rounded-full bg-[#0066CC] hover:bg-[#0052A3] text-white text-xs font-semibold inline-flex items-center gap-1.5 transition-colors cursor-pointer shadow-sm"
             >
               <MessageSquare className="w-3.5 h-3.5" aria-hidden="true" />
               Message
@@ -459,7 +461,7 @@ export function ProviderProfilePage() {
               type="button"
               onClick={() => setReportOpen((v) => !v)}
               aria-label="Report provider listing"
-              className="px-3 py-2.5 rounded-lg border border-[#E5EAF0] hover:bg-[#F7F9FC] text-[#5B6B82] text-xs inline-flex items-center gap-1 cursor-pointer"
+              className="px-3.5 py-2.5 rounded-full border border-black/[0.08] bg-[#F5F5F7] hover:bg-white text-[#6E6E73] text-xs inline-flex items-center gap-1 cursor-pointer transition-colors"
             >
               <Flag className="w-3.5 h-3.5" />
               Report
@@ -471,16 +473,16 @@ export function ProviderProfilePage() {
       {reportOpen && (
         <form
           onSubmit={handleSubmitReport}
-          className="mt-6 rounded-xl bg-white border border-[#D9534F]/40 p-6 space-y-4"
+          className="mt-6 rounded-3xl bg-white border border-[#D9534F]/40 p-6 space-y-4 shadow-sm"
         >
-          <h2 className="font-display text-base font-bold text-[#172337]">
+          <h2 className="font-display text-base font-bold text-[#1D1D1F]">
             Report Listing or Conduct
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <select
               value={reportReason}
               onChange={(e) => setReportReason(e.target.value)}
-              className="px-3 py-2 rounded-lg border border-[#E5EAF0] text-sm"
+              className="px-3.5 py-2.5 rounded-2xl border border-black/[0.08] bg-[#F5F5F7] text-sm"
             >
               <option>Misleading information</option>
               <option>Suspicious or fraudulent activity</option>
@@ -492,20 +494,20 @@ export function ProviderProfilePage() {
               value={reportDesc}
               onChange={(e) => setReportDesc(e.target.value)}
               placeholder="Provide details for our moderation team"
-              className="px-3 py-2 rounded-lg border border-[#E5EAF0] text-sm"
+              className="px-3.5 py-2.5 rounded-2xl border border-black/[0.08] bg-[#F5F5F7] text-sm"
             />
           </div>
           <div className="flex gap-2">
             <button
               type="submit"
-              className="px-4 py-2 rounded-lg bg-[#D9534F] text-white text-xs font-semibold cursor-pointer"
+              className="px-4 py-2 rounded-full bg-[#D9534F] text-white text-xs font-semibold cursor-pointer"
             >
               Submit Report
             </button>
             <button
               type="button"
               onClick={() => setReportOpen(false)}
-              className="px-4 py-2 rounded-lg border border-[#E5EAF0] text-xs font-semibold cursor-pointer"
+              className="px-4 py-2 rounded-full border border-black/[0.08] text-xs font-semibold cursor-pointer"
             >
               Cancel
             </button>
@@ -517,16 +519,16 @@ export function ProviderProfilePage() {
       <div className="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         <div className="lg:col-span-7 space-y-8">
           {/* About */}
-          <section className="rounded-xl bg-white border border-[#E5EAF0] p-6 sm:p-7">
-            <h2 className="font-display text-xl font-bold text-[#162D50]">About</h2>
-            <p className="mt-3 text-sm text-[#172337] leading-relaxed whitespace-pre-line">
+          <section className="apple-card p-6 sm:p-8">
+            <h2 className="font-display text-xl font-bold text-[#1D1D1F]">About</h2>
+            <p className="mt-3 text-sm text-[#1D1D1F] leading-relaxed whitespace-pre-line">
               {provider.description}
             </p>
 
-            <div className="mt-6 pt-5 border-t border-[#E5EAF0] grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
+            <div className="mt-6 pt-5 border-t border-black/[0.06] grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
               <div>
-                <p className="text-xs font-semibold text-[#5B6B82]">Service Delivery</p>
-                <p className="mt-1 text-[#172337]">
+                <p className="text-xs font-semibold text-[#6E6E73]">Service Delivery</p>
+                <p className="mt-1 text-[#1D1D1F]">
                   {provider.serviceDeliveryTypes
                     .map((d) =>
                       d === 'mobile'
@@ -539,8 +541,8 @@ export function ProviderProfilePage() {
                 </p>
               </div>
               <div>
-                <p className="text-xs font-semibold text-[#5B6B82]">Languages Spoken</p>
-                <p className="mt-1 text-[#172337]">
+                <p className="text-xs font-semibold text-[#6E6E73]">Languages Spoken</p>
+                <p className="mt-1 text-[#1D1D1F]">
                   {(provider.languages && provider.languages.length > 0
                     ? provider.languages
                     : ['English']
@@ -548,8 +550,8 @@ export function ProviderProfilePage() {
                 </p>
               </div>
               <div>
-                <p className="text-xs font-semibold text-[#5B6B82]">Areas Served</p>
-                <p className="mt-1 text-[#172337]">
+                <p className="text-xs font-semibold text-[#6E6E73]">Areas Served</p>
+                <p className="mt-1 text-[#1D1D1F]">
                   {(provider.serviceAreas && provider.serviceAreas.length > 0
                     ? provider.serviceAreas
                     : [provider.city, provider.province]
@@ -557,8 +559,8 @@ export function ProviderProfilePage() {
                 </p>
               </div>
               <div>
-                <p className="text-xs font-semibold text-[#5B6B82]">Operating Hours</p>
-                <p className="mt-1 text-[#172337]">
+                <p className="text-xs font-semibold text-[#6E6E73]">Operating Hours</p>
+                <p className="mt-1 text-[#1D1D1F]">
                   {provider.operatingHours || 'By appointment'}
                   {provider.weekendAvailable ? ' · Weekends available' : ''}
                   {provider.emergencyAvailable ? ' · Emergency call-outs' : ''}
@@ -567,13 +569,13 @@ export function ProviderProfilePage() {
             </div>
 
             {(safeWebsite || whatsappClean) && (
-              <div className="mt-5 pt-4 border-t border-[#E5EAF0] flex flex-wrap gap-4 text-xs">
+              <div className="mt-5 pt-4 border-t border-black/[0.06] flex flex-wrap gap-3 text-xs">
                 {safeWebsite && (
                   <a
                     href={safeWebsite}
                     target="_blank"
                     rel="noreferrer"
-                    className="font-semibold text-[#162D50] hover:underline"
+                    className="px-3.5 py-1.5 rounded-full bg-[#F5F5F7] hover:bg-[#1D1D1F] hover:text-white font-semibold text-[#1D1D1F] transition-colors"
                   >
                     Visit Provider Website &rarr;
                   </a>
@@ -583,7 +585,7 @@ export function ProviderProfilePage() {
                     href={`https://wa.me/${whatsappClean}`}
                     target="_blank"
                     rel="noreferrer"
-                    className="font-semibold text-[#21865A] hover:underline"
+                    className="px-3.5 py-1.5 rounded-full bg-[#EAF6F0] hover:bg-[#21865A] hover:text-white font-semibold text-[#21865A] transition-colors"
                   >
                     WhatsApp Business Contact &rarr;
                   </a>
@@ -593,16 +595,16 @@ export function ProviderProfilePage() {
           </section>
 
           {/* Services Offered */}
-          <section className="rounded-xl bg-white border border-[#E5EAF0] p-6 sm:p-7">
-            <h2 className="font-display text-xl font-bold text-[#162D50]">
+          <section className="apple-card p-6 sm:p-8">
+            <h2 className="font-display text-xl font-bold text-[#1D1D1F]">
               Services Offered
             </h2>
             {services.length === 0 ? (
-              <p className="mt-3 text-sm text-[#5B6B82]">
+              <p className="mt-3 text-sm text-[#6E6E73]">
                 No individual service packages listed yet. Send an enquiry or quotation request on the right.
               </p>
             ) : (
-              <div className="mt-4 divide-y divide-[#E5EAF0]">
+              <div className="mt-4 divide-y divide-black/[0.06]">
                 {services.map((svc) => (
                   <div
                     key={svc.serviceId}
@@ -613,19 +615,19 @@ export function ProviderProfilePage() {
                         {svc.categoryName}
                         {svc.subcategory ? ` · ${svc.subcategory}` : ''}
                       </p>
-                      <h3 className="mt-0.5 font-display text-base font-bold text-[#172337]">
+                      <h3 className="mt-0.5 font-display text-base font-bold text-[#1D1D1F]">
                         {svc.title}
                       </h3>
-                      <p className="mt-1 text-sm text-[#5B6B82]">{svc.description}</p>
+                      <p className="mt-1 text-sm text-[#6E6E73]">{svc.description}</p>
                       {svc.duration && (
-                        <p className="mt-1.5 text-xs text-[#5B6B82]">
+                        <p className="mt-1.5 text-xs text-[#6E6E73]">
                           Typical duration: {svc.duration}
                         </p>
                       )}
                     </div>
 
                     <div className="text-right shrink-0">
-                      <p className="font-mono tabular-nums text-sm font-bold text-[#162D50]">
+                      <p className="font-mono tabular-nums text-sm font-bold text-[#1D1D1F]">
                         {formatServicePrice(svc)}
                       </p>
                       <button
@@ -634,7 +636,7 @@ export function ProviderProfilePage() {
                           setSelectedServiceId(svc.serviceId);
                           setActionTab('quote');
                         }}
-                        className="mt-2 text-xs font-semibold text-[#0F766E] hover:underline cursor-pointer"
+                        className="mt-2 px-3.5 py-1 rounded-full bg-[#F5F5F7] hover:bg-[#0066CC] hover:text-white text-xs font-semibold text-[#0066CC] cursor-pointer transition-colors"
                       >
                         Request quote
                       </button>
@@ -647,50 +649,54 @@ export function ProviderProfilePage() {
 
           {/* Portfolio Gallery */}
           {provider.portfolioURLs && provider.portfolioURLs.length > 0 && (
-            <section className="rounded-xl bg-white border border-[#E5EAF0] p-6 sm:p-7">
-              <h2 className="font-display text-xl font-bold text-[#162D50]">Portfolio</h2>
+            <section className="apple-card p-6 sm:p-8">
+              <h2 className="font-display text-xl font-bold text-[#1D1D1F]">Portfolio</h2>
               <div className="mt-4 grid grid-cols-2 sm:grid-cols-3 gap-3">
                 {provider.portfolioURLs
                   .map((url) => sanitizeExternalUrl(url))
                   .filter((u): u is string => Boolean(u))
                   .map((safeUrl, idx) => (
-                    <img
+                    <div
                       key={`${safeUrl}-${idx}`}
-                      src={safeUrl}
-                      alt={`${provider.displayName} portfolio sample ${idx + 1}`}
-                      referrerPolicy="no-referrer"
-                      loading="lazy"
-                      className="w-full aspect-square object-cover rounded-lg border border-[#E5EAF0]"
-                    />
+                      className="overflow-hidden rounded-2xl border border-black/[0.07] group"
+                    >
+                      <img
+                        src={safeUrl}
+                        alt={`${provider.displayName} portfolio sample ${idx + 1}`}
+                        referrerPolicy="no-referrer"
+                        loading="lazy"
+                        className="w-full aspect-square object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+                      />
+                    </div>
                   ))}
               </div>
             </section>
           )}
 
           {/* Reviews */}
-          <section className="rounded-xl bg-white border border-[#E5EAF0] p-6 sm:p-7">
-            <h2 className="font-display text-xl font-bold text-[#162D50]">
+          <section className="apple-card p-6 sm:p-8">
+            <h2 className="font-display text-xl font-bold text-[#1D1D1F]">
               Customer Reviews
             </h2>
             {reviews.length === 0 ? (
-              <p className="mt-3 text-sm text-[#5B6B82]">
+              <p className="mt-3 text-sm text-[#6E6E73]">
                 No completed booking reviews yet. Reviews can only be submitted after a completed platform booking.
               </p>
             ) : (
-              <div className="mt-4 divide-y divide-[#E5EAF0]">
+              <div className="mt-4 divide-y divide-black/[0.06]">
                 {reviews.map((rev) => (
                   <div key={rev.reviewId} className="py-4 first:pt-1 last:pb-1">
-                    <div className="flex items-center justify-between text-xs text-[#5B6B82]">
-                      <span className="font-semibold text-[#172337]">{rev.customerName}</span>
+                    <div className="flex items-center justify-between text-xs text-[#6E6E73]">
+                      <span className="font-semibold text-[#1D1D1F]">{rev.customerName}</span>
                       <span>{formatTimestamp(rev.createdAt)}</span>
                     </div>
                     <p className="mt-1 font-mono tabular-nums text-xs font-bold text-[#E5A23B]">
                       {rev.rating} / 5 Stars
                     </p>
-                    <p className="mt-2 text-sm text-[#172337]">{rev.comment}</p>
+                    <p className="mt-2 text-sm text-[#1D1D1F]">{rev.comment}</p>
                     {rev.providerResponse && (
-                      <div className="mt-3 rounded-lg bg-[#F7F9FC] border border-[#E5EAF0] p-3 text-xs text-[#5B6B82]">
-                        <span className="font-semibold text-[#162D50]">Provider response: </span>
+                      <div className="mt-3 rounded-2xl bg-[#F5F5F7] border border-black/[0.06] p-3.5 text-xs text-[#6E6E73]">
+                        <span className="font-semibold text-[#1D1D1F]">Provider response: </span>
                         {rev.providerResponse}
                       </div>
                     )}
@@ -702,11 +708,11 @@ export function ProviderProfilePage() {
         </div>
 
         {/* Contact, Quote & Booking Panel */}
-        <aside className="lg:col-span-5 rounded-xl bg-white border border-[#E5EAF0] p-6 lg:sticky lg:top-24">
+        <aside className="lg:col-span-5 apple-card p-6 sm:p-7 lg:sticky lg:top-24">
           <div
             role="tablist"
             aria-label="Provider contact options"
-            className="grid grid-cols-3 gap-1 p-1 rounded-lg bg-[#F7F9FC] border border-[#E5EAF0]"
+            className="grid grid-cols-3 gap-1 p-1 rounded-full bg-[#F5F5F7] border border-black/[0.06]"
           >
             {(
               [
@@ -724,10 +730,10 @@ export function ProviderProfilePage() {
                   setActionTab(tab.id);
                   setFeedback(null);
                 }}
-                className={`py-2 px-2 rounded-md text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap ${
+                className={`py-2 px-2 rounded-full text-xs font-semibold transition-all cursor-pointer whitespace-nowrap ${
                   actionTab === tab.id
-                    ? 'bg-[#162D50] text-white'
-                    : 'text-[#5B6B82] hover:text-[#172337]'
+                    ? 'bg-[#1D1D1F] text-white shadow-sm'
+                    : 'text-[#6E6E73] hover:text-[#1D1D1F]'
                 }`}
               >
                 {tab.label}
@@ -738,14 +744,14 @@ export function ProviderProfilePage() {
           <form onSubmit={handleSubmitPanel} className="mt-5 space-y-4">
             {services.length > 0 && (
               <div>
-                <label htmlFor="prov-service-select" className="block text-xs font-semibold text-[#172337] mb-1">
+                <label htmlFor="prov-service-select" className="block text-xs font-semibold text-[#1D1D1F] mb-1">
                   Service
                 </label>
                 <select
                   id="prov-service-select"
                   value={selectedServiceId || services[0]?.serviceId || ''}
                   onChange={(e) => setSelectedServiceId(e.target.value)}
-                  className="w-full px-3 py-2.5 rounded-lg border border-[#E5EAF0] bg-white text-sm"
+                  className="w-full px-3.5 py-2.5 rounded-2xl border border-black/[0.08] bg-[#F5F5F7] text-sm focus:bg-white focus:outline-none focus:border-[#0066CC]"
                 >
                   {services.map((s) => (
                     <option key={s.serviceId} value={s.serviceId}>
@@ -758,7 +764,7 @@ export function ProviderProfilePage() {
 
             {actionTab !== 'booking' && (
               <div>
-                <label htmlFor="prov-subject-input" className="block text-xs font-semibold text-[#172337] mb-1">
+                <label htmlFor="prov-subject-input" className="block text-xs font-semibold text-[#1D1D1F] mb-1">
                   {actionTab === 'enquiry' ? 'Subject' : 'Requested Service / Scope'}
                 </label>
                 <input
@@ -771,7 +777,7 @@ export function ProviderProfilePage() {
                       ? 'e.g. Emergency geyser inspection'
                       : 'e.g. Full brand identity & print kit'
                   }
-                  className="w-full px-3 py-2.5 rounded-lg border border-[#E5EAF0] text-sm"
+                  className="w-full px-3.5 py-2.5 rounded-2xl border border-black/[0.08] bg-[#F5F5F7] text-sm focus:bg-white focus:outline-none focus:border-[#0066CC]"
                 />
               </div>
             )}
@@ -779,11 +785,11 @@ export function ProviderProfilePage() {
             {actionTab === 'booking' && (
               <div className="space-y-3">
                 <div>
-                  <label htmlFor="prov-booking-date" className="block text-xs font-semibold text-[#172337] mb-1">
+                  <label htmlFor="prov-booking-date" className="block text-xs font-semibold text-[#1D1D1F] mb-1">
                     Appointment Date (Africa/Johannesburg)
                   </label>
                   <div className="relative">
-                    <Calendar className="w-4 h-4 text-[#5B6B82] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+                    <Calendar className="w-4 h-4 text-[#6E6E73] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                     <input
                       id="prov-booking-date"
                       type="date"
@@ -791,13 +797,13 @@ export function ProviderProfilePage() {
                       min={new Date().toISOString().slice(0, 10)}
                       value={preferredDate}
                       onChange={(e) => setPreferredDate(e.target.value)}
-                      className="w-full pl-9 pr-3 py-2.5 rounded-lg border border-[#E5EAF0] text-sm font-mono tabular-nums"
+                      className="w-full pl-10 pr-3.5 py-2.5 rounded-2xl border border-black/[0.08] bg-[#F5F5F7] text-sm font-mono tabular-nums focus:bg-white focus:outline-none focus:border-[#0066CC]"
                     />
                   </div>
                 </div>
 
                 <div>
-                  <p className="block text-xs font-semibold text-[#172337] mb-1.5">
+                  <p className="block text-xs font-semibold text-[#1D1D1F] mb-1.5">
                     Select Time Slot
                   </p>
                   <div className="grid grid-cols-3 gap-2">
@@ -814,12 +820,12 @@ export function ProviderProfilePage() {
                           disabled={taken}
                           aria-pressed={active}
                           onClick={() => setTimeSlot(slot)}
-                          className={`py-2 rounded-lg border text-xs font-mono tabular-nums font-semibold transition-colors ${
+                          className={`py-2 rounded-full border text-xs font-mono tabular-nums font-semibold transition-all ${
                             taken
-                              ? 'bg-[#F7F9FC] border-[#E5EAF0] text-slate-400 line-through cursor-not-allowed'
+                              ? 'bg-[#F5F5F7] border-black/[0.05] text-slate-400 line-through cursor-not-allowed'
                               : active
-                                ? 'bg-[#0F766E] border-[#0F766E] text-white cursor-pointer'
-                                : 'bg-white border-[#E5EAF0] text-[#172337] hover:border-[#162D50] cursor-pointer'
+                                ? 'bg-[#0066CC] border-[#0066CC] text-white cursor-pointer shadow-sm'
+                                : 'bg-[#F5F5F7] border-black/[0.08] text-[#1D1D1F] hover:bg-white cursor-pointer'
                           }`}
                         >
                           {slot}
@@ -833,7 +839,7 @@ export function ProviderProfilePage() {
 
             {actionTab !== 'quote' && (
               <div>
-                <label htmlFor="prov-location-input" className="block text-xs font-semibold text-[#172337] mb-1">
+                <label htmlFor="prov-location-input" className="block text-xs font-semibold text-[#1D1D1F] mb-1">
                   Service Location (optional)
                 </label>
                 <input
@@ -841,7 +847,7 @@ export function ProviderProfilePage() {
                   value={locationInput}
                   onChange={(e) => setLocationInput(e.target.value)}
                   placeholder="Suburb or city"
-                  className="w-full px-3 py-2.5 rounded-lg border border-[#E5EAF0] text-sm"
+                  className="w-full px-3.5 py-2.5 rounded-2xl border border-black/[0.08] bg-[#F5F5F7] text-sm focus:bg-white focus:outline-none focus:border-[#0066CC]"
                 />
               </div>
             )}
@@ -849,7 +855,7 @@ export function ProviderProfilePage() {
             {actionTab === 'enquiry' && (
               <>
                 <div>
-                  <label htmlFor="prov-contact-pref" className="block text-xs font-semibold text-[#172337] mb-1">
+                  <label htmlFor="prov-contact-pref" className="block text-xs font-semibold text-[#1D1D1F] mb-1">
                     Preferred Contact Method
                   </label>
                   <select
@@ -860,7 +866,7 @@ export function ProviderProfilePage() {
                         e.target.value as 'in_app' | 'email' | 'phone' | 'whatsapp'
                       )
                     }
-                    className="w-full px-3 py-2.5 rounded-lg border border-[#E5EAF0] bg-white text-sm"
+                    className="w-full px-3.5 py-2.5 rounded-2xl border border-black/[0.08] bg-[#F5F5F7] text-sm focus:bg-white focus:outline-none focus:border-[#0066CC]"
                   >
                     <option value="in_app">In-App Messaging</option>
                     <option value="email">Email</option>
@@ -870,7 +876,7 @@ export function ProviderProfilePage() {
                 </div>
 
                 <div>
-                  <label htmlFor="prov-enquiry-photo" className="block text-xs font-semibold text-[#172337] mb-1">
+                  <label htmlFor="prov-enquiry-photo" className="block text-xs font-semibold text-[#1D1D1F] mb-1">
                     Supporting Photo (optional, max 4 MB)
                   </label>
                   <input
@@ -893,16 +899,16 @@ export function ProviderProfilePage() {
                         setUploadingAttachment(false);
                       }
                     }}
-                    className="text-xs text-[#5B6B82]"
+                    className="text-xs text-[#6E6E73]"
                   />
                   {uploadingAttachment && (
-                    <p className="mt-1 text-xs font-medium text-[#0F766E]">Uploading photo...</p>
+                    <p className="mt-1 text-xs font-medium text-[#0066CC]">Uploading photo...</p>
                   )}
                   {enquiryAttachmentURL && (
                     <img
                       src={enquiryAttachmentURL}
                       alt="Enquiry attachment preview"
-                      className="mt-2 w-16 h-16 rounded-lg object-cover border border-[#E5EAF0]"
+                      className="mt-2 w-16 h-16 rounded-2xl object-cover border border-black/[0.08]"
                     />
                   )}
                 </div>
@@ -910,7 +916,7 @@ export function ProviderProfilePage() {
             )}
 
             <div>
-              <label htmlFor="prov-notes-input" className="block text-xs font-semibold text-[#172337] mb-1">
+              <label htmlFor="prov-notes-input" className="block text-xs font-semibold text-[#1D1D1F] mb-1">
                 {actionTab === 'booking' ? 'Notes for Provider' : 'Describe What You Need'}
               </label>
               <textarea
@@ -920,7 +926,7 @@ export function ProviderProfilePage() {
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
                 placeholder="Share scope, dimensions, urgency, or access details..."
-                className="w-full px-3 py-2.5 rounded-lg border border-[#E5EAF0] text-sm resize-y"
+                className="w-full px-3.5 py-2.5 rounded-2xl border border-black/[0.08] bg-[#F5F5F7] text-sm resize-y focus:bg-white focus:outline-none focus:border-[#0066CC]"
               />
             </div>
 
@@ -928,7 +934,7 @@ export function ProviderProfilePage() {
               <div
                 role={feedback.type === 'err' ? 'alert' : 'status'}
                 aria-live="polite"
-                className={`rounded-lg px-3.5 py-2.5 text-xs font-medium ${
+                className={`rounded-2xl px-4 py-3 text-xs font-medium ${
                   feedback.type === 'ok'
                     ? 'bg-[#EAF6F0] text-[#21865A] border border-[#21865A]/20'
                     : 'bg-[#FDF0EF] text-[#D9534F] border border-[#D9534F]/20'
@@ -941,7 +947,7 @@ export function ProviderProfilePage() {
             <button
               type="submit"
               disabled={submitting}
-              className="w-full py-3 px-5 rounded-lg bg-[#162D50] hover:bg-[#243F61] disabled:opacity-60 text-white text-sm font-semibold transition-colors cursor-pointer"
+              className="w-full py-3 px-6 rounded-full bg-[#0066CC] hover:bg-[#0052A3] disabled:opacity-60 text-white text-sm font-semibold transition-all cursor-pointer shadow-sm"
             >
               {!user
                 ? 'Sign In to Continue'

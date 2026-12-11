@@ -463,26 +463,26 @@ export function ExplorePage() {
   return (
     <div className="max-w-[1200px] mx-auto px-4 sm:px-6 py-8 sm:py-10">
       {/* Search & Discovery Header */}
-      <div className="rounded-xl bg-white border border-[#E5EAF0] p-5 sm:p-6">
+      <div className="apple-card p-5 sm:p-7 tag-animate-fade-up">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div>
-            <h1 className="font-display text-2xl sm:text-3xl font-bold text-[#162D50]">
+            <h1 className="font-display text-2xl sm:text-3xl font-extrabold text-[#1D1D1F] tracking-[-0.025em]">
               {filters.category
                 ? filters.subcategory
                   ? `${filters.subcategory} · ${filters.category}`
                   : `${filters.category} Services`
                 : 'Explore Services on TAG'}
             </h1>
-            <p className="mt-1 text-sm text-[#5B6B82]">
+            <p className="mt-1 text-sm text-[#6E6E73]">
               Search by trade, service package, provider name, suburb, city, or postal code.
             </p>
           </div>
 
-          {/* Segmented View Switcher: Providers vs Services */}
+          {/* Segmented Pill Switcher: Providers vs Services */}
           <div
             role="tablist"
             aria-label="Search view mode"
-            className="inline-flex items-center gap-1 p-1 rounded-lg bg-[#F7F9FC] border border-[#E5EAF0]"
+            className="inline-flex items-center gap-1 p-1 rounded-full bg-[#F5F5F7] border border-black/[0.06]"
           >
             <button
               type="button"
@@ -492,10 +492,10 @@ export function ExplorePage() {
                 setCurrentPage(1);
                 setMode('providers');
               }}
-              className={`px-3.5 py-1.5 rounded-md text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+              className={`px-4 py-1.5 rounded-full text-xs font-semibold transition-all whitespace-nowrap shrink-0 cursor-pointer ${
                 mode === 'providers'
-                  ? 'bg-[#162D50] text-white'
-                  : 'text-[#5B6B82] hover:text-[#172337]'
+                  ? 'bg-[#1D1D1F] text-white shadow-sm'
+                  : 'text-[#6E6E73] hover:text-[#1D1D1F]'
               }`}
             >
               Providers
@@ -508,10 +508,10 @@ export function ExplorePage() {
                 setCurrentPage(1);
                 setMode('services');
               }}
-              className={`px-3.5 py-1.5 rounded-md text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+              className={`px-4 py-1.5 rounded-full text-xs font-semibold transition-all whitespace-nowrap shrink-0 cursor-pointer ${
                 mode === 'services'
-                  ? 'bg-[#162D50] text-white'
-                  : 'text-[#5B6B82] hover:text-[#172337]'
+                  ? 'bg-[#1D1D1F] text-white shadow-sm'
+                  : 'text-[#6E6E73] hover:text-[#1D1D1F]'
               }`}
             >
               Service Packages
@@ -522,20 +522,20 @@ export function ExplorePage() {
         {/* Search & Location Inputs */}
         <div className="mt-5 grid grid-cols-1 md:grid-cols-12 gap-3">
           <div className="md:col-span-5 relative">
-            <Search className="w-4 h-4 text-[#5B6B82] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <Search className="w-4 h-4 text-[#6E6E73] absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input
               type="text"
               value={filters.query}
               onChange={(e) => updateFilter((f) => ({ ...f, query: e.target.value }))}
               placeholder="e.g. Geyser repair, graphic design, tutoring..."
-              className="w-full pl-10 pr-8 py-2.5 rounded-lg border border-[#E5EAF0] text-sm focus:outline-none focus:border-[#17A89B]"
+              className="w-full pl-10 pr-9 py-2.5 rounded-full bg-[#F5F5F7] border border-black/[0.07] text-sm text-[#1D1D1F] focus:bg-white focus:outline-none focus:ring-4 focus:ring-[#0066CC]/12 focus:border-[#0066CC] transition-all"
             />
             {filters.query && (
               <button
                 type="button"
                 aria-label="Clear search query"
                 onClick={() => updateFilter((f) => ({ ...f, query: '' }))}
-                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#5B6B82] hover:text-[#172337] cursor-pointer"
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-[#6E6E73] hover:text-[#1D1D1F] cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -548,14 +548,14 @@ export function ExplorePage() {
               value={filters.location}
               onChange={(e) => updateFilter((f) => ({ ...f, location: e.target.value }))}
               placeholder="Suburb, city, or postal code"
-              className="w-full px-3.5 py-2.5 rounded-lg border border-[#E5EAF0] text-sm focus:outline-none focus:border-[#17A89B]"
+              className="w-full px-4 py-2.5 rounded-full bg-[#F5F5F7] border border-black/[0.07] text-sm text-[#1D1D1F] focus:bg-white focus:outline-none focus:ring-4 focus:ring-[#0066CC]/12 focus:border-[#0066CC] transition-all"
             />
             <button
               type="button"
               onClick={requestUserLocation}
               title="Use my browser location"
               aria-label="Request browser location"
-              className="min-w-[44px] px-3 rounded-lg border border-[#E5EAF0] hover:bg-[#F7F9FC] text-[#162D50] flex items-center justify-center cursor-pointer"
+              className="min-w-[44px] px-3 rounded-full border border-black/[0.08] bg-[#F5F5F7] hover:bg-white text-[#1D1D1F] flex items-center justify-center cursor-pointer transition-colors"
             >
               <LocateFixed className="w-4 h-4" />
             </button>
@@ -571,7 +571,7 @@ export function ExplorePage() {
                   sortBy: e.target.value as SearchFilters['sortBy'],
                 }))
               }
-              className="w-full px-3 py-2.5 rounded-lg border border-[#E5EAF0] bg-white text-sm text-[#172337] focus:outline-none focus:border-[#17A89B]"
+              className="w-full px-4 py-2.5 rounded-full border border-black/[0.08] bg-[#F5F5F7] text-sm text-[#1D1D1F] focus:bg-white focus:outline-none focus:ring-4 focus:ring-[#0066CC]/12 focus:border-[#0066CC] transition-all"
             >
               <option value="relevance">Sort: Relevance</option>
               <option value="highest_rated">Highest Rated</option>
@@ -583,7 +583,7 @@ export function ExplorePage() {
             <button
               type="button"
               onClick={() => setMobileFiltersOpen((v) => !v)}
-              className="lg:hidden min-w-[44px] px-3 rounded-lg border border-[#E5EAF0] bg-[#F7F9FC] text-[#162D50] flex items-center justify-center gap-1.5 text-xs font-semibold cursor-pointer whitespace-nowrap"
+              className="lg:hidden min-w-[44px] px-3.5 rounded-full border border-black/[0.08] bg-[#F5F5F7] text-[#1D1D1F] flex items-center justify-center gap-1.5 text-xs font-semibold cursor-pointer whitespace-nowrap"
               aria-label="Toggle filters"
               aria-expanded={mobileFiltersOpen}
             >
@@ -593,19 +593,19 @@ export function ExplorePage() {
           </div>
         </div>
 
-        {geoStatus && <p className="mt-2 text-xs text-[#162D50]">{geoStatus}</p>}
+        {geoStatus && <p className="mt-2.5 text-xs text-[#0066CC] font-medium">{geoStatus}</p>}
 
-        {/* Dynamic Firestore Categories Navigation Strip */}
+        {/* Dynamic Firestore Categories Pill Bar */}
         {categories.length > 0 && (
-          <div className="mt-5 pt-4 border-t border-[#E5EAF0] space-y-2.5">
-            <div className="flex items-center gap-2 overflow-x-auto pb-1">
+          <div className="mt-5 pt-4 border-t border-black/[0.06] space-y-2.5">
+            <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
               <button
                 type="button"
                 onClick={() => selectCategory('')}
-                className={`px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
+                className={`px-4 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap shrink-0 transition-all cursor-pointer ${
                   !filters.category
-                    ? 'bg-[#162D50] text-white'
-                    : 'bg-[#F7F9FC] text-[#5B6B82] hover:text-[#162D50]'
+                    ? 'bg-[#1D1D1F] text-white shadow-sm'
+                    : 'bg-[#F5F5F7] text-[#6E6E73] hover:text-[#1D1D1F]'
                 }`}
               >
                 All Categories
@@ -617,10 +617,10 @@ export function ExplorePage() {
                     key={cat.categoryId}
                     type="button"
                     onClick={() => selectCategory(cat.name)}
-                    className={`px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
+                    className={`px-4 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap shrink-0 transition-all cursor-pointer ${
                       active
-                        ? 'bg-[#0F766E] text-white'
-                        : 'bg-[#F7F9FC] text-[#5B6B82] hover:text-[#162D50]'
+                        ? 'bg-[#0066CC] text-white shadow-sm'
+                        : 'bg-[#F5F5F7] text-[#6E6E73] hover:text-[#1D1D1F]'
                     }`}
                   >
                     {cat.name}
@@ -630,17 +630,17 @@ export function ExplorePage() {
             </div>
 
             {activeCategoryObj && activeCategoryObj.subcategories.length > 0 && (
-              <div className="flex items-center gap-1.5 overflow-x-auto pb-1">
-                <span className="text-[11px] font-semibold text-[#5B6B82] pr-1 whitespace-nowrap shrink-0">
+              <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1">
+                <span className="text-[11px] font-semibold text-[#6E6E73] pr-1 whitespace-nowrap shrink-0">
                   Subcategories:
                 </span>
                 <button
                   type="button"
                   onClick={() => selectSubcategory('')}
-                  className={`px-2.5 py-1 rounded-md text-xs font-medium whitespace-nowrap shrink-0 cursor-pointer ${
+                  className={`px-3 py-1 rounded-full text-xs font-medium whitespace-nowrap shrink-0 cursor-pointer transition-colors ${
                     !filters.subcategory
-                      ? 'bg-[#162D50]/10 text-[#162D50] font-semibold'
-                      : 'text-[#5B6B82] hover:text-[#162D50]'
+                      ? 'bg-[#0066CC]/12 text-[#0066CC] font-semibold'
+                      : 'text-[#6E6E73] hover:text-[#1D1D1F]'
                   }`}
                 >
                   All
@@ -652,10 +652,10 @@ export function ExplorePage() {
                       key={sub}
                       type="button"
                       onClick={() => selectSubcategory(sub)}
-                      className={`px-2.5 py-1 rounded-md text-xs font-medium whitespace-nowrap shrink-0 cursor-pointer ${
+                      className={`px-3 py-1 rounded-full text-xs font-medium whitespace-nowrap shrink-0 cursor-pointer transition-colors ${
                         active
-                          ? 'bg-[#162D50]/10 text-[#162D50] font-semibold'
-                          : 'text-[#5B6B82] hover:text-[#162D50]'
+                          ? 'bg-[#0066CC]/12 text-[#0066CC] font-semibold'
+                          : 'text-[#6E6E73] hover:text-[#1D1D1F]'
                       }`}
                     >
                       {sub}
@@ -671,16 +671,16 @@ export function ExplorePage() {
       {/* Main Filters + Discovery Results Grid */}
       <div ref={resultsTopRef} className="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         <aside
-          className={`lg:col-span-3 rounded-xl bg-white border border-[#E5EAF0] p-5 space-y-5 ${
+          className={`lg:col-span-3 apple-card p-5 sm:p-6 space-y-5 ${
             mobileFiltersOpen ? 'block' : 'hidden lg:block'
           }`}
         >
           <div className="flex items-center justify-between">
-            <h2 className="font-display text-base font-bold text-[#162D50]">Filters</h2>
+            <h2 className="font-display text-base font-bold text-[#1D1D1F]">Filters</h2>
             <button
               type="button"
               onClick={clearFilters}
-              className="text-xs font-semibold text-[#0F766E] hover:underline flex items-center gap-1 cursor-pointer"
+              className="text-xs font-semibold text-[#0066CC] hover:underline flex items-center gap-1 cursor-pointer"
             >
               <X className="w-3.5 h-3.5" />
               Clear all
@@ -688,13 +688,13 @@ export function ExplorePage() {
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-[#172337] mb-1.5">
+            <label className="block text-xs font-semibold text-[#1D1D1F] mb-1.5">
               Category
             </label>
             <select
               value={filters.category}
               onChange={(e) => selectCategory(e.target.value)}
-              className="w-full px-3 py-2 rounded-lg border border-[#E5EAF0] bg-white text-sm"
+              className="w-full px-3.5 py-2 rounded-2xl border border-black/[0.08] bg-[#F5F5F7] text-sm text-[#1D1D1F] focus:bg-white focus:outline-none focus:border-[#0066CC]"
             >
               <option value="">All Categories</option>
               {categories.map((c) => (
@@ -707,13 +707,13 @@ export function ExplorePage() {
 
           {activeCategoryObj && activeCategoryObj.subcategories.length > 0 && (
             <div>
-              <label className="block text-xs font-semibold text-[#172337] mb-1.5">
+              <label className="block text-xs font-semibold text-[#1D1D1F] mb-1.5">
                 Subcategory
               </label>
               <select
                 value={filters.subcategory}
                 onChange={(e) => selectSubcategory(e.target.value)}
-                className="w-full px-3 py-2 rounded-lg border border-[#E5EAF0] bg-white text-sm"
+                className="w-full px-3.5 py-2 rounded-2xl border border-black/[0.08] bg-[#F5F5F7] text-sm text-[#1D1D1F] focus:bg-white focus:outline-none focus:border-[#0066CC]"
               >
                 <option value="">All Subcategories</option>
                 {activeCategoryObj.subcategories.map((sub) => (
@@ -726,7 +726,7 @@ export function ExplorePage() {
           )}
 
           <div>
-            <label className="block text-xs font-semibold text-[#172337] mb-1.5">
+            <label className="block text-xs font-semibold text-[#1D1D1F] mb-1.5">
               Province
             </label>
             <select
@@ -734,7 +734,7 @@ export function ExplorePage() {
               onChange={(e) =>
                 updateFilter((f) => ({ ...f, province: e.target.value, city: '' }))
               }
-              className="w-full px-3 py-2 rounded-lg border border-[#E5EAF0] bg-white text-sm"
+              className="w-full px-3.5 py-2 rounded-2xl border border-black/[0.08] bg-[#F5F5F7] text-sm text-[#1D1D1F] focus:bg-white focus:outline-none focus:border-[#0066CC]"
             >
               <option value="">All Provinces</option>
               {SA_PROVINCES.map((p) => (
@@ -746,13 +746,13 @@ export function ExplorePage() {
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-[#172337] mb-1.5">
+            <label className="block text-xs font-semibold text-[#1D1D1F] mb-1.5">
               City / Urban Hub
             </label>
             <select
               value={filters.city || ''}
               onChange={(e) => updateFilter((f) => ({ ...f, city: e.target.value }))}
-              className="w-full px-3 py-2 rounded-lg border border-[#E5EAF0] bg-white text-sm"
+              className="w-full px-3.5 py-2 rounded-2xl border border-black/[0.08] bg-[#F5F5F7] text-sm text-[#1D1D1F] focus:bg-white focus:outline-none focus:border-[#0066CC]"
             >
               <option value="">All Cities</option>
               {provinceCities.map((city) => (
@@ -764,7 +764,7 @@ export function ExplorePage() {
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-[#172337] mb-1.5">
+            <label className="block text-xs font-semibold text-[#1D1D1F] mb-1.5">
               Service Delivery Mode
             </label>
             <div className="grid grid-cols-2 gap-1.5">
@@ -780,10 +780,10 @@ export function ExplorePage() {
                   key={opt.id || 'any'}
                   type="button"
                   onClick={() => updateFilter((f) => ({ ...f, deliveryType: opt.id }))}
-                  className={`px-2.5 py-2 rounded-lg border text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap ${
+                  className={`px-3 py-2 rounded-full border text-xs font-semibold transition-all cursor-pointer whitespace-nowrap ${
                     filters.deliveryType === opt.id
-                      ? 'bg-[#162D50] border-[#162D50] text-white'
-                      : 'bg-white border-[#E5EAF0] text-[#5B6B82] hover:border-[#162D50]'
+                      ? 'bg-[#1D1D1F] border-[#1D1D1F] text-white'
+                      : 'bg-[#F5F5F7] border-black/[0.06] text-[#6E6E73] hover:text-[#1D1D1F]'
                   }`}
                 >
                   {opt.label}
@@ -793,7 +793,7 @@ export function ExplorePage() {
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-[#172337] mb-1.5">
+            <label className="block text-xs font-semibold text-[#1D1D1F] mb-1.5">
               Provider Type
             </label>
             <select
@@ -804,7 +804,7 @@ export function ExplorePage() {
                   providerType: e.target.value as '' | ProviderType,
                 }))
               }
-              className="w-full px-3 py-2 rounded-lg border border-[#E5EAF0] bg-white text-sm"
+              className="w-full px-3.5 py-2 rounded-2xl border border-black/[0.08] bg-[#F5F5F7] text-sm text-[#1D1D1F] focus:bg-white focus:outline-none focus:border-[#0066CC]"
             >
               <option value="">All Provider Types</option>
               <option value="independent">Independent Professional</option>
@@ -816,7 +816,7 @@ export function ExplorePage() {
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-[#172337] mb-1.5">
+            <label className="block text-xs font-semibold text-[#1D1D1F] mb-1.5">
               Minimum Rating
             </label>
             <select
@@ -824,7 +824,7 @@ export function ExplorePage() {
               onChange={(e) =>
                 updateFilter((f) => ({ ...f, minRating: Number(e.target.value) }))
               }
-              className="w-full px-3 py-2 rounded-lg border border-[#E5EAF0] bg-white text-sm"
+              className="w-full px-3.5 py-2 rounded-2xl border border-black/[0.08] bg-[#F5F5F7] text-sm text-[#1D1D1F] focus:bg-white focus:outline-none focus:border-[#0066CC]"
             >
               <option value="0">Any Rating</option>
               <option value="3.5">3.5+ Stars</option>
@@ -834,7 +834,7 @@ export function ExplorePage() {
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-[#172337] mb-1.5">
+            <label className="block text-xs font-semibold text-[#1D1D1F] mb-1.5">
               Max Starting Price (ZAR)
             </label>
             <input
@@ -848,43 +848,43 @@ export function ExplorePage() {
                 }))
               }
               placeholder="Any budget"
-              className="w-full px-3 py-2 rounded-lg border border-[#E5EAF0] text-sm font-mono tabular-nums"
+              className="w-full px-3.5 py-2 rounded-2xl border border-black/[0.08] bg-[#F5F5F7] text-sm font-mono tabular-nums focus:bg-white focus:outline-none focus:border-[#0066CC]"
             />
           </div>
 
-          <div className="space-y-2.5 pt-1 border-t border-[#E5EAF0]">
-            <label className="flex items-center gap-2.5 text-sm text-[#172337] cursor-pointer">
+          <div className="space-y-2.5 pt-2 border-t border-black/[0.06]">
+            <label className="flex items-center gap-2.5 text-sm text-[#1D1D1F] cursor-pointer">
               <input
                 type="checkbox"
                 checked={filters.verifiedOnly}
                 onChange={(e) =>
                   updateFilter((f) => ({ ...f, verifiedOnly: e.target.checked }))
                 }
-                className="rounded border-[#E5EAF0] text-[#17A89B]"
+                className="rounded border-black/20 text-[#0066CC]"
               />
               <span>Verified providers only</span>
             </label>
 
-            <label className="flex items-center gap-2.5 text-sm text-[#172337] cursor-pointer">
+            <label className="flex items-center gap-2.5 text-sm text-[#1D1D1F] cursor-pointer">
               <input
                 type="checkbox"
                 checked={Boolean(filters.weekendOnly)}
                 onChange={(e) =>
                   updateFilter((f) => ({ ...f, weekendOnly: e.target.checked }))
                 }
-                className="rounded border-[#E5EAF0] text-[#17A89B]"
+                className="rounded border-black/20 text-[#0066CC]"
               />
               <span>Weekend availability</span>
             </label>
 
-            <label className="flex items-center gap-2.5 text-sm text-[#172337] cursor-pointer">
+            <label className="flex items-center gap-2.5 text-sm text-[#1D1D1F] cursor-pointer">
               <input
                 type="checkbox"
                 checked={Boolean(filters.emergencyOnly)}
                 onChange={(e) =>
                   updateFilter((f) => ({ ...f, emergencyOnly: e.target.checked }))
                 }
-                className="rounded border-[#E5EAF0] text-[#17A89B]"
+                className="rounded border-black/20 text-[#0066CC]"
               />
               <span>Emergency call-outs</span>
             </label>
@@ -894,8 +894,8 @@ export function ExplorePage() {
         <div className="lg:col-span-9">
           {/* Active Filter Summary & Result Controls */}
           <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
-            <div className="text-sm text-[#5B6B82]">
-              <span className="font-mono tabular-nums font-semibold text-[#162D50]">
+            <div className="text-sm text-[#6E6E73]">
+              <span className="font-mono tabular-nums font-semibold text-[#1D1D1F]">
                 {totalEstimated !== null ? totalEstimated : displayedCount}
               </span>{' '}
               {mode === 'providers'
@@ -912,7 +912,7 @@ export function ExplorePage() {
               )}
             </div>
 
-            <div className="flex items-center gap-2 text-xs text-[#5B6B82]">
+            <div className="flex items-center gap-2 text-xs text-[#6E6E73]">
               <span>Per page:</span>
               <select
                 aria-label="Results per page"
@@ -921,7 +921,7 @@ export function ExplorePage() {
                   setCurrentPage(1);
                   setPageSize(Number(e.target.value));
                 }}
-                className="px-2.5 py-1.5 rounded-lg border border-[#E5EAF0] bg-white font-mono tabular-nums text-[#172337]"
+                className="px-3 py-1.5 rounded-full border border-black/[0.08] bg-white font-mono tabular-nums text-[#1D1D1F]"
               >
                 {PAGE_SIZE_OPTIONS.map((sz) => (
                   <option key={sz} value={sz}>
@@ -939,16 +939,16 @@ export function ExplorePage() {
                   key={chip.key}
                   type="button"
                   onClick={chip.onClear}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-[#E5EAF0] hover:border-[#162D50] text-xs font-medium text-[#172337] cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white border border-black/[0.08] hover:border-[#0066CC] text-xs font-medium text-[#1D1D1F] cursor-pointer transition-colors"
                 >
                   <span>{chip.label}</span>
-                  <X className="w-3 h-3 text-[#5B6B82]" />
+                  <X className="w-3 h-3 text-[#6E6E73]" />
                 </button>
               ))}
               <button
                 type="button"
                 onClick={clearFilters}
-                className="text-xs font-semibold text-[#0F766E] hover:underline px-2 py-1 cursor-pointer"
+                className="text-xs font-semibold text-[#0066CC] hover:underline px-2.5 py-1 cursor-pointer"
               >
                 Reset all
               </button>
@@ -956,12 +956,12 @@ export function ExplorePage() {
           )}
 
           {(queryError || contextError) && (
-            <div className="mb-5 rounded-xl bg-[#FDF0EF] border border-[#D9534F]/25 px-4 py-3 text-sm text-[#D9534F] flex flex-wrap items-center justify-between gap-3">
+            <div className="mb-5 rounded-2xl bg-[#FDF0EF] border border-[#D9534F]/25 px-4 py-3 text-sm text-[#D9534F] flex flex-wrap items-center justify-between gap-3">
               <span>Firestore Query Error: {queryError || contextError}</span>
               <button
                 type="button"
                 onClick={() => void runFirestoreSearch(currentPage)}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-[#D9534F]/30 text-xs font-semibold text-[#D9534F] cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white border border-[#D9534F]/30 text-xs font-semibold text-[#D9534F] cursor-pointer"
               >
                 <RefreshCw className="w-3.5 h-3.5" />
                 Retry
@@ -974,24 +974,24 @@ export function ExplorePage() {
               {[1, 2, 3, 4, 5, 6].map((i) => (
                 <div
                   key={i}
-                  className="h-80 rounded-xl bg-white border border-[#E5EAF0] animate-pulse"
+                  className="h-80 rounded-3xl bg-white border border-black/[0.06] animate-pulse"
                 />
               ))}
             </div>
           ) : displayedCount === 0 ? (
-            <div className="rounded-xl bg-white border border-[#E5EAF0] p-12 text-center">
-              <h3 className="font-display text-lg font-bold text-[#162D50]">
+            <div className="apple-card p-12 text-center">
+              <h3 className="font-display text-lg font-bold text-[#1D1D1F]">
                 {mode === 'providers'
                   ? 'No matching service providers in Cloud Firestore'
                   : 'No matching service packages in Cloud Firestore'}
               </h3>
-              <p className="mt-2 text-sm text-[#5B6B82] max-w-md mx-auto">
+              <p className="mt-2 text-sm text-[#6E6E73] max-w-md mx-auto">
                 Try broadening your city or province, adjusting budget or rating constraints, or clearing your search keywords.
               </p>
               <button
                 type="button"
                 onClick={clearFilters}
-                className="mt-5 px-5 py-2.5 rounded-lg bg-[#162D50] text-white text-sm font-semibold cursor-pointer"
+                className="mt-5 px-6 py-2.5 rounded-full bg-[#1D1D1F] hover:bg-[#0066CC] text-white text-sm font-semibold cursor-pointer transition-colors"
               >
                 Reset All Filters
               </button>
@@ -1025,9 +1025,9 @@ export function ExplorePage() {
               {(currentPage > 1 || hasMore) && (
                 <nav
                   aria-label="Search results pagination"
-                  className="mt-8 pt-6 border-t border-[#E5EAF0] flex flex-wrap items-center justify-between gap-4"
+                  className="mt-8 pt-6 border-t border-black/[0.06] flex flex-wrap items-center justify-between gap-4"
                 >
-                  <p className="text-xs text-[#5B6B82] font-mono tabular-nums">
+                  <p className="text-xs text-[#6E6E73] font-mono tabular-nums">
                     Showing page {currentPage}
                     {totalPages ? ` of ${totalPages}` : ''} ({displayedCount} items)
                   </p>
@@ -1037,7 +1037,7 @@ export function ExplorePage() {
                       type="button"
                       disabled={currentPage <= 1}
                       onClick={() => void goToPage(currentPage - 1)}
-                      className="inline-flex items-center gap-1 px-3.5 py-2 rounded-lg border border-[#E5EAF0] bg-white hover:bg-[#F7F9FC] disabled:opacity-50 text-xs font-semibold text-[#162D50] cursor-pointer"
+                      className="inline-flex items-center gap-1 px-4 py-2 rounded-full border border-black/[0.08] bg-white hover:bg-[#F5F5F7] disabled:opacity-50 text-xs font-semibold text-[#1D1D1F] cursor-pointer transition-colors"
                     >
                       <ChevronLeft className="w-4 h-4" />
                       Previous
@@ -1050,10 +1050,10 @@ export function ExplorePage() {
                             key={pg}
                             type="button"
                             onClick={() => void goToPage(pg)}
-                            className={`min-w-[36px] h-9 px-2 rounded-lg text-xs font-mono tabular-nums font-semibold cursor-pointer ${
+                            className={`min-w-[36px] h-9 px-2.5 rounded-full text-xs font-mono tabular-nums font-semibold cursor-pointer transition-all ${
                               pg === currentPage
-                                ? 'bg-[#162D50] text-white'
-                                : 'border border-[#E5EAF0] bg-white text-[#5B6B82] hover:text-[#162D50]'
+                                ? 'bg-[#1D1D1F] text-white'
+                                : 'border border-black/[0.08] bg-white text-[#6E6E73] hover:text-[#1D1D1F]'
                             }`}
                           >
                             {pg}
@@ -1066,7 +1066,7 @@ export function ExplorePage() {
                       type="button"
                       disabled={!hasMore}
                       onClick={() => void goToPage(currentPage + 1)}
-                      className="inline-flex items-center gap-1 px-3.5 py-2 rounded-lg border border-[#E5EAF0] bg-white hover:bg-[#F7F9FC] disabled:opacity-50 text-xs font-semibold text-[#162D50] cursor-pointer"
+                      className="inline-flex items-center gap-1 px-4 py-2 rounded-full border border-black/[0.08] bg-white hover:bg-[#F5F5F7] disabled:opacity-50 text-xs font-semibold text-[#1D1D1F] cursor-pointer transition-colors"
                     >
                       Next
                       <ChevronRight className="w-4 h-4" />

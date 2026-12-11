@@ -1,14 +1,52 @@
-import { FormEvent, useState } from 'react';
+import { FormEvent, useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { AlertCircle, CheckCircle2, MapPin, Search, ShieldCheck } from 'lucide-react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import {
+  AlertCircle,
+  ArrowUpRight,
+  CheckCircle2,
+  MapPin,
+  Search,
+  ShieldCheck,
+} from 'lucide-react';
 import { POPULAR_SEARCHES } from '../data/marketplaceConstants';
 import { useAuth } from '../contexts/AuthContext';
 import { useMarketplace } from '../contexts/MarketplaceContext';
 import { useDocumentMeta } from '../hooks/useDocumentMeta';
-import { seedDefaultCategories, slugify } from '../services/marketplaceService';
+import { seedDefaultCategories } from '../services/marketplaceService';
 import { CategoryIcon } from '../components/common/CategoryIcon';
+import { GuidedPathFinder } from '../components/interactive/GuidedPathFinder';
+import { SequentialMotionStory } from '../components/interactive/SequentialMotionStory';
 import { ProviderCard } from '../components/providers/ProviderCard';
 import { DeliveryType } from '../types/marketplace';
+
+gsap.registerPlugin(ScrollTrigger);
+
+const TICKER_CITIES = [
+  'Johannesburg',
+  'Cape Town',
+  'Pretoria',
+  'Durban',
+  'Sandton',
+  'Stellenbosch',
+  'Gqeberha',
+  'Bloemfontein',
+];
+
+const CATEGORY_TINTS = [
+  'bg-[#EEF5FD] hover:bg-[#E2EEFC]',
+  'bg-[#EDF7F3] hover:bg-[#DFEFE8]',
+  'bg-[#FEF8E8] hover:bg-[#FCF0D2]',
+  'bg-[#F1F2FA] hover:bg-[#E5E7F6]',
+] as const;
+
+const CATEGORY_ICON_ACCENTS = [
+  'text-[#0066CC]',
+  'text-[#0F766E]',
+  'text-[#C9821E]',
+  'text-[#1D1D1F]',
+] as const;
 
 export function HomePage() {
   const { isAdmin } = useAuth();
@@ -26,10 +64,10 @@ export function HomePage() {
   const [queryText, setQueryText] = useState('');
   const [locationText, setLocationText] = useState('');
   const [deliveryType, setDeliveryType] = useState<'' | DeliveryType>('');
-  const [heroImgError, setHeroImgError] = useState(false);
   const [seedingCats, setSeedingCats] = useState(false);
   const [seedError, setSeedError] = useState('');
   const navigate = useNavigate();
+  const pageRef = useRef<HTMLDivElement | null>(null);
 
   useDocumentMeta({
     title: `${settings.platformName} — ${settings.tagline}`,
@@ -50,6 +88,45 @@ export function HomePage() {
     },
   });
 
+  useEffect(() => {
+    const root = pageRef.current;
+    if (!root) return;
+
+    const prefersReducedMotion =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (prefersReducedMotion) return;
+
+    const ctx = gsap.context(() => {
+      gsap.from('[data-hero-reveal]', {
+        y: 22,
+        opacity: 0,
+        duration: 0.78,
+        stagger: 0.08,
+        ease: 'power3.out',
+        clearProps: 'transform,opacity',
+      });
+
+      gsap.utils.toArray<HTMLElement>('[data-scroll-section]').forEach((section) => {
+        gsap.from(section, {
+          y: 28,
+          opacity: 0,
+          duration: 0.72,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity',
+          scrollTrigger: {
+            trigger: section,
+            start: 'top 86%',
+            once: true,
+          },
+        });
+      });
+    }, root);
+
+    return () => ctx.revert();
+  }, [loading]);
+
   const handleSearch = (e: FormEvent) => {
     e.preventDefault();
     const params = new URLSearchParams();
@@ -61,178 +138,219 @@ export function HomePage() {
 
   const featuredList = providers.slice(0, 6);
 
+  const marqueeItems = useMemo(() => {
+    const dynamicCats = categories.slice(0, 8).map((cat) => ({
+      label: cat.name,
+      to: `/services/${cat.slug}`,
+    }));
+    const fallbackTerms = POPULAR_SEARCHES.map((term) => ({
+      label: term,
+      to: `/search?q=${encodeURIComponent(term)}`,
+    }));
+    const cityLinks = TICKER_CITIES.map((city) => ({
+      label: city,
+      to: `/search?location=${encodeURIComponent(city)}`,
+    }));
+    const base =
+      dynamicCats.length > 0 ? [...dynamicCats, ...cityLinks] : [...fallbackTerms, ...cityLinks];
+    return [...base, ...base];
+  }, [categories]);
+
   return (
-    <div className="bg-[#F7F9FC]">
-      {/* Hero Section */}
-      <section className="bg-white border-b border-[#E5EAF0]">
-        <div className="max-w-[1200px] mx-auto px-4 sm:px-6 py-12 lg:py-16 grid grid-cols-1 lg:grid-cols-12 gap-10 items-stretch">
-          <div className="lg:col-span-7 flex flex-col justify-center">
-            <p className="text-xs font-semibold tracking-wide text-[#0F766E]">
-              TAG Marketplace · South Africa
-            </p>
-            <h1 className="mt-2 font-display text-4xl sm:text-5xl font-extrabold text-[#162D50] tracking-tight leading-[1.12] text-balance">
-              Whatever you need. Whoever you need. Find them here.
-            </h1>
-            <p className="mt-4 text-base sm:text-lg text-[#5B6B82] leading-relaxed max-w-2xl">
-              Discover trusted independent professionals, freelancers and businesses offering the services you need. Connect directly and get things done.
-            </p>
-
-            {/* Search Interface */}
-            <form
-              onSubmit={handleSearch}
-              className="mt-7 rounded-xl bg-[#F7F9FC] border border-[#E5EAF0] p-3 sm:p-4 space-y-3"
-            >
-              <div className="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
-                <div className="sm:col-span-5 relative">
-                  <label htmlFor="hero-query" className="sr-only">
-                    What service are you looking for?
-                  </label>
-                  <Search className="w-4 h-4 text-[#5B6B82] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-                  <input
-                    id="hero-query"
-                    type="text"
-                    value={queryText}
-                    onChange={(e) => setQueryText(e.target.value)}
-                    placeholder="What service do you need?"
-                    className="w-full pl-10 pr-3.5 py-2.5 rounded-lg bg-white border border-[#E5EAF0] text-sm text-[#172337] placeholder:text-[#718096] focus:outline-none focus:border-[#17A89B]"
-                  />
-                </div>
-
-                <div className="sm:col-span-3 relative">
-                  <label htmlFor="hero-location" className="sr-only">
-                    Where do you need it?
-                  </label>
-                  <MapPin className="w-4 h-4 text-[#5B6B82] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-                  <input
-                    id="hero-location"
-                    type="text"
-                    value={locationText}
-                    onChange={(e) => setLocationText(e.target.value)}
-                    placeholder="City or suburb"
-                    className="w-full pl-10 pr-3 py-2.5 rounded-lg bg-white border border-[#E5EAF0] text-sm text-[#172337] placeholder:text-[#718096] focus:outline-none focus:border-[#17A89B]"
-                  />
-                </div>
-
-                <div className="sm:col-span-2">
-                  <label htmlFor="hero-delivery" className="sr-only">
-                    Delivery mode
-                  </label>
-                  <select
-                    id="hero-delivery"
-                    value={deliveryType}
-                    onChange={(e) => setDeliveryType(e.target.value as '' | DeliveryType)}
-                    className="w-full h-full min-h-[42px] px-2.5 py-2.5 rounded-lg bg-white border border-[#E5EAF0] text-xs font-medium text-[#172337] focus:outline-none focus:border-[#17A89B]"
-                  >
-                    <option value="">Any delivery</option>
-                    <option value="mobile">Mobile</option>
-                    <option value="physical">On-site</option>
-                    <option value="remote">Remote</option>
-                  </select>
-                </div>
-
-                <div className="sm:col-span-2">
-                  <button
-                    type="submit"
-                    className="w-full h-full min-h-[42px] px-4 py-2.5 rounded-lg bg-[#0F766E] hover:bg-[#0D625B] text-white text-sm font-semibold transition-colors whitespace-nowrap cursor-pointer"
-                  >
-                    Search
-                  </button>
-                </div>
-              </div>
-
-              <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
-                <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-[#5B6B82]">
-                  <span className="font-semibold text-[#172337]">Popular:</span>
-                  {POPULAR_SEARCHES.map((term) => (
-                    <button
-                      key={term}
-                      type="button"
-                      onClick={() => navigate(`/search?q=${encodeURIComponent(term)}`)}
-                      className="hover:text-[#162D50] hover:underline underline-offset-2 transition-colors cursor-pointer"
-                    >
-                      {term}
-                    </button>
-                  ))}
-                </div>
-                <Link
-                  to="/become-provider"
-                  className="text-xs font-semibold text-[#162D50] hover:text-[#0F766E] whitespace-nowrap"
-                >
-                  List your services &rarr;
-                </Link>
-              </div>
-            </form>
+    <div ref={pageRef} className="overflow-x-clip">
+      {/* Veltrix Editorial Hero with Generous Whitespace & Refined Kerning/Leading */}
+      <section className="relative pt-10 pb-14 sm:pt-16 sm:pb-20">
+        <div className="max-w-[1160px] mx-auto px-4 sm:px-6 text-center">
+          <div
+            data-hero-reveal
+            className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/90 border border-black/[0.07] text-[11px] font-semibold uppercase tracking-[0.12em] text-[#6E6E73] shadow-xs"
+          >
+            <span className="w-1.5 h-1.5 rounded-full bg-[#0066CC]" aria-hidden="true" />
+            <span>Universal Service Discovery · South Africa</span>
           </div>
 
-          <div className="lg:col-span-5">
-            <div className="h-full min-h-[300px] rounded-xl overflow-hidden border border-[#E5EAF0] bg-[#162D50] relative">
-              {!heroImgError ? (
-                <img
-                  src="/src/assets/images/tag_marketplace_hero_1796934045841.jpg"
-                  alt="Service professional reviewing plans with a customer in a daylight studio"
-                  referrerPolicy="no-referrer"
-                  onError={() => setHeroImgError(true)}
-                  className="w-full h-full object-cover lg:h-full"
+          <h1
+            data-hero-reveal
+            className="mt-6 font-display text-[clamp(2.5rem,5.2vw,4.5rem)] tracking-[-0.038em] leading-[1.02] text-balance max-w-4xl mx-auto"
+          >
+            <span className="block font-semibold text-[#1D1D1F]">
+              Every skill you need.
+            </span>
+            <span className="block font-light text-[#6E6E73] mt-1">
+              One effortless connection.
+            </span>
+          </h1>
+
+          <p
+            data-hero-reveal
+            className="mt-6 text-base sm:text-lg text-[#6E6E73] max-w-xl mx-auto leading-[1.65]"
+          >
+            Discover independent trades, specialists, and local studios. Compare verified profiles, explore quotes, and book directly.
+          </p>
+
+          {/* Concise Unified Floating Pill Search Dock */}
+          <form
+            data-hero-reveal
+            onSubmit={handleSearch}
+            className="mt-9 max-w-3xl mx-auto rounded-full bg-white/95 border border-black/[0.08] p-2 shadow-[0_18px_48px_rgba(11,15,23,0.07)]"
+          >
+            <div className="grid grid-cols-1 sm:grid-cols-12 gap-1.5 items-center">
+              <div className="sm:col-span-5 relative">
+                <label htmlFor="hero-query" className="sr-only">
+                  What service are you looking for?
+                </label>
+                <Search className="w-4 h-4 text-[#6E6E73] absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <input
+                  id="hero-query"
+                  type="text"
+                  value={queryText}
+                  onChange={(e) => setQueryText(e.target.value)}
+                  placeholder="Plumber, designer, tutor..."
+                  className="w-full pl-10 pr-4 py-2.5 rounded-full bg-transparent text-sm text-[#1D1D1F] placeholder:text-[#86868B] focus:outline-none focus:bg-[#F4F6FA] transition-colors"
                 />
-              ) : (
-                <div className="w-full h-full flex items-center justify-center p-8 text-white">
-                  <span className="font-display text-2xl font-bold">
-                    TAG — Find services. Connect. Get things done.
-                  </span>
-                </div>
-              )}
-              <div className="absolute inset-0 bg-gradient-to-t from-[#162D50]/85 via-[#162D50]/20 to-transparent pointer-events-none" />
-              <div className="absolute bottom-0 inset-x-0 p-6 text-white">
-                <p className="text-xs font-medium text-white/80">
-                  Any Trade · Any Profession · Local &amp; Remote
-                </p>
-                <p className="mt-1 font-display text-lg font-bold">
-                  Compare profiles, request quotations, and schedule directly.
-                </p>
+              </div>
+
+              <div className="sm:col-span-3 relative sm:border-l sm:border-black/[0.07]">
+                <label htmlFor="hero-location" className="sr-only">
+                  Where do you need it?
+                </label>
+                <MapPin className="w-4 h-4 text-[#6E6E73] absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <input
+                  id="hero-location"
+                  type="text"
+                  value={locationText}
+                  onChange={(e) => setLocationText(e.target.value)}
+                  placeholder="City or suburb"
+                  className="w-full pl-10 pr-3 py-2.5 rounded-full bg-transparent text-sm text-[#1D1D1F] placeholder:text-[#86868B] focus:outline-none focus:bg-[#F4F6FA] transition-colors"
+                />
+              </div>
+
+              <div className="sm:col-span-2 sm:border-l sm:border-black/[0.07]">
+                <label htmlFor="hero-delivery" className="sr-only">
+                  Delivery mode
+                </label>
+                <select
+                  id="hero-delivery"
+                  value={deliveryType}
+                  onChange={(e) => setDeliveryType(e.target.value as '' | DeliveryType)}
+                  className="w-full min-h-[40px] px-3 py-2 rounded-full bg-transparent text-xs font-medium text-[#1D1D1F] focus:outline-none cursor-pointer"
+                >
+                  <option value="">Any mode</option>
+                  <option value="mobile">Mobile</option>
+                  <option value="physical">On-site</option>
+                  <option value="remote">Remote</option>
+                </select>
+              </div>
+
+              <div className="sm:col-span-2">
+                <button
+                  type="submit"
+                  className="w-full min-h-[42px] px-4 py-2.5 rounded-full bg-[#0B0F17] hover:bg-[#0066CC] text-white text-xs font-semibold uppercase tracking-[0.06em] transition-all duration-200 inline-flex items-center justify-center gap-1.5 cursor-pointer"
+                >
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#F5B700]" aria-hidden="true" />
+                  <span>Search</span>
+                </button>
               </div>
             </div>
+          </form>
+
+          {/* Clean Dual Pill Actions + Quick Chips */}
+          <div
+            data-hero-reveal
+            className="mt-5 flex flex-wrap items-center justify-center gap-2 text-xs text-[#6E6E73]"
+          >
+            {POPULAR_SEARCHES.slice(0, 4).map((term) => (
+              <button
+                key={term}
+                type="button"
+                onClick={() => navigate(`/search?q=${encodeURIComponent(term)}`)}
+                className="px-3.5 py-1.5 rounded-full bg-white/80 hover:bg-white border border-black/[0.07] hover:text-[#0066CC] transition-all cursor-pointer"
+              >
+                {term}
+              </button>
+            ))}
+            <Link
+              to="/become-provider"
+              className="inline-flex items-center gap-1 px-3.5 py-1.5 rounded-full bg-[#EEF5FD] text-[#0066CC] font-semibold hover:bg-[#0066CC] hover:text-white transition-all"
+            >
+              <span>List your services</span>
+              <ArrowUpRight className="w-3.5 h-3.5" />
+            </Link>
+          </div>
+
+          {/* Sunlit Veltrix Interactive Branching Window */}
+          <div data-hero-reveal className="mt-12 text-left">
+            <GuidedPathFinder
+              categories={categories}
+              providers={providers}
+              services={services}
+            />
           </div>
         </div>
       </section>
 
-      {/* Dynamic Category Discovery */}
-      <section id="categories" className="max-w-[1200px] mx-auto px-4 sm:px-6 py-16">
-        <div className="flex flex-wrap items-end justify-between gap-4">
-          <div>
-            <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#162D50]">
-              Browse Service Categories
-            </h2>
-            <p className="mt-1.5 text-sm text-[#5B6B82]">
-              Explore professionals across trades, creative work, personal care, education, and business support.
+      {/* Flowing Atmospheric Pill Marquee */}
+      <section aria-label="Popular specialties and cities" className="py-4 bg-white/75 border-y border-black/[0.05] backdrop-blur-md">
+        <div className="tag-marquee max-w-[1400px] mx-auto">
+          <div className="tag-marquee-track">
+            {marqueeItems.map((item, idx) => (
+              <Link
+                key={`${item.label}-${idx}`}
+                to={item.to}
+                className="px-4 py-1.5 rounded-full bg-[#F4F6FA] hover:bg-[#0B0F17] hover:text-white border border-black/[0.06] text-xs font-medium text-[#1D1D1F] transition-colors whitespace-nowrap shrink-0"
+              >
+                {item.label}
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Open Colorful Category Showcase (Minimal Containers, High Whitespace) */}
+      <section
+        id="categories"
+        data-scroll-section
+        className="max-w-[1160px] mx-auto px-4 sm:px-6 py-20 sm:py-24"
+      >
+        <div className="flex flex-wrap items-end justify-between gap-6">
+          <div className="max-w-xl">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#0066CC]">
+              Explore Specialties
             </p>
+            <h2 className="mt-2 font-display text-3xl sm:text-4xl font-semibold text-[#1D1D1F] tracking-[-0.03em]">
+              Browse service categories.
+            </h2>
           </div>
           <Link
             to="/explore"
-            className="text-sm font-semibold text-[#162D50] hover:text-[#0F766E] whitespace-nowrap"
+            className="px-5 py-2.5 rounded-full bg-white border border-black/[0.08] hover:border-[#0066CC]/40 text-xs font-semibold uppercase tracking-[0.06em] text-[#1D1D1F] hover:text-[#0066CC] whitespace-nowrap transition-all"
           >
-            View all services &rarr;
+            All Categories &rarr;
           </Link>
         </div>
 
         {error && (
-          <div className="mt-6 rounded-xl bg-[#FDF0EF] border border-[#D9534F]/25 px-4 py-3 text-sm text-[#D9534F]">
+          <div className="mt-6 rounded-2xl bg-[#FDF0EF] border border-[#D9534F]/25 px-4 py-3 text-sm text-[#D9534F]">
             Firestore Error: {error}
           </div>
         )}
 
         {loading && categories.length === 0 ? (
-          <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+          <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {[1, 2, 3, 4].map((n) => (
-              <div key={n} className="h-44 rounded-xl bg-white border border-[#E5EAF0] animate-pulse" />
+              <div
+                key={n}
+                className="h-36 rounded-3xl bg-white/80 animate-pulse"
+              />
             ))}
           </div>
         ) : categories.length === 0 ? (
-          <div className="mt-8 rounded-xl bg-white border border-[#E5EAF0] p-8 text-center">
-            <p className="font-display text-base font-bold text-[#172337]">
+          <div className="mt-10 rounded-3xl bg-white/90 p-10 text-center">
+            <p className="font-display text-lg font-semibold text-[#1D1D1F]">
               No categories published in Cloud Firestore yet
             </p>
-            <p className="mt-1 text-sm text-[#5B6B82]">
-              Service categories are loaded dynamically from your Firestore database.
+            <p className="mt-1 text-sm text-[#6E6E73]">
+              Service categories load dynamically from your Firestore database.
             </p>
             {seedError && (
               <p role="alert" className="mt-3 text-xs text-[#D9534F]">
@@ -257,262 +375,204 @@ export function HomePage() {
                     setSeedingCats(false);
                   }
                 }}
-                className="mt-4 px-5 py-2.5 rounded-lg bg-[#162D50] text-white text-sm font-semibold cursor-pointer disabled:opacity-60"
+                className="mt-4 px-5 py-2.5 rounded-full bg-[#0B0F17] text-white text-sm font-semibold cursor-pointer disabled:opacity-60"
               >
                 {seedingCats ? 'Publishing...' : 'Publish 12 Categories to Cloud Firestore'}
               </button>
             )}
           </div>
         ) : (
-          <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
-            {categories.map((cat) => (
-              <div
+          <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {categories.map((cat, idx) => (
+              <Link
                 key={cat.categoryId}
-                className="group rounded-xl bg-white border border-[#E5EAF0] hover:border-[#0F766E] p-5 transition-colors flex flex-col justify-between"
+                to={`/services/${cat.slug}`}
+                data-cursor-label="Browse"
+                className={`group rounded-3xl p-6 transition-all duration-300 hover:-translate-y-1 ${
+                  CATEGORY_TINTS[idx % CATEGORY_TINTS.length]
+                }`}
               >
-                <Link to={`/services/${cat.slug}`} className="block">
-                  <div className="w-10 h-10 rounded-lg bg-[#F7F9FC] border border-[#E5EAF0] text-[#162D50] group-hover:text-[#0F766E] flex items-center justify-center transition-colors">
-                    <CategoryIcon name={cat.icon} className="w-5 h-5" />
-                  </div>
-                  <h3 className="mt-4 font-display text-base font-bold text-[#172337] group-hover:text-[#162D50]">
-                    {cat.name}
-                  </h3>
-                  <p className="mt-1 text-xs text-[#5B6B82] line-clamp-2 leading-relaxed">
-                    {cat.description}
-                  </p>
-                </Link>
-
-                {cat.subcategories.length > 0 && (
-                  <div className="mt-3 pt-2.5 border-t border-[#E5EAF0] flex flex-wrap items-center gap-x-1.5 gap-y-1 text-xs text-[#5B6B82]">
-                    {cat.subcategories.slice(0, 3).map((sub, idx) => (
-                      <span key={sub} className="inline-flex items-center gap-1.5">
-                        {idx > 0 && <span aria-hidden="true">·</span>}
-                        <Link
-                          to={`/services/${cat.slug}/${slugify(sub)}`}
-                          className="hover:text-[#0F766E] hover:underline truncate max-w-[135px]"
-                        >
-                          {sub}
-                        </Link>
-                      </span>
-                    ))}
-                  </div>
-                )}
-              </div>
+                <div className="flex items-center justify-between">
+                  <CategoryIcon
+                    name={cat.icon}
+                    className={`w-6 h-6 transition-transform duration-300 group-hover:scale-110 ${
+                      CATEGORY_ICON_ACCENTS[idx % CATEGORY_ICON_ACCENTS.length]
+                    }`}
+                  />
+                  <ArrowUpRight className="w-4 h-4 text-[#6E6E73] opacity-0 group-hover:opacity-100 transition-opacity" />
+                </div>
+                <h3 className="mt-6 font-display text-lg font-semibold text-[#1D1D1F] tracking-[-0.02em]">
+                  {cat.name}
+                </h3>
+                <p className="mt-1.5 text-xs text-[#6E6E73] line-clamp-2 leading-relaxed">
+                  {cat.description}
+                </p>
+              </Link>
             ))}
           </div>
         )}
       </section>
 
-      {/* Featured & Marketplace Providers */}
-      <section className="max-w-[1200px] mx-auto px-4 sm:px-6 pb-16">
-        <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[#E5EAF0] pb-4">
-          <div>
-            <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#162D50]">
-              Discover Providers on TAG
-            </h2>
-            <p className="mt-1 text-sm text-[#5B6B82] font-mono tabular-nums">
-              {providerCount} published providers · {serviceCount} active service packages in Cloud Firestore
-            </p>
-          </div>
-          <Link
-            to="/explore"
-            className="text-sm font-semibold text-[#162D50] hover:text-[#0F766E] whitespace-nowrap"
-          >
-            Search directory &rarr;
-          </Link>
-        </div>
+      {/* Interactive Sequential Motion & How TAG Works */}
+      <section
+        id="how-it-works"
+        data-scroll-section
+        className="max-w-[1160px] mx-auto px-4 sm:px-6 pb-20 sm:pb-24 space-y-12"
+      >
+        <SequentialMotionStory />
 
-        {loading ? (
-          <div className="mt-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {[1, 2, 3].map((n) => (
-              <div
-                key={n}
-                className="h-80 rounded-xl bg-white border border-[#E5EAF0] animate-pulse"
-              />
-            ))}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-10 pt-4 px-2">
+          <div>
+            <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#0F766E]">
+              For Service Seekers
+            </p>
+            <h3 className="mt-2 font-display text-2xl font-semibold text-[#1D1D1F] tracking-[-0.025em]">
+              Search, compare, book.
+            </h3>
+            <p className="mt-2 text-sm text-[#6E6E73] leading-relaxed max-w-md">
+              Filter by suburb, city, or remote mode, review real quotes side-by-side, and schedule directly without middlemen.
+            </p>
           </div>
-        ) : featuredList.length === 0 ? (
-          <div className="mt-8 rounded-xl bg-white border border-[#E5EAF0] p-10 text-center">
-            <p className="font-display text-lg font-bold text-[#172337]">
-              No published provider profiles yet
+
+          <div>
+            <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#0066CC]">
+              For Independent Pros &amp; Businesses
             </p>
-            <p className="mt-1 text-sm text-[#5B6B82]">
-              Be the first business or independent professional to publish a listing on TAG.
+            <h3 className="mt-2 font-display text-2xl font-semibold text-[#1D1D1F] tracking-[-0.025em]">
+              List once, grow effortlessly.
+            </h3>
+            <p className="mt-2 text-sm text-[#6E6E73] leading-relaxed max-w-md">
+              Showcase packages, transparent pricing models, and portfolio proof while managing every booking from one calm workspace.
             </p>
+          </div>
+        </div>
+      </section>
+
+      {/* Live Providers Band with Soft Glacier Color Surface */}
+      <section
+        data-scroll-section
+        className="bg-gradient-to-b from-[#EAF1FA] to-[#F4F6FA] border-y border-black/[0.05] py-20 sm:py-24"
+      >
+        <div className="max-w-[1160px] mx-auto px-4 sm:px-6">
+          <div className="flex flex-wrap items-end justify-between gap-6">
+            <div>
+              <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#0066CC]">
+                Active Directory
+              </p>
+              <h2 className="mt-2 font-display text-3xl sm:text-4xl font-semibold text-[#1D1D1F] tracking-[-0.03em]">
+                Discover providers on TAG.
+              </h2>
+              <p className="mt-2 text-xs font-mono tabular-nums text-[#6E6E73]">
+                {providerCount} published providers · {serviceCount} active service packages
+              </p>
+            </div>
             <Link
-              to="/become-provider"
-              className="mt-4 inline-block px-5 py-2.5 rounded-lg bg-[#162D50] text-white text-sm font-semibold"
+              to="/explore"
+              className="px-5 py-2.5 rounded-full bg-[#0B0F17] hover:bg-[#0066CC] text-white text-xs font-semibold uppercase tracking-[0.06em] whitespace-nowrap transition-colors"
             >
-              List your services
+              Search directory &rarr;
             </Link>
           </div>
-        ) : (
-          <div className="mt-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {featuredList.map((prov) => (
-              <ProviderCard
-                key={prov.providerId}
-                provider={prov}
-                services={services.filter((s) => s.providerId === prov.providerId)}
-              />
-            ))}
-          </div>
-        )}
-      </section>
 
-      {/* How TAG Works */}
-      <section id="how-it-works" className="bg-white border-y border-[#E5EAF0]">
-        <div className="max-w-[1200px] mx-auto px-4 sm:px-6 py-16">
-          <div className="max-w-2xl">
-            <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#162D50]">
-              How TAG Works
-            </h2>
-            <p className="mt-2 text-sm text-[#5B6B82]">
-              Built for fast discovery by customers and transparent business growth for providers.
-            </p>
-          </div>
-
-          <div className="mt-10 grid grid-cols-1 lg:grid-cols-2 gap-10">
-            <div className="rounded-xl bg-[#F7F9FC] border border-[#E5EAF0] p-7">
-              <h3 className="font-display text-lg font-bold text-[#162D50]">
-                For Service Seekers
-              </h3>
-              <ol className="mt-5 space-y-4">
-                <li className="flex gap-4">
-                  <span className="font-mono tabular-nums text-sm font-bold text-[#0F766E]">
-                    01.
-                  </span>
-                  <div>
-                    <p className="text-sm font-semibold text-[#172337]">
-                      Search for the service
-                    </p>
-                    <p className="text-sm text-[#5B6B82]">
-                      Filter by category, suburb, city, delivery mode, or indicative pricing.
-                    </p>
-                  </div>
-                </li>
-                <li className="flex gap-4">
-                  <span className="font-mono tabular-nums text-sm font-bold text-[#0F766E]">
-                    02.
-                  </span>
-                  <div>
-                    <p className="text-sm font-semibold text-[#172337]">
-                      Compare available providers
-                    </p>
-                    <p className="text-sm text-[#5B6B82]">
-                      Review service listings, coverage areas, verification status, and genuine customer feedback.
-                    </p>
-                  </div>
-                </li>
-                <li className="flex gap-4">
-                  <span className="font-mono tabular-nums text-sm font-bold text-[#0F766E]">
-                    03.
-                  </span>
-                  <div>
-                    <p className="text-sm font-semibold text-[#172337]">
-                      Contact, request a quote or book
-                    </p>
-                    <p className="text-sm text-[#5B6B82]">
-                      Send an enquiry, compare formal quotations, or request a confirmed appointment slot.
-                    </p>
-                  </div>
-                </li>
-              </ol>
+          {loading ? (
+            <div className="mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {[1, 2, 3].map((n) => (
+                <div
+                  key={n}
+                  className="h-80 rounded-3xl bg-white/80 animate-pulse"
+                />
+              ))}
             </div>
-
-            <div className="rounded-xl bg-[#F7F9FC] border border-[#E5EAF0] p-7">
-              <h3 className="font-display text-lg font-bold text-[#162D50]">
-                For Service Providers
-              </h3>
-              <ol className="mt-5 space-y-4">
-                <li className="flex gap-4">
-                  <span className="font-mono tabular-nums text-sm font-bold text-[#162D50]">
-                    01.
-                  </span>
-                  <div>
-                    <p className="text-sm font-semibold text-[#172337]">
-                      Register your account
-                    </p>
-                    <p className="text-sm text-[#5B6B82]">
-                      Sign up as an independent professional, freelancer, small business, or company.
-                    </p>
-                  </div>
-                </li>
-                <li className="flex gap-4">
-                  <span className="font-mono tabular-nums text-sm font-bold text-[#162D50]">
-                    02.
-                  </span>
-                  <div>
-                    <p className="text-sm font-semibold text-[#172337]">
-                      Create your service profile
-                    </p>
-                    <p className="text-sm text-[#5B6B82]">
-                      Publish multiple services, pricing models, portfolio work, and operating hours.
-                    </p>
-                  </div>
-                </li>
-                <li className="flex gap-4">
-                  <span className="font-mono tabular-nums text-sm font-bold text-[#162D50]">
-                    03.
-                  </span>
-                  <div>
-                    <p className="text-sm font-semibold text-[#172337]">
-                      Get discovered and receive enquiries
-                    </p>
-                    <p className="text-sm text-[#5B6B82]">
-                      Respond to quotes, confirm bookings without double-booking, and build real reviews.
-                    </p>
-                  </div>
-                </li>
-              </ol>
+          ) : featuredList.length === 0 ? (
+            <div className="mt-10 rounded-3xl bg-white/90 p-10 text-center">
+              <p className="font-display text-lg font-semibold text-[#1D1D1F]">
+                No published provider profiles yet
+              </p>
+              <p className="mt-1 text-sm text-[#6E6E73]">
+                Be the first business or independent professional to publish a listing on TAG.
+              </p>
+              <Link
+                to="/become-provider"
+                className="mt-5 inline-block px-6 py-2.5 rounded-full bg-[#0066CC] hover:bg-[#0052A3] text-white text-sm font-semibold transition-colors"
+              >
+                List your services
+              </Link>
             </div>
-          </div>
+          ) : (
+            <div className="mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {featuredList.map((prov) => (
+                <div key={prov.providerId} data-cursor-label="View">
+                  <ProviderCard
+                    provider={prov}
+                    services={services.filter((s) => s.providerId === prov.providerId)}
+                  />
+                </div>
+              ))}
+            </div>
+          )}
         </div>
       </section>
 
-      {/* Provider Acquisition & Trust and Safety */}
-      <section className="max-w-[1200px] mx-auto px-4 sm:px-6 pt-16 grid grid-cols-1 lg:grid-cols-12 gap-8">
-        <div className="lg:col-span-6 rounded-xl bg-[#162D50] text-white p-8 flex flex-col justify-between">
-          <div>
-            <p className="text-xs font-semibold text-[#5EEAD4]">
-              For Professionals &amp; Businesses
-            </p>
-            <h2 className="mt-2 font-display text-3xl font-extrabold text-balance">
+      {/* Final Obsidian Conversion + Open Trust Editorial */}
+      <section
+        data-scroll-section
+        className="max-w-[1160px] mx-auto px-4 sm:px-6 pt-20 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center"
+      >
+        <div className="lg:col-span-7 veltrix-dark-card relative overflow-hidden p-8 sm:p-12">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -top-24 -right-16 w-72 h-72 rounded-full bg-[#0066CC]/30 blur-3xl tag-animate-orb"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -bottom-24 -left-16 w-72 h-72 rounded-full bg-[#F5B700]/20 blur-3xl tag-animate-orb"
+          />
+
+          <div className="relative max-w-lg">
+            <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/10 border border-white/15 text-[11px] font-semibold uppercase tracking-[0.1em] text-[#93C5FD]">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#F5B700]" aria-hidden="true" />
+              <span>For Professionals &amp; Studios</span>
+            </span>
+            <h2 className="mt-5 font-display text-3xl sm:text-4xl font-semibold tracking-[-0.03em] leading-[1.08] text-balance">
               Your skills deserve to be discovered.
             </h2>
-            <p className="mt-3 text-sm sm:text-base text-slate-200 leading-relaxed">
-              Whether you&apos;re an independent professional, freelancer, small business or established company, TAG gives you a place to showcase your services and reach potential customers.
+            <p className="mt-3 text-sm sm:text-base text-slate-300 leading-relaxed">
+              Publish your portfolio, accept quote enquiries, and manage bookings in one clear workspace built for South African professionals.
             </p>
-          </div>
-          <div className="mt-8">
-            <Link
-              to="/become-provider"
-              className="inline-block px-6 py-3 rounded-lg bg-[#0F766E] hover:bg-[#0D625B] text-white text-sm font-semibold transition-colors whitespace-nowrap"
-            >
-              Become a provider
-            </Link>
+            <div className="mt-8">
+              <Link
+                to="/become-provider"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#0066CC] hover:bg-[#0052A3] text-white text-xs font-semibold uppercase tracking-[0.06em] transition-all duration-200 hover:scale-[1.02] active:scale-[0.98] whitespace-nowrap shadow-lg"
+              >
+                <span>Become a provider</span>
+                <ArrowUpRight className="w-4 h-4" />
+              </Link>
+            </div>
           </div>
         </div>
 
-        <div className="lg:col-span-6 rounded-xl bg-white border border-[#E5EAF0] p-8">
-          <div className="flex items-center gap-2 text-[#162D50]">
-            <ShieldCheck className="w-5 h-5 text-[#17A89B]" aria-hidden="true" />
-            <h2 className="font-display text-2xl font-bold">Trust &amp; Transparency</h2>
+        <div className="lg:col-span-5 px-2 sm:px-4 space-y-5">
+          <div className="inline-flex items-center gap-2.5 text-[#1D1D1F]">
+            <ShieldCheck className="w-5 h-5 text-[#21865A]" aria-hidden="true" />
+            <h2 className="font-display text-2xl font-semibold tracking-[-0.025em]">
+              Trust &amp; Transparency
+            </h2>
           </div>
-          <p className="mt-2 text-sm text-[#5B6B82] leading-relaxed">
-            Verification badges are only awarded after administrator review. Unverified listings remain clearly distinguished so you can evaluate providers honestly.
+          <p className="text-sm text-[#6E6E73] leading-relaxed">
+            Verification badges are only awarded after administrator credential review so every listing stays honest.
           </p>
-          <ul className="mt-5 space-y-3 text-sm text-[#172337]">
-            <li className="flex items-start gap-2.5">
-              <CheckCircle2 className="w-4 h-4 text-[#21865A] mt-0.5 shrink-0" />
-              <span>Optional provider identity &amp; credential review workflow</span>
+          <ul className="space-y-3 text-sm text-[#1D1D1F]">
+            <li className="flex items-start gap-3">
+              <CheckCircle2 className="w-4 h-4 text-[#21865A] mt-1 shrink-0" />
+              <span>Reviewed provider identity and credential checks</span>
             </li>
-            <li className="flex items-start gap-2.5">
-              <CheckCircle2 className="w-4 h-4 text-[#21865A] mt-0.5 shrink-0" />
-              <span>Genuine reviews tied directly to completed platform bookings</span>
+            <li className="flex items-start gap-3">
+              <CheckCircle2 className="w-4 h-4 text-[#21865A] mt-1 shrink-0" />
+              <span>Verified reviews linked to completed bookings</span>
             </li>
-            <li className="flex items-start gap-2.5">
-              <AlertCircle className="w-4 h-4 text-[#162D50] mt-0.5 shrink-0" />
-              <span>Built-in reporting and moderation for listings, reviews, and messages</span>
+            <li className="flex items-start gap-3">
+              <AlertCircle className="w-4 h-4 text-[#0066CC] mt-1 shrink-0" />
+              <span>Built-in moderation and reporting controls</span>
             </li>
           </ul>
         </div>

@@ -29,14 +29,14 @@ export function BookingList({
 
   if (bookings.length === 0) {
     return (
-      <div className="rounded-xl bg-white border border-[#E5EAF0]">
-        <p className="p-8 text-sm text-[#5B6B82]">No booking requests yet.</p>
+      <div className="apple-card">
+        <p className="p-8 text-sm text-[#6E6E73]">No booking requests yet.</p>
       </div>
     );
   }
 
   return (
-    <div className="rounded-xl bg-white border border-[#E5EAF0] divide-y divide-[#E5EAF0]">
+    <div className="apple-card divide-y divide-black/[0.06] overflow-hidden">
       {bookings.map((b) => {
         const alreadyReviewed = reviews.some((r) => r.bookingId === b.bookingId);
         const isRescheduling = rescheduleId === b.bookingId;
@@ -44,23 +44,23 @@ export function BookingList({
           b.status === 'requested' || b.status === 'confirmed' || b.status === 'rescheduled';
 
         return (
-          <div key={b.bookingId} className="p-5 space-y-3">
+          <div key={b.bookingId} className="p-6 space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-4">
               <div>
-                <h3 className="font-display text-base font-bold text-[#172337]">
+                <h3 className="font-display text-base font-bold text-[#1D1D1F]">
                   {b.serviceTitle}
                 </h3>
-                <p className="text-xs text-[#5B6B82]">
+                <p className="text-xs text-[#6E6E73]">
                   {role === 'customer' ? b.providerName : b.customerName} ·{' '}
                   <span className="font-mono tabular-nums">
                     {b.dateStr} {b.timeSlot}
                   </span>{' '}
                   ({b.timezone})
                 </p>
-                <p className="mt-1 text-xs font-semibold capitalize text-[#0F766E]">
+                <p className="mt-1 text-xs font-semibold capitalize text-[#0066CC]">
                   Status: {b.status.replace('_', ' ')}
                 </p>
-                {b.notes && <p className="mt-1 text-xs text-[#172337]">{b.notes}</p>}
+                {b.notes && <p className="mt-1 text-xs text-[#1D1D1F]">{b.notes}</p>}
               </div>
 
               <div className="flex flex-wrap gap-2">
@@ -76,7 +76,7 @@ export function BookingList({
                         setBusyId('');
                       }
                     }}
-                    className="px-3.5 py-1.5 rounded-lg border border-[#E5EAF0] text-xs font-semibold text-[#D9534F] cursor-pointer"
+                    className="px-4 py-1.5 rounded-full border border-black/[0.1] text-xs font-semibold text-[#D9534F] hover:bg-[#FDF0EF] cursor-pointer transition-colors"
                   >
                     Cancel
                   </button>
@@ -89,7 +89,7 @@ export function BookingList({
                     <button
                       type="button"
                       onClick={() => onLeaveReview(b)}
-                      className="px-3.5 py-1.5 rounded-lg bg-[#162D50] text-white text-xs font-semibold cursor-pointer"
+                      className="px-4 py-1.5 rounded-full bg-[#1D1D1F] hover:bg-[#0066CC] text-white text-xs font-semibold cursor-pointer transition-colors"
                     >
                       Leave Review
                     </button>
@@ -108,7 +108,7 @@ export function BookingList({
                           setBusyId('');
                         }
                       }}
-                      className="px-3.5 py-1.5 rounded-lg bg-[#21865A] text-white text-xs font-semibold cursor-pointer"
+                      className="px-4 py-1.5 rounded-full bg-[#21865A] text-white text-xs font-semibold cursor-pointer"
                     >
                       Confirm Slot
                     </button>
@@ -119,7 +119,7 @@ export function BookingList({
                         setNewDate(b.dateStr);
                         setNewSlot(b.timeSlot);
                       }}
-                      className="px-3.5 py-1.5 rounded-lg border border-[#E5EAF0] text-xs font-semibold text-[#162D50] cursor-pointer"
+                      className="px-4 py-1.5 rounded-full border border-black/[0.1] bg-[#F5F5F7] text-xs font-semibold text-[#1D1D1F] cursor-pointer"
                     >
                       Reschedule
                     </button>
@@ -134,7 +134,7 @@ export function BookingList({
                           setBusyId('');
                         }
                       }}
-                      className="px-3.5 py-1.5 rounded-lg border border-[#E5EAF0] text-xs font-semibold text-[#D9534F] cursor-pointer"
+                      className="px-4 py-1.5 rounded-full border border-black/[0.1] text-xs font-semibold text-[#D9534F] hover:bg-[#FDF0EF] cursor-pointer"
                     >
                       Decline
                     </button>
@@ -155,7 +155,7 @@ export function BookingList({
                             setBusyId('');
                           }
                         }}
-                        className="px-3.5 py-1.5 rounded-lg bg-[#162D50] text-white text-xs font-semibold cursor-pointer"
+                        className="px-4 py-1.5 rounded-full bg-[#1D1D1F] hover:bg-[#0066CC] text-white text-xs font-semibold cursor-pointer transition-colors"
                       >
                         Mark Completed
                       </button>
@@ -166,7 +166,7 @@ export function BookingList({
                           setNewDate(b.dateStr);
                           setNewSlot(b.timeSlot);
                         }}
-                        className="px-3.5 py-1.5 rounded-lg border border-[#E5EAF0] text-xs font-semibold text-[#162D50] cursor-pointer"
+                        className="px-4 py-1.5 rounded-full border border-black/[0.1] bg-[#F5F5F7] text-xs font-semibold text-[#1D1D1F] cursor-pointer"
                       >
                         Reschedule
                       </button>
@@ -181,7 +181,7 @@ export function BookingList({
                             setBusyId('');
                           }
                         }}
-                        className="px-3.5 py-1.5 rounded-lg border border-[#E5EAF0] text-xs font-semibold text-[#5B6B82] cursor-pointer"
+                        className="px-4 py-1.5 rounded-full border border-black/[0.1] text-xs font-semibold text-[#6E6E73] cursor-pointer"
                       >
                         No-Show
                       </button>
@@ -196,7 +196,7 @@ export function BookingList({
                             setBusyId('');
                           }
                         }}
-                        className="px-3.5 py-1.5 rounded-lg border border-[#E5EAF0] text-xs font-semibold text-[#D9534F] cursor-pointer"
+                        className="px-4 py-1.5 rounded-full border border-black/[0.1] text-xs font-semibold text-[#D9534F] hover:bg-[#FDF0EF] cursor-pointer"
                       >
                         Cancel
                       </button>
@@ -206,18 +206,18 @@ export function BookingList({
             </div>
 
             {isRescheduling && role === 'provider' && (
-              <div className="rounded-lg bg-[#F7F9FC] border border-[#E5EAF0] p-3.5 flex flex-wrap items-center gap-3">
+              <div className="rounded-2xl bg-[#F5F5F7] border border-black/[0.08] p-4 flex flex-wrap items-center gap-3">
                 <input
                   type="date"
                   min={new Date().toISOString().slice(0, 10)}
                   value={newDate}
                   onChange={(e) => setNewDate(e.target.value)}
-                  className="px-3 py-1.5 rounded-lg border border-[#E5EAF0] bg-white text-xs font-mono"
+                  className="px-3.5 py-1.5 rounded-full border border-black/[0.1] bg-white text-xs font-mono"
                 />
                 <select
                   value={newSlot}
                   onChange={(e) => setNewSlot(e.target.value)}
-                  className="px-3 py-1.5 rounded-lg border border-[#E5EAF0] bg-white text-xs font-mono"
+                  className="px-3.5 py-1.5 rounded-full border border-black/[0.1] bg-white text-xs font-mono"
                 >
                   {RESCHEDULE_SLOTS.map((slot) => (
                     <option key={slot} value={slot}>
@@ -240,14 +240,14 @@ export function BookingList({
                       setBusyId('');
                     }
                   }}
-                  className="px-3.5 py-1.5 rounded-lg bg-[#0F766E] hover:bg-[#0D625B] text-white text-xs font-semibold cursor-pointer"
+                  className="px-4 py-1.5 rounded-full bg-[#0066CC] hover:bg-[#0052A3] text-white text-xs font-semibold cursor-pointer"
                 >
                   Save New Slot
                 </button>
                 <button
                   type="button"
                   onClick={() => setRescheduleId('')}
-                  className="px-3 py-1.5 rounded-lg border border-[#E5EAF0] text-xs font-semibold cursor-pointer"
+                  className="px-4 py-1.5 rounded-full border border-black/[0.1] bg-white text-xs font-semibold cursor-pointer"
                 >
                   Cancel
                 </button>

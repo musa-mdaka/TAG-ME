@@ -27,23 +27,23 @@ export function AdminServicesPanel({ services, onUpdateStatus }: AdminServicesPa
         value={search}
         onChange={(e) => setSearch(e.target.value)}
         placeholder="Filter services by title, category, or provider ID..."
-        className="w-full px-4 py-2.5 rounded-lg border border-[#E5EAF0] bg-white text-sm"
+        className="w-full px-5 py-3 rounded-full border border-black/[0.08] bg-white text-sm shadow-sm focus:outline-none focus:border-[#0066CC]"
       />
 
-      <div className="rounded-xl bg-white border border-[#E5EAF0] divide-y divide-[#E5EAF0]">
+      <div className="apple-card divide-y divide-black/[0.06] overflow-hidden">
         {filtered.length === 0 ? (
-          <p className="p-8 text-sm text-[#5B6B82]">No matching services found.</p>
+          <p className="p-8 text-sm text-[#6E6E73]">No matching services found.</p>
         ) : (
           filtered.map((svc) => (
             <div
               key={svc.serviceId}
-              className="p-4 flex flex-wrap items-center justify-between gap-4"
+              className="p-5 flex flex-wrap items-center justify-between gap-4"
             >
               <div>
-                <p className="font-semibold text-sm text-[#172337]">{svc.title}</p>
-                <p className="text-xs text-[#5B6B82]">
+                <p className="font-semibold text-sm text-[#1D1D1F]">{svc.title}</p>
+                <p className="text-xs text-[#6E6E73]">
                   {svc.categoryName} · {formatServicePrice(svc)} · Status:{' '}
-                  <span className="font-semibold text-[#162D50]">{svc.status}</span> · Provider:{' '}
+                  <span className="font-semibold text-[#1D1D1F]">{svc.status}</span> · Provider:{' '}
                   <span className="font-mono">{svc.providerId}</span>
                 </p>
               </div>
@@ -60,7 +60,7 @@ export function AdminServicesPanel({ services, onUpdateStatus }: AdminServicesPa
                         setBusyId('');
                       }
                     }}
-                    className="px-3 py-1.5 rounded-lg bg-[#21865A] text-white text-xs font-semibold cursor-pointer"
+                    className="px-4 py-1.5 rounded-full bg-[#21865A] text-white text-xs font-semibold cursor-pointer"
                   >
                     Publish
                   </button>
@@ -77,7 +77,7 @@ export function AdminServicesPanel({ services, onUpdateStatus }: AdminServicesPa
                         setBusyId('');
                       }
                     }}
-                    className="px-3 py-1.5 rounded-lg border border-[#E5EAF0] text-xs font-semibold cursor-pointer"
+                    className="px-4 py-1.5 rounded-full border border-black/[0.1] bg-[#F5F5F7] text-xs font-semibold text-[#1D1D1F] cursor-pointer"
                   >
                     Pause
                   </button>
@@ -94,7 +94,7 @@ export function AdminServicesPanel({ services, onUpdateStatus }: AdminServicesPa
                         setBusyId('');
                       }
                     }}
-                    className="px-3 py-1.5 rounded-lg border border-[#D9534F]/40 text-xs font-semibold text-[#D9534F] cursor-pointer"
+                    className="px-4 py-1.5 rounded-full border border-[#D9534F]/40 text-xs font-semibold text-[#D9534F] hover:bg-[#FDF0EF] cursor-pointer"
                   >
                     Suspend
                   </button>
