@@ -73,22 +73,17 @@ export function Navbar() {
             ))}
           </nav>
 
-          {/* Center Zone: Geometric TAG ME Emblem + Wordmark */}
+          {/* Center Zone: TAG ME Emblem + Wordmark */}
           <Link
             to="/"
-            className="inline-flex items-center gap-2.5 font-display text-lg sm:text-xl font-extrabold tracking-[0.06em] text-[#1D1D1F] whitespace-nowrap shrink-0 justify-self-start md:justify-self-center pl-1 md:pl-0"
+            className="inline-flex items-center gap-2.5 font-display text-lg sm:text-xl font-extrabold tracking-[0.06em] text-[#1D1D1F] whitespace-nowrap shrink-0 justify-self-start md:justify-self-center pl-1 md:pl-0 group"
           >
-            <svg
-              viewBox="0 0 28 28"
-              fill="none"
-              aria-hidden="true"
-              className="w-6 h-6 shrink-0"
-            >
-              <rect x="2" y="2" width="10" height="10" rx="3" fill="#0B0F17" />
-              <rect x="16" y="2" width="10" height="10" rx="5" fill="#0066CC" />
-              <rect x="2" y="16" width="10" height="10" rx="5" fill="#F5B700" />
-              <rect x="16" y="16" width="10" height="10" rx="3" fill="#0B0F17" />
-            </svg>
+            <img
+              src="/assets/aistudio/WhatsApp_Image_2026-12-17_at_17.32.42_b9baf7b6.jpeg"
+              alt="TAG ME logo"
+              referrerPolicy="no-referrer"
+              className="h-9 sm:h-10 w-auto rounded-xl object-contain border border-black/[0.06] bg-[#FAF9F6] px-1 py-0.5 shadow-xs transition-transform duration-300 group-hover:scale-105 shrink-0"
+            />
             <span>TAG ME</span>
           </Link>
 

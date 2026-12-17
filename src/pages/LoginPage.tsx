@@ -71,6 +71,12 @@ export function LoginPage() {
   return (
     <div className="max-w-md mx-auto px-4 py-14">
       <div className="apple-card p-7 sm:p-9 tag-animate-fade-scale">
+        <img
+          src="/assets/aistudio/WhatsApp_Image_2026-12-17_at_17.32.42_b9baf7b6.jpeg"
+          alt="TAG ME logo"
+          referrerPolicy="no-referrer"
+          className="h-16 w-auto rounded-2xl object-contain border border-black/[0.07] bg-[#FAF9F6] p-1 shadow-xs mb-4"
+        />
         <h1 className="font-display text-2xl sm:text-3xl font-extrabold text-[#1D1D1F] tracking-[-0.025em]">
           Sign in to TAG ME
         </h1>

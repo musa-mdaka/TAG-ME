@@ -10,6 +10,12 @@ export function NotFoundPage() {
   return (
     <div className="max-w-lg mx-auto px-4 py-20 text-center">
       <div className="apple-card p-9 tag-animate-fade-scale">
+        <img
+          src="/assets/aistudio/WhatsApp_Image_2026-12-17_at_17.32.42_b9baf7b6.jpeg"
+          alt="TAG ME logo"
+          referrerPolicy="no-referrer"
+          className="mx-auto mb-4 h-16 w-auto rounded-2xl object-contain border border-black/[0.06] bg-[#FAF9F6] p-1 shadow-xs"
+        />
         <p className="inline-block px-3 py-1 rounded-full bg-[#F5F5F7] font-mono text-xs font-bold text-[#0066CC]">
           404
         </p>
